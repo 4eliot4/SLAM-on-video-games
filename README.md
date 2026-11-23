@@ -41,6 +41,12 @@ The planned pipeline consists of:
 - Scale ambiguity inherent to monocular reconstruction
 - Consistent map alignment across independent recordings
 
+## Initial Experiments
+
+Yuan's [PUBG ORB-SLAM3 baseline](experiments/pubg_orb_slam3/README.md) includes the headless macOS runner, camera settings, upstream compatibility patch, reproduction notes, and recorded diagnostics from three short gameplay trials. The comparison highlights how minimap features can inflate the apparent tracking coverage; no ground-truth trajectory accuracy has been measured.
+
+See the [results and limitations](experiments/pubg_orb_slam3/RESULTS.md) and [reproduction instructions](experiments/pubg_orb_slam3/REPRODUCING.md). Replay videos are linked from the experiment README rather than duplicated in this repository. The experiment's code retains its [GPL-3.0 license](experiments/pubg_orb_slam3/LICENSE).
+
 ## Tools and References
 
 The project investigates established computer vision frameworks, particularly:

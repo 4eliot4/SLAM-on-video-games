@@ -1,0 +1,15 @@
+{
+  "command": [
+    "<PROJECT_ROOT>/build/run_pubg",
+    "<PROJECT_ROOT>/vendor/ORB_SLAM3/Vocabulary/ORBvoc.txt",
+    "<PROJECT_ROOT>/data/pubg_fov90.yaml",
+    "<PROJECT_ROOT>/data/manifest.txt",
+    "<PROJECT_ROOT>/results/baseline_fov90"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 58.34469720796915,
+  "assumed_horizontal_fov_degrees": 90,
+  "source_start_seconds_approx": 132,
+  "source_manifest": "<PROJECT_ROOT>/data/manifest.txt",
+  "display": "headless; tracking/local mapping/loop closing enabled"
+}

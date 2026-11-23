@@ -1,0 +1,268 @@
+diff --git a/Thirdparty/DBoW2/DBoW2/FORB.cpp b/Thirdparty/DBoW2/DBoW2/FORB.cpp
+index 1f1990c..b78c2d1 100644
+--- a/Thirdparty/DBoW2/DBoW2/FORB.cpp
++++ b/Thirdparty/DBoW2/DBoW2/FORB.cpp
+@@ -13,7 +13,7 @@
+ #include <vector>
+ #include <string>
+ #include <sstream>
+-#include <stdint-gcc.h>
++#include <cstdint>
+ 
+ #include "FORB.h"
+ 
+diff --git a/Thirdparty/g2o/g2o/core/estimate_propagator.h b/Thirdparty/g2o/g2o/core/estimate_propagator.h
+index 6a16d11..3384075 100644
+--- a/Thirdparty/g2o/g2o/core/estimate_propagator.h
++++ b/Thirdparty/g2o/g2o/core/estimate_propagator.h
+@@ -37,7 +37,7 @@
+ #ifdef _MSC_VER
+ #include <unordered_map>
+ #else
+-#include <tr1/unordered_map>
++#include <unordered_map>
+ #endif
+ 
+ namespace g2o {
+@@ -135,7 +135,7 @@ namespace g2o {
+           size_t operator ()(const OptimizableGraph::Vertex* v) const { return v->id();}
+       };
+ 
+-      typedef std::tr1::unordered_map<OptimizableGraph::Vertex*, AdjacencyMapEntry, VertexIDHashFunction> AdjacencyMap;
++      typedef std::unordered_map<OptimizableGraph::Vertex*, AdjacencyMapEntry, VertexIDHashFunction> AdjacencyMap;
+ 
+     public:
+       EstimatePropagator(OptimizableGraph* g);
+diff --git a/Thirdparty/g2o/g2o/core/hyper_graph.h b/Thirdparty/g2o/g2o/core/hyper_graph.h
+index da6bb3d..077db28 100644
+--- a/Thirdparty/g2o/g2o/core/hyper_graph.h
++++ b/Thirdparty/g2o/g2o/core/hyper_graph.h
+@@ -38,7 +38,7 @@
+ #ifdef _MSC_VER
+ #include <unordered_map>
+ #else
+-#include <tr1/unordered_map>
++#include <unordered_map>
+ #endif
+ 
+ 
+@@ -90,7 +90,7 @@ namespace g2o {
+       typedef std::set<Edge*>                           EdgeSet;
+       typedef std::set<Vertex*>                         VertexSet;
+ 
+-      typedef std::tr1::unordered_map<int, Vertex*>     VertexIDMap;
++      typedef std::unordered_map<int, Vertex*>     VertexIDMap;
+       typedef std::vector<Vertex*>                      VertexContainer;
+ 
+       //! abstract Vertex, your types must derive from that one
+diff --git a/Thirdparty/g2o/g2o/core/marginal_covariance_cholesky.h b/Thirdparty/g2o/g2o/core/marginal_covariance_cholesky.h
+index e7dfce8..c64b30a 100644
+--- a/Thirdparty/g2o/g2o/core/marginal_covariance_cholesky.h
++++ b/Thirdparty/g2o/g2o/core/marginal_covariance_cholesky.h
+@@ -36,7 +36,7 @@
+ #ifdef _MSC_VER
+ #include <unordered_map>
+ #else
+-#include <tr1/unordered_map>
++#include <unordered_map>
+ #endif
+ 
+ 
+@@ -50,7 +50,7 @@ namespace g2o {
+       /**
+        * hash struct for storing the matrix elements needed to compute the covariance
+        */
+-      typedef std::tr1::unordered_map<int, double>     LookupMap;
++      typedef std::unordered_map<int, double>     LookupMap;
+     
+     public:
+       MarginalCovarianceCholesky();
+diff --git a/Thirdparty/g2o/g2o/core/robust_kernel.h b/Thirdparty/g2o/g2o/core/robust_kernel.h
+index 29e1394..0a47c5a 100644
+--- a/Thirdparty/g2o/g2o/core/robust_kernel.h
++++ b/Thirdparty/g2o/g2o/core/robust_kernel.h
+@@ -30,7 +30,7 @@
+ #ifdef _MSC_VER
+ #include <memory>
+ #else
+-#include <tr1/memory>
++#include <memory>
+ #endif
+ #include <Eigen/Core>
+ 
+@@ -74,7 +74,7 @@ namespace g2o {
+     protected:
+       double _delta;
+   };
+-  typedef std::tr1::shared_ptr<RobustKernel> RobustKernelPtr;
++  typedef std::shared_ptr<RobustKernel> RobustKernelPtr;
+ 
+ } // end namespace g2o
+ 
+diff --git a/Thirdparty/g2o/g2o/core/sparse_block_matrix_ccs.h b/Thirdparty/g2o/g2o/core/sparse_block_matrix_ccs.h
+index eb9042c..5936f33 100644
+--- a/Thirdparty/g2o/g2o/core/sparse_block_matrix_ccs.h
++++ b/Thirdparty/g2o/g2o/core/sparse_block_matrix_ccs.h
+@@ -37,7 +37,7 @@
+ #ifdef _MSC_VER
+ #include <unordered_map>
+ #else
+-#include <tr1/unordered_map>
++#include <unordered_map>
+ #endif
+ 
+ namespace g2o {
+@@ -223,7 +223,7 @@ namespace g2o {
+       //! rows of the matrix
+       int rows() const {return _rowBlockIndices.size() ? _rowBlockIndices.back() : 0;}
+ 
+-      typedef std::tr1::unordered_map<int, MatrixType*> SparseColumn;
++      typedef std::unordered_map<int, MatrixType*> SparseColumn;
+ 
+       SparseBlockMatrixHashMap(const std::vector<int>& rowIndices, const std::vector<int>& colIndices) :
+         _rowBlockIndices(rowIndices), _colBlockIndices(colIndices)
+diff --git a/include/Map.h b/include/Map.h
+index 0e0a49c..23f0824 100644
+--- a/include/Map.h
++++ b/include/Map.h
+@@ -24,7 +24,7 @@
+ #include "KeyFrame.h"
+ 
+ #include <set>
+-#include <pangolin/pangolin.h>
++// Pangolin is unused by the Map data structure.
+ #include <mutex>
+ 
+ #include <boost/serialization/base_object.hpp>
+@@ -188,7 +188,7 @@ protected:
+ 
+ 
+     // View of the map in aerial sight (for the AtlasViewer)
+-    GLubyte* mThumbnail;
++    unsigned char* mThumbnail;
+ 
+     bool mIsInUse;
+     bool mHasTumbnail;
+diff --git a/include/MapDrawer.h b/include/MapDrawer.h
+index 635fb21..1f22198 100644
+--- a/include/MapDrawer.h
++++ b/include/MapDrawer.h
+@@ -24,7 +24,7 @@
+ #include"MapPoint.h"
+ #include"KeyFrame.h"
+ #include "Settings.h"
+-#include<pangolin/pangolin.h>
++namespace pangolin { struct OpenGlMatrix; } // headless: declaration only
+ 
+ #include<mutex>
+ 
+diff --git a/include/System.h b/include/System.h
+index 872c86e..7751f58 100644
+--- a/include/System.h
++++ b/include/System.h
+@@ -174,6 +174,8 @@ public:
+     // Information from most recent processed frame
+     // You can call this right after TrackMonocular (or stereo or RGBD)
+     int GetTrackingState();
++    bool WorkersFinishedForDiagnostics();
++    Atlas* GetAtlasForDiagnostics() { return mpAtlas; }
+     std::vector<MapPoint*> GetTrackedMapPoints();
+     std::vector<cv::KeyPoint> GetTrackedKeyPointsUn();
+ 
+diff --git a/src/LoopClosing.cc b/src/LoopClosing.cc
+index 319afb5..70ee374 100644
+--- a/src/LoopClosing.cc
++++ b/src/LoopClosing.cc
+@@ -982,7 +982,7 @@ void LoopClosing::CorrectLoop()
+         unique_lock<mutex> lock(mMutexGBA);
+         mbStopGBA = true;
+ 
+-        mnFullBAIdx++;
++        mnFullBAIdx = true; // C++17: preserve original bool++ semantics
+ 
+         if(mpThreadGBA)
+         {
+@@ -1233,7 +1233,7 @@ void LoopClosing::MergeLocal()
+         unique_lock<mutex> lock(mMutexGBA);
+         mbStopGBA = true;
+ 
+-        mnFullBAIdx++;
++        mnFullBAIdx = true; // C++17: preserve original bool++ semantics
+ 
+         if(mpThreadGBA)
+         {
+@@ -1806,7 +1806,7 @@ void LoopClosing::MergeLocal2()
+         unique_lock<mutex> lock(mMutexGBA);
+         mbStopGBA = true;
+ 
+-        mnFullBAIdx++;
++        mnFullBAIdx = true; // C++17: preserve original bool++ semantics
+ 
+         if(mpThreadGBA)
+         {
+diff --git a/src/Map.cc b/src/Map.cc
+index f1f8cd0..5eb0ec2 100644
+--- a/src/Map.cc
++++ b/src/Map.cc
+@@ -30,7 +30,7 @@ Map::Map():mnMaxKFid(0),mnBigChangeIdx(0), mbImuInitialized(false), mnMapChange(
+ mbFail(false), mIsInUse(false), mHasTumbnail(false), mbBad(false), mnMapChangeNotified(0), mbIsInertial(false), mbIMU_BA1(false), mbIMU_BA2(false)
+ {
+     mnId=nNextId++;
+-    mThumbnail = static_cast<GLubyte*>(NULL);
++    mThumbnail = static_cast<unsigned char*>(NULL);
+ }
+ 
+ Map::Map(int initKFid):mnInitKFid(initKFid), mnMaxKFid(initKFid),/*mnLastLoopKFid(initKFid),*/ mnBigChangeIdx(0), mIsInUse(false),
+@@ -38,7 +38,7 @@ Map::Map(int initKFid):mnInitKFid(initKFid), mnMaxKFid(initKFid),/*mnLastLoopKFi
+                        mnMapChange(0), mbFail(false), mnMapChangeNotified(0), mbIsInertial(false), mbIMU_BA1(false), mbIMU_BA2(false)
+ {
+     mnId=nNextId++;
+-    mThumbnail = static_cast<GLubyte*>(NULL);
++    mThumbnail = static_cast<unsigned char*>(NULL);
+ }
+ 
+ Map::~Map()
+@@ -51,7 +51,7 @@ Map::~Map()
+ 
+     if(mThumbnail)
+         delete mThumbnail;
+-    mThumbnail = static_cast<GLubyte*>(NULL);
++    mThumbnail = static_cast<unsigned char*>(NULL);
+ 
+     mvpReferenceMapPoints.clear();
+     mvpKeyFrameOrigins.clear();
+diff --git a/src/ORBmatcher.cc b/src/ORBmatcher.cc
+index 9129683..d234694 100644
+--- a/src/ORBmatcher.cc
++++ b/src/ORBmatcher.cc
+@@ -25,7 +25,7 @@
+ 
+ #include "Thirdparty/DBoW2/DBoW2/FeatureVector.h"
+ 
+-#include<stdint-gcc.h>
++#include<cstdint>
+ 
+ using namespace std;
+ 
+diff --git a/src/System.cc b/src/System.cc
+index 60d9c51..9ed1bee 100644
+--- a/src/System.cc
++++ b/src/System.cc
+@@ -21,7 +21,7 @@
+ #include "System.h"
+ #include "Converter.h"
+ #include <thread>
+-#include <pangolin/pangolin.h>
++// Headless build: Pangolin display is disabled.
+ #include <iomanip>
+ #include <openssl/md5.h>
+ #include <boost/serialization/base_object.hpp>
+@@ -36,6 +36,8 @@
+ namespace ORB_SLAM3
+ {
+ 
++bool System::WorkersFinishedForDiagnostics() { return mpLocalMapper->isFinished() && mpLoopCloser->isFinished() && !mpLoopCloser->isRunningGBA(); }
++
+ Verbose::eLevel Verbose::th = Verbose::VERBOSITY_NORMAL;
+ 
+ System::System(const string &strVocFile, const string &strSettingsFile, const eSensor sensor,

@@ -1,0 +1,3 @@
+# Preserve upstream patch context and captured program output verbatim.
+source_changes.patch -whitespace
+results/*/run.log -whitespace

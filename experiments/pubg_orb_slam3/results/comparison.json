@@ -1,0 +1,114 @@
+[
+  {
+    "name": "baseline_fov90",
+    "label": "Initial clip",
+    "source": "approximately 02:12\u201302:42",
+    "frames": 900,
+    "duration_s": 30.0,
+    "tracking_ok_frames": 257,
+    "tracking_ok_percent": 28.56,
+    "state_counts": {
+      "0": 1,
+      "1": 551,
+      "2": 257,
+      "3": 91
+    },
+    "map_ids_observed": [
+      0,
+      1
+    ],
+    "longest_contiguous_tracking_s": 8.567,
+    "median_track_call_ms": 51.12,
+    "source_start_s_approx": 132.0,
+    "ground_truth_available": false,
+    "accuracy_measured": false,
+    "trajectory_units": "arbitrary monocular scale; independent maps cannot be combined directly",
+    "tracking_ok_definition": "upstream state == 2; indicates tracker status, not ground-truth accuracy",
+    "wall_seconds": 58.34469720796915,
+    "exported_keyframes": 45,
+    "exported_map_points": 1170,
+    "exit_code": 0,
+    "minimap_association_evidence": {
+      "0.0": {
+        "map_associations": 28917,
+        "in_approx_minimap_rectangle": 13368,
+        "percent": 46.23
+      },
+      "3.0": {
+        "map_associations": 23579,
+        "in_approx_minimap_rectangle": 13246,
+        "percent": 56.18
+      }
+    }
+  },
+  {
+    "name": "walk_fov90",
+    "label": "Outdoor walking, HUD retained",
+    "source": "approximately 02:36\u201302:54",
+    "frames": 540,
+    "duration_s": 18.0,
+    "tracking_ok_frames": 536,
+    "tracking_ok_percent": 99.26,
+    "state_counts": {
+      "1": 4,
+      "2": 536
+    },
+    "map_ids_observed": [
+      0
+    ],
+    "longest_contiguous_tracking_s": 17.867,
+    "median_track_call_ms": 14.6,
+    "source_start_s_approx": 156.0,
+    "ground_truth_available": false,
+    "accuracy_measured": false,
+    "trajectory_units": "arbitrary monocular scale; independent maps cannot be combined directly",
+    "tracking_ok_definition": "upstream state == 2; indicates tracker status, not ground-truth accuracy",
+    "wall_seconds": 29.9353357499931,
+    "exported_keyframes": 35,
+    "exported_map_points": 2001,
+    "exit_code": 0,
+    "minimap_association_evidence": {
+      "0.0": {
+        "map_associations": 63959,
+        "in_approx_minimap_rectangle": 33882,
+        "percent": 52.97
+      },
+      "3.0": {
+        "map_associations": 43598,
+        "in_approx_minimap_rectangle": 32302,
+        "percent": 74.09
+      }
+    }
+  },
+  {
+    "name": "walk_crop_fov90",
+    "label": "Same walking clip, major HUD regions cropped",
+    "source": "approximately 02:36\u201302:54",
+    "frames": 540,
+    "duration_s": 18.0,
+    "tracking_ok_frames": 438,
+    "tracking_ok_percent": 81.11,
+    "state_counts": {
+      "0": 1,
+      "1": 9,
+      "2": 438,
+      "3": 91,
+      "4": 1
+    },
+    "map_ids_observed": [
+      0,
+      1
+    ],
+    "longest_contiguous_tracking_s": 9.167,
+    "median_track_call_ms": 11.8,
+    "source_start_s_approx": 156.0,
+    "ground_truth_available": false,
+    "accuracy_measured": false,
+    "trajectory_units": "arbitrary monocular scale; independent maps cannot be combined directly",
+    "tracking_ok_definition": "upstream state == 2; indicates tracker status, not ground-truth accuracy",
+    "wall_seconds": 28.83036100002937,
+    "exported_keyframes": 135,
+    "exported_map_points": 7331,
+    "exit_code": 0
+  }
+]
