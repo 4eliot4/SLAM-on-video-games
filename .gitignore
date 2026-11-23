@@ -1,0 +1,19 @@
+# Large data, game content and model weights stay out of the repository
+*.dem
+*.mp4
+*.avi
+*.mkv
+*_frames/
+vipe_results/
+*.npz
+*.pth
+*.ckpt
+*.pkl
+*.vhdx
+
+# Python and operating-system files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
