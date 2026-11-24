@@ -8,6 +8,8 @@ __pycache__/
 # perso
 *.mp4
 *.png
+!assets/*.png
+!assets/**/*.png
 *.ply
 *.bin
 *.db

@@ -1,6 +1,6 @@
 # Camera trajectory and dense reconstruction from CS2 gameplay
 
-
+![Alt text](assets/image.png)
 ## Single-clip pilot
 
 COLMAP was used to recover the first-person camera path and a colored point cloud from a 17.75-second CS2 clip. we sampled the 1920 × 1080 recording at 5 fps and resized the frames to 960 × 540. All 89 images shared a pinhole camera model. The initial horizontal field of view of 90° was an assumption, and COLMAP could refine the focal length. The estimator used only images.
