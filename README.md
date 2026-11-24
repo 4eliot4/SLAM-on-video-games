@@ -1,73 +1,45 @@
-# SLAM on Video Games
+# Camera trajectory and dense reconstruction from CS2 gameplay
 
-**Vision Algorithms for Mobile Robotics (VAMR) - Course Project**
+Eliot Bourdariat · ETH Zürich VAMR group project
 
-## Overview
+## Single-clip pilot
 
-This project explores the application of **Simultaneous Localization and Mapping (SLAM)** to video game environments using gameplay recordings.
+I used COLMAP to recover the first-person camera path and a colored point cloud from a 17.75-second CS2 clip. I sampled the 1920 × 1080 recording at 5 fps and resized the frames to 960 × 540. All 89 images shared a pinhole camera model. The initial horizontal field of view of 90° was an assumption, and COLMAP could refine the focal length. The estimator used only images.
 
-The objective is to reconstruct a 3D representation of a virtual environment while simultaneously estimating the camera trajectory of a player from monocular video. By adapting existing SLAM techniques to video games, we aim to address challenges specific to gameplay footage, including dynamic objects, user interface overlays, and scene transitions.
+| Quantity | Result |
+|---|---:|
+| Images registered in one reconstruction | 89 / 89 |
+| Sparse landmarks | 21,930 |
+| Mean sparse reprojection error | 0.393 pixels |
+| Vertices in the fused dense cloud | 873,159 |
 
-An additional goal is to **align recordings from multiple players into a shared map**, allowing their trajectories to be visualized within the same reconstructed environment.
+The reprojection error measures how closely the recovered landmarks project back onto the observed image features. Camera-position accuracy and dense surface accuracy remain unmeasured for this clip.
 
-## Project Objectives
+## Recovering the trajectory
 
-- **3D Reconstruction:** Recover the geometry of a selected game environment from monocular gameplay recordings.
-- **Camera Pose Estimation:** Estimate player camera trajectories using visual SLAM.
-- **Robust Visual Tracking:** Handle dynamic objects, HUD overlays, and abrupt scene changes.
-- **Loop Closure:** Recognize previously visited locations to reduce accumulated drift.
-- **Multi-Player Mapping:** Align trajectories from different gameplay recordings into a common coordinate frame.
-- **Visualization:** Display reconstructed environments and player trajectories in a unified map.
+COLMAP matches SIFT features across frames, initializes a map from two views, and registers additional views using 2D–3D correspondences. Triangulation adds landmarks, and bundle adjustment refines the poses and landmarks together. The trajectory is already present at the end of sparse reconstruction.
 
-## Methodology
+In `selected_sparse/images.txt`, the pose for each registered image maps world coordinates to camera coordinates as **Xc = R Xw + t**. The camera center C is the world point that satisfies **R C + t = 0**, so **C = −Rᵀt**. The following code reads the same poses from the sparse model and orders them by the zero-padded frame filenames.
 
-The project builds upon existing monocular SLAM and Structure-from-Motion (SfM) techniques, with a focus on adapting them to gameplay footage.
+```python
+import numpy as np
+import pycolmap
 
-The planned pipeline consists of:
+model = pycolmap.Reconstruction("selected_sparse")
+frames = sorted(model.images.values(), key=lambda image: image.name)
+centers = np.stack([image.projection_center() for image in frames])
+```
 
-1. **Video Preprocessing:** Extract frames, identify scene transitions, and handle interface overlays.
-2. **Feature Extraction and Matching:** Detect and associate visual features across consecutive frames.
-3. **Visual SLAM:** Estimate camera motion and reconstruct a sparse 3D map using an existing SLAM framework.
-4. **Loop Closure:** Detect revisited regions and improve trajectory consistency.
-5. **Multi-Sequence Alignment:** Register recordings from different players into a shared map.
-6. **Visualization:** Represent reconstructed game areas and estimated player trajectories.
+Each row of `centers` is the estimated first-person viewpoint at one sampled frame. For visualization, connect consecutive rows and overlay the path on `dense/fused.ply`. The cloud and poses share one coordinate system and arbitrary monocular scale. Interpolation between centers draws the line. The estimated positions are the 89 sampled centers.
 
-### Technical Challenges
+## Dense output
 
-- Moving objects and non-static environments
-- HUD elements and other visual overlays
-- Camera cuts, teleportation, and discontinuous motion
-- Motion blur and rapid camera rotations
-- Scale ambiguity inherent to monocular reconstruction
-- Consistent map alignment across independent recordings
+Using the recovered cameras, PatchMatch estimates per-view depths and surface normals. Stereo fusion combines observations that agree across views into `dense/fused.ply`. In the PyCOLMAP 4.2.1 environment used for this pilot, pass `output_type="PLY"` to `stereo_fusion` when writing a PLY file.
 
-## Tools and References
+## Connection to the team experiment
 
-The project investigates established computer vision frameworks, particularly:
+[Yuan’s PUBG experiment](https://github.com/yyyuanfish/pubg-orb-slam3-baseline/tree/a48e738414e4638dea5270fa1fc66f68365193e6) found that 52.97% of map-associated feature observations in the walking trial fell inside the minimap rectangle, even though ORB-SLAM3 reported Tracking OK on 99.26% of frames. These counts motivate testing which landmarks remain useful from a second viewpoint. Shivamm’s CS2 benchmark (see `docs/results_overnight.md` in the team’s VAMR_CS2 repository) describe replay-derived reference trajectories and comparisons over common stretches. The benchmark gives us a way to score a second camera path.
 
-- **ORB-SLAM3:** Visual SLAM, camera tracking, mapping, and loop closure.
-- **COLMAP:** Structure-from-Motion and multi-view 3D reconstruction.
+**Proposed research question.** Does excluding HUD features while building player A’s map improve our ability to localize player B in the same CS2 area?
 
-### References
-
-1. Campos, C., et al. (2021). *ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual–Inertial, and Multimap SLAM.* IEEE Transactions on Robotics, 37(6), 1874–1890.
-2. Schönberger, J. L., & Frahm, J.-M. (2016). *Structure-from-Motion Revisited.* CVPR, 4104–4113.
-3. Richter, S. R., et al. (2016). *Playing for Data: Ground Truth from Computer Games.* ECCV.
-
-## Expected Results
-
-The expected outcome is a working pipeline capable of processing gameplay videos, reconstructing selected parts of a game environment, and estimating camera trajectories.
-
-The final visualization will aim to illustrate how different players navigate the same virtual environment by displaying their trajectories within a shared reconstructed map.
-
-## Course Information
-
-- **Course:** Vision Algorithms for Mobile Robotics (VAMR)
-- **Institution:** ETH Zürich / University of Zürich
-- **Supervisor:** Titus Cieslewski
-- **Submission Deadline:** January 4, 2027
-- **Course Website:** [Robotics and Perception Group — Teaching](https://rpg.ifi.uzh.ch/teaching.html)
-
----
-
-*This repository contains the implementation, experiments, and results developed as part of the VAMR course project.*
+Build two sparse maps from the same frames of A, with and without a HUD feature mask. Keep image dimensions, intrinsics, and frame selection fixed. Localize the same overlapping B frames against each frozen map, using the same query-side mask in both trials. Compare B’s registration fraction and position error on common registered frames. For each map, fit one similarity transform using A’s synchronized replay reference and apply it unchanged to B. This preserves any error in B’s placement relative to A. Yuan’s proposed two-second look-back could then test how viewpoint overlap affects localization. The dense cloud provides the visual setting for both paths. The two-player test is proposed work.

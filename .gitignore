@@ -5,7 +5,12 @@ __pycache__/
 
 # C extensions
 *.so
-
+# perso
+*.mp4
+*.png
+*.ply
+*.bin
+*.db
 # Distribution / packaging
 .Python
 build/
