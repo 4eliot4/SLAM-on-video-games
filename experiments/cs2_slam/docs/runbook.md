@@ -638,6 +638,58 @@ cd ~/cs2 && bash overnight/run_overnight.sh < /dev/null 2>&1 | tee -a overnight/
 cd ~/cs2 && bash overnight/run_overnight.sh clipA_vggtslam < /dev/null 2>&1 | tee -a overnight/console.log
 ```
 
+## Part K, in WSL: the second overnight run (masks, cuts, two players in one map)
+
+[`overnight/run_night2.sh`](../overnight/run_night2.sh) tests the fixes the brief asks for and prepares the shared map. It needs Part J done first, takes about 5 hours, and needs no internet once K4 has passed.
+
+- **HUD:** finds the HUD by comparing each HUD clip with its clean render ([`hud_mask.py`](../scripts/hud_mask.py)), then runs DPV-SLAM, DPVO and ORB-SLAM3 with that area ignored, twice each, plus a second plain run of DPVO and DPV-SLAM for comparison.
+- **Moving players:** finds the players in the clean clips with torchvision's Mask R-CNN ([`player_masks.py`](../scripts/player_masks.py)), then runs DPVO and DPV-SLAM without them, twice each.
+- **Scene cuts:** looks for cuts in every clip ([`cuts.py`](../scripts/cuts.py)), splits D2 at its cut and runs each side on its own.
+- **Two players in one map:** plays B2 then C2, and C2 then B2, as one sequence ([`concat_clips.py`](../scripts/concat_clips.py)), and checks whether ORB-SLAM3, VGGT-SLAM and MASt3R-SLAM put both players in one map ([`merge_eval.py`](../scripts/merge_eval.py)).
+- **Poses for a dense reconstruction:** COLMAP text models of the ground truth and of DPV-SLAM's poses for B2 and C2 ([`tum_to_colmap.py`](../scripts/tum_to_colmap.py)).
+
+The masks need small patches to DPVO ([`patch_dpvo_mask.py`](../scripts/patch_dpvo_mask.py)) and ORB-SLAM3 ([`patch_orbslam3_mask.py`](../scripts/patch_orbslam3_mask.py)). Without a mask, both run exactly as before.
+
+- **K1. Get the new scripts** (Ubuntu, online). Check: the last line lists `lib.sh lib2.sh run_night2.sh smoke_night2.sh`.
+
+```bash
+cd ~/VAMR_CS2 && git pull
+mkdir -p ~/cs2/night2
+cp overnight/lib.sh overnight/lib2.sh overnight/run_night2.sh overnight/smoke_night2.sh ~/cs2/night2/
+cp scripts/*.py ~/cs2/
+ls ~/cs2/night2
+```
+
+- **K2. Patch DPVO.** Check: it prints `Patched .../dpvo/net.py` and `Wrote .../dpvo/cs2_mask.py`.
+
+```bash
+conda activate dpvo
+python ~/VAMR_CS2/scripts/patch_dpvo_mask.py ~/DPVO
+```
+
+- **K3. Patch and rebuild ORB-SLAM3**, outside conda. Takes a minute or two. Check: the last line is `[100%] Built target mono_tum` and no line says `error`.
+
+```bash
+conda deactivate
+conda deactivate
+python3 ~/VAMR_CS2/scripts/patch_orbslam3_mask.py ~/ORB_SLAM3
+cd ~/ORB_SLAM3/build && make -j4 mono_tum 2>&1 | grep -E "error|Built target mono_tum"
+```
+
+- **K4. Smoke test** (online, about 5 minutes). It downloads the Mask R-CNN weights (about 170 MB) once, makes the HUD mask of clip A and runs DPVO and ORB-SLAM3 with it on 150 frames. Check: every line starts with `PASS`.
+
+```bash
+bash ~/cs2/night2/smoke_night2.sh
+```
+
+- **K5. Start it.** Keep the laptop awake as in J1 and leave the window open. Check: `start prep_clip1`, then `ok prep_clip1`.
+
+```bash
+cd ~/cs2 && bash night2/run_night2.sh < /dev/null 2>&1 | tee -a night2/console.log
+```
+
+- **K6. In the morning,** read `D:\cs2data\night2\REPORT.txt`; the HUD mask previews (`*_hud_preview.jpg`) are next to it. To continue a stopped run, run the last line of K5 again; to rerun jobs, put the start of their names after `run_night2.sh`, as in J3.
+
 ## Part I: clean up when the project is done
 
 After the hand-in on 4 January. In PowerShell, enter one line at a time.
