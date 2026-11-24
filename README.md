@@ -2,7 +2,7 @@
 
 How well do today's monocular visual SLAM systems follow a first-person video game? We record Counter-Strike 2 gameplay from match replays and run SLAM systems on it. A replay stores every player's true position and view angles 64 times per second, so every recorded frame comes with exact ground truth, which ordinary game footage cannot give.
 
-This is a mini project for the course Vision Algorithms for Mobile Robotics (VAMR) at the University of Zurich, Fall 2026. The team is Shivamm, Zhenxin and Julian.
+This is our team's mini project for the course Vision Algorithms for Mobile Robotics (VAMR) at the University of Zurich, Fall 2026.
 
 ## Week 1 at a glance
 

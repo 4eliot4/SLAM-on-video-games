@@ -2,7 +2,7 @@
 
 The overnight run (05:13 to 19:38 on 23 November) finished 66 of its 68 jobs; ViPE on clip A and MASt3R-SLAM on clip C hit their time limits. Three results change the week 1 picture. The full HUD multiplies DPVO's and DPV-SLAM's error in steady motion by 20 to 50. The week 1 ranking does not hold on the other players' views. And VGGT-SLAM runs at 14 fps, not 1.1.
 
-**The clips** (see [dataset.md](dataset.md)). A, B and B2 show DEVIL 110 at the same moments: A with the full HUD, B with only the kill feed, weapon and crosshair, B2 clean. C and C2 show his teammate logga- with and without the HUD. D and D2 show an enemy, then DEVIL 110 after the switch at 30 s.
+**The clips** (see [dataset.md](dataset.md)). A, B and B2 show DEVIL 110 at the same moments: A with the full HUD, B with only the kill feed, weapon and crosshair, B2 clean. C and C2 show logga-, a teammate of DEVIL 110, with and without the HUD. D and D2 show an enemy, then DEVIL 110 after the switch at 30 s.
 
 **How to read the numbers.** Errors are ATE as % of the ground-truth path after a Sim(3) fit, on the timing-corrected ground truth, scored as in [week 1](results_week1.md). A dash means fewer than 3 poses in that stretch. Tracked means first to last pose, so it hides gaps: MASt3R-SLAM on A has no pose from 21 to 78 s, and VGGT-SLAM none from 82 to 97 s on C and none from 3 to 39 s on D.
 

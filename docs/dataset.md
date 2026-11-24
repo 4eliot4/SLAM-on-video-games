@@ -18,12 +18,12 @@ The replay and the videos are not in this repository: they are large, and they s
 
 | Clip | File | Player | Ticks (length) | What it shows |
 |---|---|---|---|---|
-| A | `m01_r03_A_devil110_hud.mp4` | DEVIL 110 | 19680–26784 (111 s) | The full round. About the first 19 s is freeze time. He survives the round. |
+| A | `m01_r03_A_devil110_hud.mp4` | DEVIL 110 | 19680–26784 (111 s) | The full round. About the first 19 s is freeze time. DEVIL 110 survives the round. |
 | B | `m01_r03_B_devil110_killfeed.mp4` | DEVIL 110 | 19680–26784 (111 s) | Same as A, with the kill feed, weapon and crosshair only |
 | B2 | `m01_r03_B2_devil110_clean.mp4` | DEVIL 110 | 19680–26784 (111 s) | Same as A, clean. **Benchmarked in week 1 as `clip1`.** |
 | C | `m01_r03_C_logga_hud.mp4` | logga- | 19680–26784 (111 s) | A teammate whose path overlaps: top mid from about 0:44, the run towards B through A short from about 1:26, then B site |
 | C2 | `m01_r03_C2_logga_clean.mp4` | logga- | 19680–26784 (111 s) | Same as C, clean |
-| D | `m01_r03_D_switch_hud.mp4` | An enemy, then DEVIL 110 | 22919–26759 (60 s) | The death-and-switch clip: at tick 24839 (30.0 s into the clip) DEVIL 110 kills this enemy and the camera switches to him. Both sides of the cut look at the same area from opposite directions. |
+| D | `m01_r03_D_switch_hud.mp4` | An enemy, then DEVIL 110 | 22919–26759 (60 s) | The death-and-switch clip: at tick 24839 (30.0 s into the clip) DEVIL 110 kills this enemy and the camera switches to DEVIL 110's view. Both sides of the cut look at the same area from opposite directions. |
 | D2 | `m01_r03_D2_switch_clean.mp4` | Same as D | 22919–26759 (60 s) | Same as D, clean |
 
 **Planned:**
