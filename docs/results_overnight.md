@@ -4,7 +4,7 @@ The overnight run (05:13 to 19:38 on 23 November) finished 66 of its 68 jobs; Vi
 
 **The clips** (see [dataset.md](dataset.md)). A, B and B2 show DEVIL 110 at the same moments: A with the full HUD, B with only the kill feed, weapon and crosshair, B2 clean. C and C2 show his teammate logga- with and without the HUD. D and D2 show an enemy, then DEVIL 110 after the switch at 30 s.
 
-**How to read the numbers.** Errors are ATE as % of the ground-truth path after a Sim(3) fit, on the timing-corrected ground truth, scored as in [week 1](results_week1.md). A dash means fewer than 3 poses in that stretch. Tracked means first to last pose, so it hides gaps: MASt3R-SLAM on A has no pose from 21 to 78 s, and VGGT-SLAM none from 82 to 97 s on C and almost none before 39 s on D.
+**How to read the numbers.** Errors are ATE as % of the ground-truth path after a Sim(3) fit, on the timing-corrected ground truth, scored as in [week 1](results_week1.md). A dash means fewer than 3 poses in that stretch. Tracked means first to last pose, so it hides gaps: MASt3R-SLAM on A has no pose from 21 to 78 s, and VGGT-SLAM none from 82 to 97 s on C and none from 3 to 39 s on D.
 
 The jobs are in [`overnight/run_overnight.sh`](../overnight/run_overnight.sh), and every number below is in [`results/overnight_2026-11-23/`](../results/overnight_2026-11-23).
 
@@ -46,7 +46,7 @@ The same comparison on the other two views, clean → with the HUD:
 
 - **Full HUD (A):** in steady motion, DPV-SLAM's error rises 20×, DPVO's up to 50× and VGGT-SLAM's 3×, and ORB-SLAM3's biggest map shrinks to 9 s. In the firefight every system is 3 to 8 times worse.
 - **Kill feed, weapon and crosshair (B):** in steady motion DPVO, DPV-SLAM and ORB-SLAM3 lose nothing (0.11 % each). In the firefight, where the weapon animates and kill notices appear, DPV-SLAM reaches 9.07 % and DPVO 13.63 %, against 1.99–4.84 % clean. VGGT-SLAM doubles its steady error, and MASt3R-SLAM loses track at 30 s instead of 69 s.
-- **The HUD on C and D:** DPVO and DPV-SLAM are 2 to 5 times worse than on the clean versions. VGGT-SLAM's error goes both ways, but it stops taking keyframes for long stretches: none from 82 to 97 s in C, almost none before 39 s in D. ORB-SLAM3's biggest map in C (80–111 s) is wrong, at 9.47 %, and in D no map lasts 2 s.
+- **The HUD on C and D:** DPVO and DPV-SLAM are 2 to 5 times worse than on the clean versions. VGGT-SLAM's error goes both ways, but it stops taking keyframes for long stretches: none from 82 to 97 s in C and none from 3 to 39 s in D. ORB-SLAM3's biggest map in C (80–111 s) is wrong, at 9.47 %, and in D no map lasts 2 s.
 - **MASt3R-SLAM slows to 0.4–1.0 fps on the full-HUD clips** (3–5 fps otherwise) and hit the 1 h limit on C. Only there did it relocalize (A at 78 s, D at 30.5 s), with poor poses afterwards (17 and 21 %). The HUD, the same in every frame, probably makes frames look alike to its image retrieval.
 - **Whole-clip scores hide all of this.** On A and B, DPVO and DPV-SLAM score 4.40–5.92 %, inside the 3.70–6.10 % of the clean repeats. VGGT-SLAM is worse with the HUD in each part of the clip, yet scores 2.46 % on A against 2.60 % on B2. Score game footage by stretch.
 
@@ -68,6 +68,23 @@ No system wins on every view. ATE (% of path); D2 is scored on each side of the 
 - **The camera switch breaks everyone.** Each half of D2 scores 2.55–5.23 %, but the whole clip 8.51–10.56 %: the systems join the two players' paths as one continuous motion.
 - **ViPE on C2 took 4.5 h (0.10 fps),** about 100 times slower than DPVO, for a similar error.
 
+## Steady motion on C2 and D2
+
+The precision ranking and the HUD effect both hold beyond B2. We scored every run of C2 and D2 on the stretch where ORB-SLAM3 held its biggest map, and the HUD versions C and D on the same stretches (24 November; [`extra.txt`](../results/overnight_2026-11-23/extra.txt)). ATE (% of path); **bold** is the best in each column:
+
+| System | C2, 42–61.9 s (3,656 units) | C with the HUD, same stretch | D2, 11.9–26.7 s (1,072 units) | D with the HUD, same stretch |
+|---|---|---|---|---|
+| DPVO | **0.06** | 4.96 | 0.10 | 15.51 |
+| DPV-SLAM | 0.07 | 4.54 | 0.11 | **10.73** |
+| ORB-SLAM3, biggest map | 0.12 | – | **0.09** | – |
+| ViPE | 0.18 | not run | not run | not run |
+| VGGT-SLAM 2.0 | 2.09 | **1.58** | 4.18 | – |
+| MASt3R-SLAM, no intrinsics | – | timed out | – | 15.95 |
+
+- **The ranking holds on all three clean views.** DPVO, DPV-SLAM and ORB-SLAM3 stay at 0.06–0.12 %, about 1–4 game units. VGGT-SLAM scores 2.09 and 4.18 %, 17 to 46 times worse.
+- **So does the HUD effect.** On these stretches the HUD makes DPVO and DPV-SLAM 65 to 155 times worse.
+- **VGGT-SLAM keeps 2 to 4 times fewer keyframes with the HUD:** 121 against 266 on A and B2, 77 against 315 on C and C2, and 48 against 179 on D and D2. That leaves gaps of up to 36 s (D, 3–39 s).
+
 ## B2 at 30 fps
 
 At 30 fps the firefight gets easier, but DPVO and DPV-SLAM break near the start, so the whole clip gets worse. ATE (% of path); for 15 fps, the range over 3 runs. There is one run at 30 fps, so treat its numbers as indicative.
@@ -88,12 +105,14 @@ At 30 fps the firefight gets easier, but DPVO and DPV-SLAM break near the start,
 
 - **ViPE on A** stopped at its 6 h limit. It finished tracking after 2.5 h and was still refining depth; on B2 and C2 the whole run took 4.0 and 4.5 h.
 - **MASt3R-SLAM on C** stopped at its 1 h limit, running at about 0.4 fps.
-- **DPVO on D looks suspect.** It ran twice as fast as on D2 (46 against 93 s) with half the GPU memory (1.0 against 2.1 GB). Treat its 12.25 % with care until we check it.
+- **DPVO on D ran oddly fast:** twice as fast as on D2 (46 against 93 s), with half the GPU memory (1.0 against 2.1 GB). But it tracked normally: its first 450 frames hold 432 different positions, against 436 on D2, and its error matches DPV-SLAM's on D. Its result stands; the short run time is unexplained.
 
 The runner now allows 12 h for ViPE and 3 h for MASt3R-SLAM.
 
 ## Next
 
-- Score C2, C, D2 and D on the stretches where ORB-SLAM3 held its biggest clean map (C2 42–62 s, D2 12–27 s), to test the steady-motion ranking beyond B2.
+- Done on 24 November: C2, C, D2 and D scored on their steady stretches (above).
+- Choose the base system to adapt, add a HUD mask, and measure how much accuracy comes back on A, C and D. A and B2 are in sync frame for frame, so the pixels that differ between them mark the HUD and the weapon.
+- Detect the scene cut in D2 and start a new map there.
+- Merge the maps of two players (B2 and C2), and draw the estimated paths on the de_mirage map.
 - Optional: ViPE on A and MASt3R-SLAM on C with the longer limits, only if the report needs them.
-- Try masking the HUD. A and B2 are in sync frame for frame, so the pixels that differ between them mark the HUD and the weapon. Blank those in A's frames and rerun the fast systems.

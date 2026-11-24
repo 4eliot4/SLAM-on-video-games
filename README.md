@@ -31,6 +31,7 @@ We ran the same systems on the other clips: A (full HUD) and B (kill feed, weapo
 - **No system wins on every view.** VGGT-SLAM is best on B2 but worst on C2. DPV-SLAM is never worse than second. ORB-SLAM3 stays the most precise wherever it holds a map (0.09–0.20 %).
 - **The camera switch in D2 breaks every system.** Each half scores 2.6–5.2 %, the whole clip 8.5–10.6 %: they join the two players' paths as one motion.
 - **30 fps** helps in the firefight (1.3–1.5 % against 2.0–4.8 %), but DPVO and DPV-SLAM break near the start and do worse on the whole clip. We keep 15 fps.
+- **Steady motion on C2 and D2** confirms B2: DPVO, DPV-SLAM and ORB-SLAM3 stay at 0.06–0.12 % of the path, and the HUD makes DPVO and DPV-SLAM 65 to 155 times worse on the same stretches.
 
 Tables and notes are in [docs/results_overnight.md](docs/results_overnight.md), the raw numbers in [`results/overnight_2026-11-23/`](results/overnight_2026-11-23).
 
@@ -114,6 +115,7 @@ None of their code is copied into this repository: the runbook clones each one. 
 - **Week 1 (done):** six systems on clip B2, with the timing correction.
 - **Overnight run (done, 23 November):** repeats on B2, the HUD test on A and B, the other views C, C2, D and D2, and B2 at 30 fps. ViPE on A and MASt3R-SLAM on C hit their time limits.
 - **Next:**
-  - score C2 and D2 on their steady stretches, to test the precision ranking beyond B2;
-  - mask the HUD in clip A and run the fast systems again;
+  - choose the base system and add a HUD mask, then measure how much accuracy comes back on A, C and D;
+  - detect the scene cut in D2 and start a new map there;
+  - merge the maps of two players (B2 and C2) and draw the estimated paths on the de_mirage map;
   - write the report.
