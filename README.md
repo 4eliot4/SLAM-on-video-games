@@ -14,13 +14,25 @@ We ran six systems on clip B2: 111 s of one player's view, with the HUD and weap
 | DPV-SLAM | 4.35 % | 0.11 % | 4.59 % | 9.7 | 2.7 |
 | DPVO | 6.10 % | 0.23 % | 8.36 % | 10.5 | 2.1 |
 | MASt3R-SLAM, no intrinsics | lost at 69 s | 1.91 % | lost | 3.2 | 7.8 |
-| VGGT-SLAM 2.0 | **2.60 %** | 0.92 % | **1.71 %** | 1.1 | 5.3 |
+| VGGT-SLAM 2.0 | **2.60 %** | 0.92 % | **1.71 %** | 14.0 | 5.3 |
 | ViPE | 5.74 % | 0.21 % | 8.13 % | 0.11 | 7.8 |
 
 - **Steady movement:** classical ORB-SLAM3 and the optimization-based DPV-SLAM are the most precise, at about 5 game units (12 cm) of error over 117 m.
 - **Fast flicks, a dark corridor and a firefight:** most systems lose track or drift. VGGT-SLAM survives them, and that is why it wins the whole clip.
+- **Repeat runs:** VGGT-SLAM repeats exactly. DPVO and DPV-SLAM agree to 0.11–0.23 % in the steady part, but range over 3.70–6.10 % on the whole clip, so small whole-clip differences between them are noise.
 
 All tables, notes and findings are in [docs/results_week1.md](docs/results_week1.md).
+
+## Overnight run, 23 November: the HUD test and more views
+
+We ran the same systems on the other clips: A (full HUD) and B (kill feed, weapon and crosshair), which show the same moments as B2; C2 and C, a teammate's view without and with the HUD; and D2 and D, an enemy's view that switches to DEVIL 110 after 30 s. We also repeated the B2 runs and ran B2 at 30 fps.
+
+- **The HUD is the largest effect we measured.** With the full HUD, DPVO's and DPV-SLAM's error in steady motion rises from 0.11 % to 2.24–5.95 %, VGGT-SLAM's triples, and ORB-SLAM3's maps shrink or go wrong. The kill feed with the weapon costs nothing in steady motion, but DPVO and DPV-SLAM reach 9–14 % in the firefight, against 2–5 % clean.
+- **No system wins on every view.** VGGT-SLAM is best on B2 but worst on C2. DPV-SLAM is never worse than second. ORB-SLAM3 stays the most precise wherever it holds a map (0.09–0.20 %).
+- **The camera switch in D2 breaks every system.** Each half scores 2.6–5.2 %, the whole clip 8.5–10.6 %: they join the two players' paths as one motion.
+- **30 fps** helps in the firefight (1.3–1.5 % against 2.0–4.8 %), but DPVO and DPV-SLAM break near the start and do worse on the whole clip. We keep 15 fps.
+
+Tables and notes are in [docs/results_overnight.md](docs/results_overnight.md), the raw numbers in [`results/overnight_2026-11-23/`](results/overnight_2026-11-23).
 
 ## Repository layout
 
@@ -28,10 +40,13 @@ All tables, notes and findings are in [docs/results_week1.md](docs/results_week1
 |---|---|
 | [`docs/runbook.md`](docs/runbook.md) | Every step and command we ran, from recording the clips to the results tables |
 | [`docs/results_week1.md`](docs/results_week1.md) | Week 1 results, findings and the timing correction |
+| [`docs/results_overnight.md`](docs/results_overnight.md) | The overnight run of 23 November: repeats, the HUD test, the other views and 30 fps |
 | [`docs/dataset.md`](docs/dataset.md) | The clips, how they were recorded, the camera intrinsics and what the videos contain |
 | [`scripts/`](scripts) | Ground truth, conversion and scoring scripts (see below) |
 | [`configs/`](configs) | Camera files for DPVO, MASt3R-SLAM and ORB-SLAM3, and the WSL settings |
 | [`results/clip1/`](results/clip1) | The scoring output for clip B2, as text and CSV |
+| [`results/overnight_2026-11-23/`](results/overnight_2026-11-23) | The overnight run's report, and every run and stretch as CSV |
+| [`overnight/`](overnight) | The unattended runner for all other clips: one job after another, with time limits, logs and a report, and it can resume |
 
 | Script | What it does |
 |---|---|
@@ -43,6 +58,7 @@ All tables, notes and findings are in [docs/results_week1.md](docs/results_week1
 | `make_rgb_list.py` | The image list that ORB-SLAM3's `mono_tum` example reads |
 | `shift_gt.py`, `rescore.sh`, `timing_check.sh` | Find and correct a constant delay between the frames and the ground truth, then score every run again |
 | `patch_orbslam3.sh` | Our changes to ORB-SLAM3: build on Ubuntu 22.04, save the biggest map, no 3D viewer |
+| `find_player.py` | The exact in-game name of a player from part of it, for `gt_from_demo.py` |
 
 ## Reproducing the results
 
@@ -68,8 +84,11 @@ python span.py clip1 27.4 69.1 31.1:65.3 19.3:65 65:82 82:111
 - **ORB-SLAM3's viewer:** it crashes under WSL right after `Starting the Viewer`. Its example also saves only the last of its maps, so we patch it to save the biggest one as well.
 - **Conda during C++ builds:** leave conda (run `conda deactivate` twice) before building Pangolin or ORB-SLAM3. Otherwise CMake picks up conda's image libraries.
 - **VGGT-SLAM:** it needs the SALAD checkpoint `dino_salad.ckpt` for loop closure, and nothing downloads it automatically.
-- **MASt3R-SLAM:** once tracking is lost, it often never relocalizes. Keep its output anyway, and compare it on the stretch it tracked.
-- **ViPE:** its `pose_only_long` pipeline took about 4 hours for 111 s of video on an 8 GB laptop GPU. Turn off sleep first: a sleep pauses the run and spoils its timing.
+- **MASt3R-SLAM:** once tracking is lost, it rarely relocalizes; it did only on full-HUD clips, and then badly. Keep its output anyway, and compare it on the stretch it tracked.
+- **ViPE:** its `pose_only_long` pipeline took 4 to 4.5 hours for 111 s of video on an 8 GB laptop GPU, and more than 6 hours with the full HUD. Turn off sleep first: a sleep pauses the run and spoils its timing.
+- **VGGT-SLAM's `Average FPS`:** it counts only the frames it keeps as keyframes. Time the whole run instead.
+- **Game HUDs:** score by stretch. Whole-clip scores hid the HUD's effect almost completely.
+- **Unattended runs:** start them with `< /dev/null`. Under `timeout`, ffmpeg otherwise stops to wait for the terminal, and the run hangs without an error.
 - **Monocular start-up:** no monocular system can measure depth while the player stands still in freeze time. Start the scoring after freeze time, or report it separately.
 
 ## Data
@@ -88,12 +107,13 @@ The replay (`.dem`) and the videos are not in this repository: they are large an
 | evo | [MichaelGrupp/evo](https://github.com/MichaelGrupp/evo) | GPLv3 |
 | demoparser2, awpy | [LaihoE/demoparser](https://github.com/LaihoE/demoparser), [pnxenopoulos/awpy](https://github.com/pnxenopoulos/awpy) | MIT |
 
-None of their code is copied into this repository: the runbook clones each one.
+None of their code is copied into this repository: the runbook clones each one. The commits we used are listed in [docs/results_week1.md](docs/results_week1.md#versions).
 
 ## Status
 
 - **Week 1 (done):** six systems on clip B2, with the timing correction.
+- **Overnight run (done, 23 November):** repeats on B2, the HUD test on A and B, the other views C, C2, D and D2, and B2 at 30 fps. ViPE on A and MASt3R-SLAM on C hit their time limits.
 - **Next:**
-  - a HUD test on clips A and B, which share B2's ground truth;
-  - more player views (C2, and D2 with its camera switch);
-  - the fast systems at 30 fps.
+  - score C2 and D2 on their steady stretches, to test the precision ranking beyond B2;
+  - mask the HUD in clip A and run the fast systems again;
+  - write the report.

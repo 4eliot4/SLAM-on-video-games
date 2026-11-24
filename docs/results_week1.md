@@ -12,25 +12,25 @@
 - **Tracked:** the time span the run's poses cover, as a share of the clip.
 - **Ground truth:** shifted by 2/60 s; see [Timing correction](#timing-correction).
 
-The exact commands are in [runbook.md](runbook.md), and the raw numbers are in [`results/clip1/`](../results/clip1).
+The exact commands are in [runbook.md](runbook.md), and the raw numbers are in [`results/clip1/`](../results/clip1). Repeat runs of these systems, and the other clips, are in [results_overnight.md](results_overnight.md).
 
 ## Main table
 
 | System | Tracked (%) | ATE (% of path) | RMSE (game units) | Speed (fps) | Peak GPU memory (GB) | Notes |
 |---|---|---|---|---|---|---|
-| ORB-SLAM3, biggest map | 31 | 0.10\* | 4.7 | 65.5§ | – (CPU) | Started a map 12 times, so it lost track about 11 times. Its biggest map covers 31.1–65.3 s (141 keyframes); its last map only 107.4–111 s. |
-| DPV-SLAM | 100 | 4.35 | 503 | 9.7 | 2.7 | DPVO with loop closure. |
-| DPVO | 100 | 6.10 | 706 | 10.5 | 2.1 | No loop closure; loop closure cuts the error by 29 %. |
+| ORB-SLAM3, biggest map | 31 | 0.10\* | 4.7 | 65.5§ | – (CPU) | Started a map 12 times, so it lost track about 11 times. Its biggest map covers 31.1–65.3 s (141 keyframes); its last map only 107.4–111 s. Repeat runs on 23 Nov: biggest maps over 17 and 29 % of the clip, at 0.20 and 0.09 %. |
+| DPV-SLAM | 100 | 4.35 | 503 | 9.7 | 2.7 | DPVO with loop closure. Repeat runs on 23 Nov scored 3.70 and 5.47 %. |
+| DPVO | 100 | 6.10 | 706 | 10.5 | 2.1 | No loop closure. Repeat runs on 23 Nov scored 3.94 and 4.65 %, so the 29 % gain from loop closure in this run is within run-to-run noise. |
 | MASt3R-SLAM, our intrinsics | 25 | 2.55\* | 24.9 | 5.3 | 7.1 | Lost track at 27.4 s and never relocalized (21 keyframes). |
 | MASt3R-SLAM, no intrinsics | 62 | 2.64\* | 184 | 3.2 | 7.8 | Lost track at 69.1 s and never relocalized (100 keyframes). |
-| VGGT-SLAM 2.0 | 100 | 2.60 | 300 | 1.1† | 5.3 | Lowest error on the whole clip; 266 keyframes, no gap longer than 3 s. |
+| VGGT-SLAM 2.0 | 100 | 2.60 | 300 | 14.0† | 5.3 | Lowest error on the whole clip; 266 keyframes, no gap longer than 3 s. A repeat run gave identical poses. |
 | ViPE | 100 | 5.74 | 664 | 0.11‡ | 7.8 | A pose for every frame. Its own focal length estimate, 359.9 px, is within 0.04 % of ours. About 4 h of compute. |
 
 \* Only over the part the run tracked, so it cannot be compared with the full-clip rows; the tables below compare every run on the same stretches.
 
 **Speed notes**
 - **Wall-clock time:** speed counts the whole run, including model loading.
-- † **VGGT-SLAM:** the run includes downloading 5 GB of weights the first time.
+- † **VGGT-SLAM:** timed on the repeat run of 23 November: 1,666 frames in 119 s, loading included. The first run took 25 min because it downloaded 5 GB of weights. The `Average FPS` line VGGT-SLAM prints counts only its keyframes.
 - ‡ **ViPE:** the laptop slept during the run, so this uses only the awake time, about 4.0 h of the 4.8 h timed. We estimated it from the GPU log, which gains a line about every 1.03 s while the laptop is awake.
 - § **ORB-SLAM3:** 1 ÷ its mean tracking time per frame (15.3 ms on the CPU). This leaves out loading the vocabulary and the mapping that runs in parallel threads.
 
@@ -99,4 +99,15 @@ Each recorded frame shows the game 33 ms, or two frames at 60 fps, before its ti
 
 ## Versions
 
-Every system was cloned on 21–23 November 2026 from its default branch, except MASt3R-SLAM, which used its `windows` branch. The install commands and the changes we made (ORB-SLAM3 patches, the VGGT-SLAM loop-closure checkpoint) are in [runbook.md](runbook.md).
+Every system was cloned on 21–23 November 2026 from its default branch, except MASt3R-SLAM, which used its `windows` branch. To reproduce exactly, check out these commits after cloning (`git checkout <commit>`):
+
+| Repository | Commit |
+|---|---|
+| DPVO (DPVO and DPV-SLAM) | `0ac95b6` |
+| MASt3R-SLAM, `windows` branch | `6717231` |
+| VGGT-SLAM | `35327ac` |
+| ViPE | `ead2e00` |
+| ORB-SLAM3 | `4452a3c` |
+| Pangolin (`v0.8`, ORB-SLAM3's viewer library) | `aff6883c` |
+
+The install commands and the changes we made (ORB-SLAM3 patches, the VGGT-SLAM loop-closure checkpoint) are in [runbook.md](runbook.md).

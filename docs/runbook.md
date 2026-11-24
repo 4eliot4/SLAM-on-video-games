@@ -4,7 +4,7 @@ This is the procedure we ran in November 2026, from recording the clips to the t
 
 ## Before you start
 
-Five quick checks on the Windows laptop prevent the most likely failures. Everything in this tab runs on that laptop: Parts A and B in Windows, Parts C to H inside Ubuntu (WSL2).
+Five quick checks on the Windows laptop prevent the most likely failures. Everything in this runbook runs on that laptop: Parts A and B in Windows, Parts C to H and J inside Ubuntu (WSL2).
 
 - **Keep C: clean; everything goes on D:.** About 100 GB free on D: is enough: our rough estimate is 50 to 70 GB for Ubuntu, CUDA, the conda environments, model weights and videos. Write down C:'s free space now (File Explorer, This PC) to compare after the cleanup in Part I.
 - **Update the NVIDIA driver** in the NVIDIA App. NVIDIA's WSL guide says this Windows driver is the only driver you need, also for Ubuntu.
@@ -607,6 +607,35 @@ cd ~/cs2
 python shift_gt.py clip1
 bash rescore.sh clip1
 bash timing_check.sh clip1 results/clip1_orbslam3big_sec.txt
+```
+
+## Part J, in WSL: run everything else unattended
+
+[`overnight/run_overnight.sh`](../overnight/run_overnight.sh) runs the rest of the plan in one go. It prepares clips A, B, C, C2, D and D2 and clip 1 at 30 fps, makes their ground truth (shifted by 2/60 s as in H6), and runs DPV-SLAM, DPVO, ORB-SLAM3, MASt3R-SLAM and VGGT-SLAM on each. Then it repeats the fast systems on clip 1 and runs ViPE on A and C2. Each job has a time limit; a failed job is logged and skipped, and finished jobs are remembered, so running it again resumes. After every job it updates `~/cs2/overnight/REPORT.txt` and copies it to `D:\cs2data\overnight\REPORT.txt`. It needs no internet. Expect about 4 hours before ViPE, which then takes 4 to 6 hours or more per clip. Our run is in [results_overnight.md](results_overnight.md).
+
+It needs Parts B to H done first: the environments, `~/cs2/clips` with the seven videos, `~/cs2/m01.dem` and the scripts and camera files in `~/cs2`.
+
+- **J1. Keep the laptop awake** (PowerShell, one line at a time). Keep the charger in and the lid open, and pause Windows Update for a week, so it does not restart overnight. Check: neither line prints anything.
+
+```powershell
+powercfg /change standby-timeout-ac 0
+powercfg /change hibernate-timeout-ac 0
+```
+
+- **J2. Start it** (Ubuntu). This copies the runner and its helper scripts from the clone into `~/cs2` and starts it. Leave the window open; closing it stops the run. Check: `start prep_clipA`, then `ok prep_clipA` a few minutes later.
+
+```bash
+mkdir -p ~/cs2/overnight
+cd ~/VAMR_CS2
+cp overnight/lib.sh overnight/run_overnight.sh ~/cs2/overnight/
+cp scripts/shift_gt.py scripts/make_rgb_list.py scripts/vipe_to_tum.py scripts/find_player.py ~/cs2/
+cd ~/cs2 && bash overnight/run_overnight.sh < /dev/null 2>&1 | tee -a overnight/console.log
+```
+
+- **J3. In the morning,** read `D:\cs2data\overnight\REPORT.txt`, or run `cat ~/cs2/overnight/REPORT.txt`. To stop early, press Ctrl+C. To continue later, run the last line of J2 again. To run jobs again, finished or not, put the start of their names after `run_overnight.sh`. Check: the Jobs section lists every job as ok, failed or timeout.
+
+```bash
+cd ~/cs2 && bash overnight/run_overnight.sh clipA_vggtslam < /dev/null 2>&1 | tee -a overnight/console.log
 ```
 
 ## Part I: clean up when the project is done
