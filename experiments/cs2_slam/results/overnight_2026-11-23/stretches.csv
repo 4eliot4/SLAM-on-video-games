@@ -1,0 +1,295 @@
+run,start_s,end_s,ate_pct,rmse_units,path_units,first_pose_s,last_pose_s,note
+clip1_dpvo,0.0,27.4,7.51,73.1,974,0.0,27.4,
+clip1_dpvor2,0.0,27.4,11.03,107.4,974,0.0,27.4,
+clip1_dpvor3,0.0,27.4,9.38,91.3,974,0.0,27.4,
+clip1_dpvslam,0.0,27.4,15.33,149.3,974,0.0,27.4,
+clip1_dpvslamr2,0.0,27.4,8.54,83.2,974,0.0,27.4,
+clip1_dpvslamr3,0.0,27.4,5.61,54.7,974,0.0,27.4,
+clip1_mast3r_calib,0.0,27.4,2.55,24.9,974,0.0,27.4,
+clip1_mast3r_nocalib,0.0,27.4,2.9,28.3,974,0.0,27.4,
+clip1_orbslam3,0.0,27.4,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3big,0.0,27.4,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r2,0.0,27.4,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r2big,0.0,27.4,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r3,0.0,27.4,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r3big,0.0,27.4,,,,,,"fewer than 3 poses, skipped"
+clip1_vggtslam,0.0,27.4,2.03,19.5,959,0.0,27.3,
+clip1_vggtslamr2,0.0,27.4,2.03,19.5,959,0.0,27.3,
+clip1_vipe,0.0,27.4,5.5,53.6,974,0.0,27.4,
+clip1_dpvo,0.0,69.1,3.82,265.7,6954,0.0,69.1,
+clip1_dpvor2,0.0,69.1,3.58,249.1,6954,0.0,69.1,
+clip1_dpvor3,0.0,69.1,6.06,421.1,6954,0.0,69.1,
+clip1_dpvslam,0.0,69.1,4.9,340.5,6954,0.0,69.1,
+clip1_dpvslamr2,0.0,69.1,4.62,321.1,6954,0.0,69.1,
+clip1_dpvslamr3,0.0,69.1,6.96,484.1,6954,0.0,69.1,
+clip1_mast3r_calib,0.0,69.1,2.55,24.9,974,0.0,27.4,
+clip1_mast3r_nocalib,0.0,69.1,2.64,183.6,6954,0.0,69.1,
+clip1_orbslam3,0.0,69.1,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3big,0.0,69.1,0.1,4.7,4607,31.1,65.3,
+clip1_orbslam3r2,0.0,69.1,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r2big,0.0,69.1,0.2,5.3,2637,44.3,63.4,
+clip1_orbslam3r3,0.0,69.1,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r3big,0.0,69.1,0.09,4.0,4468,31.1,63.4,
+clip1_vggtslam,0.0,69.1,1.78,123.0,6912,0.0,67.7,
+clip1_vggtslamr2,0.0,69.1,1.78,123.0,6912,0.0,67.7,
+clip1_vipe,0.0,69.1,1.04,72.1,6954,0.0,69.1,
+clip1_dpvo,31.1,65.3,0.23,10.5,4602,31.1,65.3,
+clip1_dpvor2,31.1,65.3,0.11,5.0,4602,31.1,65.3,
+clip1_dpvor3,31.1,65.3,0.11,5.0,4602,31.1,65.3,
+clip1_dpvslam,31.1,65.3,0.11,5.0,4602,31.1,65.3,
+clip1_dpvslamr2,31.1,65.3,0.14,6.5,4602,31.1,65.3,
+clip1_dpvslamr3,31.1,65.3,0.11,5.3,4602,31.1,65.3,
+clip1_mast3r_calib,31.1,65.3,,,,,,"fewer than 3 poses, skipped"
+clip1_mast3r_nocalib,31.1,65.3,1.91,81.8,4292,31.3,62.1,
+clip1_orbslam3,31.1,65.3,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3big,31.1,65.3,0.1,4.7,4560,31.1,64.5,
+clip1_orbslam3r2,31.1,65.3,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r2big,31.1,65.3,0.2,5.3,2637,44.3,63.4,
+clip1_orbslam3r3,31.1,65.3,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r3big,31.1,65.3,0.09,4.0,4468,31.1,63.4,
+clip1_vggtslam,31.1,65.3,0.92,40.5,4389,31.1,62.6,
+clip1_vggtslamr2,31.1,65.3,0.92,40.5,4389,31.1,62.6,
+clip1_vipe,31.1,65.3,0.21,9.8,4602,31.1,65.3,
+clip1_dpvo,19.3,65.0,2.59,168.3,6491,19.3,65.0,
+clip1_dpvor2,19.3,65.0,1.25,81.4,6491,19.3,65.0,
+clip1_dpvor3,19.3,65.0,4.55,295.1,6491,19.3,65.0,
+clip1_dpvslam,19.3,65.0,1.01,65.8,6491,19.3,65.0,
+clip1_dpvslamr2,19.3,65.0,1.34,87.1,6491,19.3,65.0,
+clip1_dpvslamr3,19.3,65.0,3.39,220.1,6491,19.3,65.0,
+clip1_mast3r_calib,19.3,65.0,2.41,22.7,940,19.3,27.4,
+clip1_mast3r_nocalib,19.3,65.0,2.22,138.2,6222,19.3,62.1,
+clip1_orbslam3,19.3,65.0,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3big,19.3,65.0,0.1,4.7,4560,31.1,64.5,
+clip1_orbslam3r2,19.3,65.0,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r2big,19.3,65.0,0.2,5.3,2637,44.3,63.4,
+clip1_orbslam3r3,19.3,65.0,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r3big,19.3,65.0,0.09,4.0,4468,31.1,63.4,
+clip1_vggtslam,19.3,65.0,1.61,100.8,6276,19.4,62.6,
+clip1_vggtslamr2,19.3,65.0,1.61,100.8,6276,19.4,62.6,
+clip1_vipe,19.3,65.0,0.21,13.8,6491,19.3,65.0,
+clip1_dpvo,65.0,82.0,8.36,126.7,1515,65.0,82.0,
+clip1_dpvor2,65.0,82.0,5.25,79.6,1515,65.0,82.0,
+clip1_dpvor3,65.0,82.0,4.92,74.5,1515,65.0,82.0,
+clip1_dpvslam,65.0,82.0,4.59,69.5,1515,65.0,82.0,
+clip1_dpvslamr2,65.0,82.0,3.79,57.5,1515,65.0,82.0,
+clip1_dpvslamr3,65.0,82.0,8.11,122.9,1515,65.0,82.0,
+clip1_mast3r_calib,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clip1_mast3r_nocalib,65.0,82.0,9.25,37.4,404,65.4,69.1,
+clip1_orbslam3,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3big,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r2,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r2big,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r3,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r3big,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clip1_vggtslam,65.0,82.0,1.71,25.6,1499,65.3,82.0,
+clip1_vggtslamr2,65.0,82.0,1.71,25.6,1499,65.3,82.0,
+clip1_vipe,65.0,82.0,8.13,123.1,1515,65.0,82.0,
+clip1_dpvo,82.0,111.0,4.58,161.8,3528,82.0,111.0,
+clip1_dpvor2,82.0,111.0,4.21,148.4,3528,82.0,111.0,
+clip1_dpvor3,82.0,111.0,4.84,170.8,3528,82.0,111.0,
+clip1_dpvslam,82.0,111.0,3.64,128.6,3528,82.0,111.0,
+clip1_dpvslamr2,82.0,111.0,4.73,166.9,3528,82.0,111.0,
+clip1_dpvslamr3,82.0,111.0,1.99,70.2,3528,82.0,111.0,
+clip1_mast3r_calib,82.0,111.0,,,,,,"fewer than 3 poses, skipped"
+clip1_mast3r_nocalib,82.0,111.0,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3,82.0,111.0,0.41,1.6,400,107.4,111.0,
+clip1_orbslam3big,82.0,111.0,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r2,82.0,111.0,0.4,1.6,396,107.5,111.0,
+clip1_orbslam3r2big,82.0,111.0,,,,,,"fewer than 3 poses, skipped"
+clip1_orbslam3r3,82.0,111.0,1.08,6.4,587,105.1,111.0,
+clip1_orbslam3r3big,82.0,111.0,,,,,,"fewer than 3 poses, skipped"
+clip1_vggtslam,82.0,111.0,2.37,83.6,3528,82.0,111.0,
+clip1_vggtslamr2,82.0,111.0,2.37,83.6,3528,82.0,111.0,
+clip1_vipe,82.0,111.0,3.5,123.4,3528,82.0,111.0,
+clip1f30_dpvo,0.0,27.4,5.05,49.2,974,0.0,27.4,
+clip1f30_dpvslam,0.0,27.4,4.96,48.4,974,0.0,27.4,
+clip1f30_orbslam3,0.0,27.4,,,,,,"fewer than 3 poses, skipped"
+clip1f30_orbslam3big,0.0,27.4,,,,,,"fewer than 3 poses, skipped"
+clip1f30_dpvo,0.0,69.1,8.71,605.8,6956,0.0,69.1,
+clip1f30_dpvslam,0.0,69.1,9.0,626.0,6956,0.0,69.1,
+clip1f30_orbslam3,0.0,69.1,,,,,,"fewer than 3 poses, skipped"
+clip1f30_orbslam3big,0.0,69.1,0.17,5.8,3524,33.3,60.1,
+clip1f30_dpvo,31.1,65.3,0.12,5.7,4612,31.1,65.3,
+clip1f30_dpvslam,31.1,65.3,0.13,5.8,4612,31.1,65.3,
+clip1f30_orbslam3,31.1,65.3,,,,,,"fewer than 3 poses, skipped"
+clip1f30_orbslam3big,31.1,65.3,0.17,5.8,3524,33.3,60.1,
+clip1f30_dpvo,19.3,65.0,9.35,607.6,6497,19.3,65.0,
+clip1f30_dpvslam,19.3,65.0,7.73,502.5,6497,19.3,65.0,
+clip1f30_orbslam3,19.3,65.0,,,,,,"fewer than 3 poses, skipped"
+clip1f30_orbslam3big,19.3,65.0,0.17,5.8,3524,33.3,60.1,
+clip1f30_dpvo,65.0,82.0,4.27,64.7,1515,65.0,82.0,
+clip1f30_dpvslam,65.0,82.0,8.27,125.3,1515,65.0,82.0,
+clip1f30_orbslam3,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clip1f30_orbslam3big,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clip1f30_dpvo,82.0,111.0,1.45,51.2,3528,82.0,111.0,
+clip1f30_dpvslam,82.0,111.0,1.34,47.2,3528,82.0,111.0,
+clip1f30_orbslam3,82.0,111.0,0.81,4.8,592,104.7,111.0,
+clip1f30_orbslam3big,82.0,111.0,,,,,,"fewer than 3 poses, skipped"
+clipA_dpvo,0.0,27.4,9.91,96.5,974,0.0,27.4,
+clipA_dpvslam,0.0,27.4,13.34,129.9,974,0.0,27.4,
+clipA_mast3r_nocalib,0.0,27.4,7.27,30.7,423,0.0,21.2,
+clipA_orbslam3,0.0,27.4,,,,,,"fewer than 3 poses, skipped"
+clipA_orbslam3big,0.0,27.4,,,,,,"fewer than 3 poses, skipped"
+clipA_vggtslam,0.0,27.4,3.28,31.9,974,0.0,27.4,
+clipA_dpvo,0.0,69.1,5.44,378.5,6954,0.0,69.1,
+clipA_dpvslam,0.0,69.1,4.13,287.4,6954,0.0,69.1,
+clipA_mast3r_nocalib,0.0,69.1,7.27,30.7,423,0.0,21.2,
+clipA_orbslam3,0.0,69.1,,,,,,"fewer than 3 poses, skipped"
+clipA_orbslam3big,0.0,69.1,0.33,4.6,1372,31.1,40.6,
+clipA_vggtslam,0.0,69.1,1.75,114.9,6553,0.0,65.5,
+clipA_dpvo,31.1,65.3,5.95,273.7,4602,31.1,65.3,
+clipA_dpvslam,31.1,65.3,2.24,102.9,4602,31.1,65.3,
+clipA_mast3r_nocalib,31.1,65.3,,,,,,"fewer than 3 poses, skipped"
+clipA_orbslam3,31.1,65.3,,,,,,"fewer than 3 poses, skipped"
+clipA_orbslam3big,31.1,65.3,0.33,4.5,1341,31.2,40.6,
+clipA_vggtslam,31.1,65.3,2.67,115.0,4307,31.2,62.1,
+clipA_dpvo,19.3,65.0,4.73,307.0,6491,19.3,65.0,
+clipA_dpvslam,19.3,65.0,3.6,233.9,6491,19.3,65.0,
+clipA_mast3r_nocalib,19.3,65.0,4.95,19.2,389,19.3,21.2,
+clipA_orbslam3,19.3,65.0,,,,,,"fewer than 3 poses, skipped"
+clipA_orbslam3big,19.3,65.0,0.33,4.6,1372,31.1,40.6,
+clipA_vggtslam,19.3,65.0,1.9,117.5,6195,19.5,62.1,
+clipA_dpvo,65.0,82.0,8.35,126.5,1515,65.0,82.0,
+clipA_dpvslam,65.0,82.0,7.26,110.0,1515,65.0,82.0,
+clipA_mast3r_nocalib,65.0,82.0,11.71,26.9,229,78.1,81.9,
+clipA_orbslam3,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clipA_orbslam3big,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clipA_vggtslam,65.0,82.0,2.54,34.9,1374,65.4,81.1,
+clipA_dpvo,82.0,111.0,12.95,457.0,3528,82.0,111.0,
+clipA_dpvslam,82.0,111.0,15.81,557.8,3528,82.0,111.0,
+clipA_mast3r_nocalib,82.0,111.0,17.03,490.4,2880,82.3,105.5,
+clipA_orbslam3,82.0,111.0,0.43,1.7,400,107.4,111.0,
+clipA_orbslam3big,82.0,111.0,,,,,,"fewer than 3 poses, skipped"
+clipA_vggtslam,82.0,111.0,7.52,262.4,3489,82.2,111.0,
+clipB_dpvo,0.0,27.4,9.36,91.2,974,0.0,27.4,
+clipB_dpvslam,0.0,27.4,8.96,87.3,974,0.0,27.4,
+clipB_mast3r_nocalib,0.0,27.4,10.87,105.9,974,0.0,27.4,
+clipB_orbslam3,0.0,27.4,,,,,,"fewer than 3 poses, skipped"
+clipB_orbslam3big,0.0,27.4,,,,,,"fewer than 3 poses, skipped"
+clipB_vggtslam,0.0,27.4,2.26,22.0,974,0.0,27.4,
+clipB_dpvo,0.0,69.1,2.99,207.7,6954,0.0,69.1,
+clipB_dpvslam,0.0,69.1,3.54,246.1,6954,0.0,69.1,
+clipB_mast3r_nocalib,0.0,69.1,15.19,248.6,1637,0.0,29.9,
+clipB_orbslam3,0.0,69.1,,,,,,"fewer than 3 poses, skipped"
+clipB_orbslam3big,0.0,69.1,0.11,4.2,3990,31.3,60.1,
+clipB_vggtslam,0.0,69.1,2.8,193.8,6917,0.0,67.7,
+clipB_dpvo,31.1,65.3,0.11,5.0,4602,31.1,65.3,
+clipB_dpvslam,31.1,65.3,0.11,5.0,4602,31.1,65.3,
+clipB_mast3r_nocalib,31.1,65.3,,,,,,"fewer than 3 poses, skipped"
+clipB_orbslam3,31.1,65.3,,,,,,"fewer than 3 poses, skipped"
+clipB_orbslam3big,31.1,65.3,0.11,4.2,3990,31.3,60.1,
+clipB_vggtslam,31.1,65.3,1.99,88.9,4462,31.1,63.3,
+clipB_dpvo,19.3,65.0,0.9,58.2,6491,19.3,65.0,
+clipB_dpvslam,19.3,65.0,1.4,90.9,6491,19.3,65.0,
+clipB_mast3r_nocalib,19.3,65.0,16.98,269.9,1589,19.4,29.9,
+clipB_orbslam3,19.3,65.0,,,,,,"fewer than 3 poses, skipped"
+clipB_orbslam3big,19.3,65.0,0.11,4.2,3990,31.3,60.1,
+clipB_vggtslam,19.3,65.0,2.19,139.6,6362,19.3,63.3,
+clipB_dpvo,65.0,82.0,9.39,142.2,1515,65.0,82.0,
+clipB_dpvslam,65.0,82.0,8.36,126.7,1515,65.0,82.0,
+clipB_mast3r_nocalib,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clipB_orbslam3,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clipB_orbslam3big,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clipB_vggtslam,65.0,82.0,3.54,51.8,1463,65.4,81.8,
+clipB_dpvo,82.0,111.0,13.63,481.0,3528,82.0,111.0,
+clipB_dpvslam,82.0,111.0,9.07,320.0,3528,82.0,111.0,
+clipB_mast3r_nocalib,82.0,111.0,,,,,,"fewer than 3 poses, skipped"
+clipB_orbslam3,82.0,111.0,0.49,1.5,305,108.6,111.0,
+clipB_orbslam3big,82.0,111.0,,,,,,"fewer than 3 poses, skipped"
+clipB_vggtslam,82.0,111.0,3.48,122.3,3513,82.1,111.0,
+clipC_dpvo,19.3,111.0,5.71,870.7,15259,19.3,111.0,
+clipC_dpvslam,19.3,111.0,7.51,1145.6,15259,19.3,111.0,
+clipC_orbslam3,19.3,111.0,9.47,336.1,3549,79.8,111.0,
+clipC_orbslam3big,19.3,111.0,9.47,336.1,3549,79.8,111.0,
+clipC_vggtslam,19.3,111.0,4.1,591.4,14421,21.5,107.3,
+clipC_dpvo,19.3,65.0,7.41,702.9,9480,19.3,65.0,
+clipC_dpvslam,19.3,65.0,7.35,696.4,9480,19.3,65.0,
+clipC_orbslam3,19.3,65.0,,,,,,"fewer than 3 poses, skipped"
+clipC_orbslam3big,19.3,65.0,,,,,,"fewer than 3 poses, skipped"
+clipC_vggtslam,19.3,65.0,1.74,155.0,8907,21.5,64.9,
+clipC_dpvo,65.0,82.0,7.87,192.6,2446,65.0,82.0,
+clipC_dpvslam,65.0,82.0,9.49,232.0,2446,65.0,82.0,
+clipC_orbslam3,65.0,82.0,9.67,20.6,213,79.8,81.9,
+clipC_orbslam3big,65.0,82.0,9.67,20.6,213,79.8,81.9,
+clipC_vggtslam,65.0,82.0,4.59,79.6,1736,67.9,81.8,
+clipC_dpvo,82.0,111.0,4.38,145.7,3328,82.0,111.0,
+clipC_dpvslam,82.0,111.0,4.59,152.9,3328,82.0,111.0,
+clipC_orbslam3,82.0,111.0,9.88,327.9,3319,82.1,111.0,
+clipC_orbslam3big,82.0,111.0,9.88,327.9,3319,82.1,111.0,
+clipC_vggtslam,82.0,111.0,5.82,62.9,1080,96.7,107.3,
+clipC2_dpvo,19.3,111.0,5.6,854.2,15259,19.3,111.0,
+clipC2_dpvslam,19.3,111.0,3.07,468.4,15259,19.3,111.0,
+clipC2_mast3r_nocalib,19.3,111.0,2.98,55.6,1868,19.5,27.0,
+clipC2_orbslam3,19.3,111.0,0.86,7.1,824,100.1,110.9,
+clipC2_orbslam3big,19.3,111.0,0.12,4.2,3656,42.0,61.9,
+clipC2_vggtslam,19.3,111.0,6.33,965.0,15246,19.4,111.0,
+clipC2_vipe,19.3,111.0,5.13,783.3,15259,19.3,111.0,
+clipC2_dpvo,19.3,65.0,2.97,281.2,9480,19.3,65.0,
+clipC2_dpvslam,19.3,65.0,2.6,246.0,9480,19.3,65.0,
+clipC2_mast3r_nocalib,19.3,65.0,2.98,55.6,1868,19.5,27.0,
+clipC2_orbslam3,19.3,65.0,,,,,,"fewer than 3 poses, skipped"
+clipC2_orbslam3big,19.3,65.0,0.12,4.2,3656,42.0,61.9,
+clipC2_vggtslam,19.3,65.0,3.29,311.1,9467,19.4,65.0,
+clipC2_vipe,19.3,65.0,2.68,254.3,9480,19.3,65.0,
+clipC2_dpvo,65.0,82.0,10.43,255.1,2446,65.0,82.0,
+clipC2_dpvslam,65.0,82.0,11.4,278.8,2446,65.0,82.0,
+clipC2_mast3r_nocalib,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clipC2_orbslam3,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clipC2_orbslam3big,65.0,82.0,,,,,,"fewer than 3 poses, skipped"
+clipC2_vggtslam,65.0,82.0,1.59,38.8,2446,65.0,82.0,
+clipC2_vipe,65.0,82.0,8.64,211.4,2446,65.0,82.0,
+clipC2_dpvo,82.0,111.0,2.56,85.1,3328,82.0,111.0,
+clipC2_dpvslam,82.0,111.0,3.0,100.0,3328,82.0,111.0,
+clipC2_mast3r_nocalib,82.0,111.0,,,,,,"fewer than 3 poses, skipped"
+clipC2_orbslam3,82.0,111.0,0.86,7.1,824,100.1,110.9,
+clipC2_orbslam3big,82.0,111.0,,,,,,"fewer than 3 poses, skipped"
+clipC2_vggtslam,82.0,111.0,3.59,119.5,3328,82.0,111.0,
+clipC2_vipe,82.0,111.0,1.95,64.8,3328,82.0,111.0,
+clipD_dpvo,0.0,29.9,10.62,268.2,2524,0.0,29.9,
+clipD_dpvslam,0.0,29.9,9.43,237.9,2524,0.0,29.9,
+clipD_mast3r_nocalib,0.0,29.9,12.09,262.7,2173,0.0,26.7,
+clipD_orbslam3,0.0,29.9,,,,,,"fewer than 3 poses, skipped"
+clipD_orbslam3big,0.0,29.9,,,,,,"fewer than 3 poses, skipped"
+clipD_vggtslam,0.0,29.9,,,,,,"fewer than 3 poses, skipped"
+clipD_dpvo,30.2,60.0,16.81,610.1,3631,30.2,60.0,
+clipD_dpvslam,30.2,60.0,12.34,448.1,3631,30.2,60.0,
+clipD_mast3r_nocalib,30.2,60.0,20.57,52.0,253,30.5,31.9,
+clipD_orbslam3,30.2,60.0,0.59,1.4,242,58.3,59.8,
+clipD_orbslam3big,30.2,60.0,0.59,1.4,242,58.3,59.8,
+clipD_vggtslam,30.2,60.0,2.07,53.9,2602,39.1,59.9,
+clipD2_dpvo,0.0,29.9,5.23,132.0,2524,0.0,29.9,
+clipD2_dpvslam,0.0,29.9,4.53,114.2,2524,0.0,29.9,
+clipD2_mast3r_nocalib,0.0,29.9,5.16,8.8,171,0.0,3.7,
+clipD2_orbslam3,0.0,29.9,,,,,,"fewer than 3 poses, skipped"
+clipD2_orbslam3big,0.0,29.9,0.09,1.0,1072,11.9,26.7,
+clipD2_vggtslam,0.0,29.9,3.31,82.7,2499,0.0,29.4,
+clipD2_dpvo,30.2,60.0,3.81,138.4,3631,30.2,60.0,
+clipD2_dpvslam,30.2,60.0,2.55,92.5,3631,30.2,60.0,
+clipD2_mast3r_nocalib,30.2,60.0,,,,,,"fewer than 3 poses, skipped"
+clipD2_orbslam3,30.2,60.0,0.41,1.5,359,56.9,59.5,
+clipD2_orbslam3big,30.2,60.0,,,,,,"fewer than 3 poses, skipped"
+clipD2_vggtslam,30.2,60.0,4.48,162.3,3623,30.4,59.7,
+clipC2_dpvo,42.0,61.9,0.06,2.3,3656,42.0,61.9,
+clipC2_dpvslam,42.0,61.9,0.07,2.6,3656,42.0,61.9,
+clipC2_mast3r_nocalib,42.0,61.9,,,,,,"fewer than 3 poses, skipped"
+clipC2_orbslam3,42.0,61.9,,,,,,"fewer than 3 poses, skipped"
+clipC2_orbslam3big,42.0,61.9,0.12,4.2,3656,42.0,61.9,
+clipC2_vggtslam,42.0,61.9,2.09,76.3,3656,42.0,61.9,
+clipC2_vipe,42.0,61.9,0.18,6.6,3656,42.0,61.9,
+clipC_dpvo,42.0,61.9,4.96,181.5,3656,42.0,61.9,
+clipC_dpvslam,42.0,61.9,4.54,165.8,3656,42.0,61.9,
+clipC_orbslam3,42.0,61.9,,,,,,"fewer than 3 poses, skipped"
+clipC_orbslam3big,42.0,61.9,,,,,,"fewer than 3 poses, skipped"
+clipC_vggtslam,42.0,61.9,1.58,54.4,3444,42.7,61.8,
+clipD2_dpvo,11.9,26.7,0.10,1.1,1072,11.9,26.7,
+clipD2_dpvslam,11.9,26.7,0.11,1.2,1072,11.9,26.7,
+clipD2_mast3r_nocalib,11.9,26.7,,,,,,"fewer than 3 poses, skipped"
+clipD2_orbslam3,11.9,26.7,,,,,,"fewer than 3 poses, skipped"
+clipD2_orbslam3big,11.9,26.7,0.09,1.0,1072,11.9,26.7,
+clipD2_vggtslam,11.9,26.7,4.18,41.6,995,12.3,26.3,
+clipD_dpvo,11.9,26.7,15.51,166.3,1072,11.9,26.7,
+clipD_dpvslam,11.9,26.7,10.73,115.0,1072,11.9,26.7,
+clipD_mast3r_nocalib,11.9,26.7,15.95,164.9,1034,12.3,26.7,
+clipD_orbslam3,11.9,26.7,,,,,,"fewer than 3 poses, skipped"
+clipD_orbslam3big,11.9,26.7,,,,,,"fewer than 3 poses, skipped"
+clipD_vggtslam,11.9,26.7,,,,,,"fewer than 3 poses, skipped"
