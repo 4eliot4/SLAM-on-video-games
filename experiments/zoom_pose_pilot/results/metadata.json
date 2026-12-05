@@ -1,0 +1,96 @@
+{
+  "source_commit": "86d706957425309d239a1e115bb59faba288ae8c",
+  "model_path": "Eliot/Spatial/colmap_cs18/selected_sparse",
+  "sha256": {
+    "cameras.txt": "1869bee28ebb1fd102680b23ae434a7191efa0d72c11e3ff16b92f5918087861",
+    "images.txt": "46f4393088bab563be1db80a655c84209325889bbcda5384925d453e30ac2c7f",
+    "points3D.txt": "7850d4d473b289b36bd34ab42584d75610b35bb3b51200dc61b1a5d30d4399f0"
+  },
+  "frames_read": 89,
+  "points3D_read": 21930,
+  "frames_used": 89,
+  "pnp_cases": 1335,
+  "synthetic_cases": 24,
+  "excluded": [],
+  "failures": [
+    {
+      "frame": "000040.png",
+      "zoom": 1.5,
+      "mode": "fixed_K",
+      "reason": "Invalid or behind-camera solution"
+    },
+    {
+      "frame": "000056.png",
+      "zoom": 1.2,
+      "mode": "fixed_K",
+      "reason": "Invalid or behind-camera solution"
+    },
+    {
+      "frame": "000056.png",
+      "zoom": 1.5,
+      "mode": "fixed_K",
+      "reason": "Invalid or behind-camera solution"
+    },
+    {
+      "frame": "000064.png",
+      "zoom": 1.5,
+      "mode": "fixed_K",
+      "reason": "Invalid or behind-camera solution"
+    },
+    {
+      "frame": "000066.png",
+      "zoom": 1.5,
+      "mode": "fixed_K",
+      "reason": "Invalid or behind-camera solution"
+    },
+    {
+      "frame": "000081.png",
+      "zoom": 1.05,
+      "mode": "fixed_K",
+      "reason": "Invalid or behind-camera solution"
+    },
+    {
+      "frame": "000081.png",
+      "zoom": 1.1,
+      "mode": "fixed_K",
+      "reason": "Invalid or behind-camera solution"
+    },
+    {
+      "frame": "000081.png",
+      "zoom": 1.2,
+      "mode": "fixed_K",
+      "reason": "Invalid or behind-camera solution"
+    },
+    {
+      "frame": "000081.png",
+      "zoom": 1.5,
+      "mode": "fixed_K",
+      "reason": "Invalid or behind-camera solution"
+    },
+    {
+      "frame": "000083.png",
+      "zoom": 1.5,
+      "mode": "fixed_K",
+      "reason": "Invalid or behind-camera solution"
+    }
+  ],
+  "zooms": [
+    1.0,
+    1.05,
+    1.1,
+    1.2,
+    1.5
+  ],
+  "max_points": 600,
+  "seed": 20261205,
+  "selection": "positive depth, original reprojection <=2px, inside image at maximum zoom; same subset for all conditions",
+  "median_baseline_model_error_pct_depth": 0.008914714245360408,
+  "max_oracle_displacement_pct_depth": 4.27099358481298e-06,
+  "checks": "analytic planar ambiguity, mixed-depth oracle recovery, real-observation ray invariance: passed",
+  "runtime_seconds_excluding_imports": 2.908578333997866,
+  "python": "3.14.3",
+  "numpy": "2.5.5",
+  "opencv": "5.1.0",
+  "matplotlib": "3.11.2",
+  "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O"
+}
