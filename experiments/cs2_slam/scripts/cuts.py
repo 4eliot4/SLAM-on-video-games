@@ -63,11 +63,13 @@ def split(clip, first_after=None):
     t_cut = (a_end + b_start) / 2 / FPS
     near = np.where(np.abs(gt[1:, 0] - t_cut) < 0.3)[0]
     jump_at = None
+    jump_index = None
     if len(near):
         steps = np.linalg.norm(np.diff(gt[:, 1:4], axis=0), axis=1)
         k = near[np.argmax(steps[near])]
         if steps[k] > 50:
             jump_at = gt[k + 1, 0]  # first ground-truth time after the jump
+            jump_index = k + 1  # distinct players can share the same timestamp
     for side, lo, hi in (("a", 0, a_end), ("b", b_start, n - 1)):
         name = f"{clip}{side}"
         folder = f"{name}_frames"
@@ -78,8 +80,9 @@ def split(clip, first_after=None):
             os.symlink(os.path.abspath(files[i]), f"{folder}/{k + 1:06d}.png")
         t0, t1 = lo / FPS, hi / FPS
         keep = (gt[:, 0] >= t0 - 0.5 / FPS) & (gt[:, 0] <= t1 + 0.5 / FPS)
-        if jump_at is not None:
-            keep &= (gt[:, 0] < jump_at) if side == "a" else (gt[:, 0] >= jump_at)
+        if jump_index is not None:
+            rows = np.arange(len(gt))
+            keep &= (rows < jump_index) if side == "a" else (rows >= jump_index)
         g = gt[keep].copy()
         g[:, 0] -= t0
         np.savetxt(f"{name}_gt.tum", g, fmt="%.6f")

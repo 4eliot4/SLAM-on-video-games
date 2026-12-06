@@ -1,0 +1,11 @@
+{
+  "python": "3.14.3",
+  "system": "Darwin",
+  "release": "25.3.0",
+  "machine": "arm64",
+  "packages": {
+    "numpy": "2.5.5",
+    "opencv-python-headless": "5.1.0.95",
+    "matplotlib": "3.11.2"
+  }
+}
