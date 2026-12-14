@@ -42,12 +42,13 @@ else
   fail "HUD mask"; tail -5 "$T/hud.log"
 fi
 
-# 5. DPVO with that mask, on the first 150 frames of clip A
+# 5. DPVO with that mask, on 150 frames of clip A from 30 s on, while the player walks. (The first 19 s are
+#    freeze time: ORB-SLAM3 cannot start a map without motion and then hangs when it saves its biggest map.)
 conda activate dpvo
 cd "$HOME/DPVO" || exit 1
 rm -rf "$T/a150"
 mkdir -p "$T/a150"
-ls "$C/clipA_frames" | head -150 | while read -r f; do ln -s "$C/clipA_frames/$f" "$T/a150/$f"; done
+ls "$C/clipA_frames" | sed -n 451,600p | while read -r f; do ln -s "$C/clipA_frames/$f" "$T/a150/$f"; done
 rm -f saved_trajectories/smoke_mask.txt
 DPVO_MASK="$M/clipA_hud.png" python demo.py --imagedir="$T/a150" --calib=calib/cs2_960x540.txt --stride=1 --save_trajectory --name smoke_mask > "$T/dpvo.log" 2>&1
 if grep -q "static mask removes" "$T/dpvo.log" && [ -f saved_trajectories/smoke_mask.txt ]; then

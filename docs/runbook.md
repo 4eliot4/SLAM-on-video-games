@@ -23,7 +23,7 @@ CS Demo Manager (CS:DM) downloads your replays, starts CS2 through HLAE, and rec
 - **A3. Set every video option** as in the table below. **Settings → Video** only holds the HLAE and FFmpeg locations. The other options (Output, HLAE config folder and parameters, FFmpeg) appear in the video window you open from a match's **Video** tab, and the per-sequence options in the sequence window. After the first test clip, check in VLC (**Tools → Codec Information**) that it really is 1920×1080 and not stretched.
 - **A4. Get the replay.** With Steam running, click **Download** in the sidebar, open the **Valve** tab, click **Continue**, pick a match and click **Download**. Only your last 8 matchmaking matches are listed. For an older match, paste its share code under **Pending Downloads → Share Code**; codes expire one month after the match. The docs do not say where downloads are saved, so search Windows for the new .dem, move it to D:\\cs2data\\demos, and add that folder as a demos folder in CS:DM's settings. Then on the Demos page, select that folder, select the demo, click Analyze, and open the resulting match from the Matches page.
 - **A5. Choose the clip segments.** Open the match and note start and end ticks for the four clips from the round timeline. Replays run at 64 ticks per second, so 30 seconds is 1,920 ticks. Write the ticks into the clip log ([dataset.md](dataset.md)).
-- **A6. Create one sequence per clip.** In the match, open the **Video** tab, click **Add new sequence**, and type the start and end ticks. Right-click an event on the timeline, choose **Focus camera** and pick the player. Untick **Player voices** and **Show X-Ray**. For the clean version, tick **Show only death notices**.
+- **A6. Create one sequence per clip.** In the match, open the **Video** tab, click **Add new sequence**, and type the start and end ticks. Right-click an event on the timeline, choose **Focus camera** and pick the player. Untick **Player voices** and **Show X-Ray**. For the clean version (no HUD, crosshair or gun), put `sv_cheats 1`, `cl_drawhud 0` and `r_drawviewmodel 0` in the sequence's **CFG** box, one per line. **Show only death notices** gives the kill-feed version instead.
 - **A7. Record.** Click **Add to queue**, then **Resume** (the queue starts paused). CS:DM starts CS2 through HLAE and records. Each video lands in a subfolder named after its video ID inside `D:\cs2data\clips`. Play it in VLC; Windows Media Player may show a black screen.
 - **A8. Optional, skipped in week 1: add a live clip.** First set the NVIDIA App's recording save location to `D:\cs2data\instant-replay`, so its videos stop landing on C:. Then copy your Instant Replay clip of a death and spectate into `D:\cs2data\clips` and log it as clip 3.
 - **A9. Share the replay and the clips with the team.** Upload the whole `.dem` and all clips to the shared folder, named like `m01_r05_<player>_hud.mp4`, and complete the clip log.
@@ -42,7 +42,7 @@ CS Demo Manager (CS:DM) downloads your replays, starts CS2 through HLAE, and rec
 | Output | Output folder | `D:\cs2data\clips` | Keeps videos off C: |
 | Output | Close the game when recording is done | On | Frees the GPU, and you never play in the CS2 that HLAE started |
 | Output | Keep recorded files if the game crashes | On | A crash still leaves the part already recorded |
-| Output | Show only death notices | Off for the HUD version, On for the clean version | Gives both versions of each clip |
+| Output | Show only death notices | Off, except for a kill-feed version | On hides the HUD except the kill feed; the gun and crosshair stay |
 | Output | Concatenate sequences | Off | One file per clip, matching its tick range |
 | FFmpeg | Video container | mp4 | Every tool in Parts B to H reads it |
 | FFmpeg | Video codec | libx264 | The default, and widely supported |
@@ -56,7 +56,7 @@ CS Demo Manager (CS:DM) downloads your replays, starts CS2 through HLAE, and rec
 | In-game | Show assists | Off | Less text in the kill feed |
 | Players (per sequence) | Force highlight kills | Off | The red borders are extra overlays |
 | Players | Names, hide or show kills, voices | Leave as they are | No effect on our data |
-| CFG (per sequence) | Game commands | Empty, or the optional `mirv_camio` line below | Runs when the sequence starts |
+| CFG (per sequence) | Game commands | Clean version: `sv_cheats 1`, `cl_drawhud 0`, `r_drawviewmodel 0`, one per line. HUD version: empty. Either can add the optional `mirv_camio` line below | Runs when the sequence starts; the three commands hide the HUD, crosshair and gun |
 
 **Faster for many players.** Right-click a player on the match scoreboard and choose **Generate video**, or use **Generate player's sequences** in the Video tab. That dialog sets the camera POV and start and stop delays for all of that player's sequences.
 
@@ -650,13 +650,15 @@ cd ~/cs2 && bash overnight/run_overnight.sh clipA_vggtslam < /dev/null 2>&1 | te
 
 The masks need small patches to DPVO ([`patch_dpvo_mask.py`](../scripts/patch_dpvo_mask.py)) and ORB-SLAM3 ([`patch_orbslam3_mask.py`](../scripts/patch_orbslam3_mask.py)). Without a mask, both run exactly as before.
 
-- **K1. Get the new scripts** (Ubuntu, online). Check: the last line lists `lib.sh lib2.sh run_night2.sh smoke_night2.sh`.
+- **K1. Get the new scripts** (Ubuntu, online). This clones the repository if the laptop does not have it yet (as in C3), otherwise it updates it. Only the new scripts are copied into `~/cs2`. Check: the last line lists `lib.sh lib2.sh run_night2.sh smoke_night2.sh`.
 
 ```bash
+cd ~
+test -d VAMR_CS2 || git clone https://github.com/Shivamm08/VAMR_CS2.git
 cd ~/VAMR_CS2 && git pull
 mkdir -p ~/cs2/night2
 cp overnight/lib.sh overnight/lib2.sh overnight/run_night2.sh overnight/smoke_night2.sh ~/cs2/night2/
-cp scripts/*.py ~/cs2/
+cp scripts/hud_mask.py scripts/player_masks.py scripts/cuts.py scripts/concat_clips.py scripts/merge_eval.py scripts/tum_to_colmap.py ~/cs2/
 ls ~/cs2/night2
 ```
 
