@@ -47,7 +47,7 @@ Tables and notes are in [docs/results_overnight.md](docs/results_overnight.md), 
 | [`configs/`](configs) | Camera files for DPVO, MASt3R-SLAM and ORB-SLAM3, and the WSL settings |
 | [`results/clip1/`](results/clip1) | The scoring output for clip B2, as text and CSV |
 | [`results/overnight_2026-11-23/`](results/overnight_2026-11-23) | The overnight run's report, and every run and stretch as CSV |
-| [`overnight/`](overnight) | The unattended runner for all other clips: one job after another, with time limits, logs and a report, and it can resume |
+| [`overnight/`](overnight) | The unattended runners: one job after another, with time limits, logs and a report, and they can resume. `run_night3.sh` is the multi-player mapping run (runbook Part L) |
 
 | Script | What it does |
 |---|---|
@@ -60,6 +60,8 @@ Tables and notes are in [docs/results_overnight.md](docs/results_overnight.md), 
 | `shift_gt.py`, `rescore.sh`, `timing_check.sh` | Find and correct a constant delay between the frames and the ground truth, then score every run again |
 | `patch_orbslam3.sh` | Our changes to ORB-SLAM3: build on Ubuntu 22.04, save the biggest map, no 3D viewer |
 | `find_player.py` | The exact in-game name of a player from part of it, for `gt_from_demo.py` |
+| `gt_round.py` | The ground truth of every player of a round, found by Steam ID, with per-tick flags (alive, scoped, flashed, hit, near a smoke or fire) |
+| `mpov.py` | Several players' views of a round mapped offline with structure from motion (pycolmap with GLOMAP): each player alone, then the solo maps merged where two pairs of pieces agree on the join; also all players in one SfM, the scores and the main table. `team_clips` cuts every clip to the player's own view, with ground truth per frame, for the team |
 
 ## Reproducing the results
 
@@ -107,6 +109,9 @@ The replay (`.dem`) and the videos are not in this repository: they are large an
 | ViPE | [nv-tlabs/vipe](https://github.com/nv-tlabs/vipe) | Apache 2.0; some models are non-commercial |
 | evo | [MichaelGrupp/evo](https://github.com/MichaelGrupp/evo) | GPLv3 |
 | demoparser2, awpy | [LaihoE/demoparser](https://github.com/LaihoE/demoparser), [pnxenopoulos/awpy](https://github.com/pnxenopoulos/awpy) | MIT |
+| COLMAP 4 with GLOMAP, through pycolmap | [colmap/colmap](https://github.com/colmap/colmap) | BSD 3-Clause |
+| LightGlue, with ALIKED and SuperPoint | [cvg/LightGlue](https://github.com/cvg/LightGlue) | Apache 2.0; SuperPoint's weights are non-commercial |
+| DINOv2 | [facebookresearch/dinov2](https://github.com/facebookresearch/dinov2) | Apache 2.0 |
 
 None of their code is copied into this repository: the runbook clones each one. The commits we used are listed in [docs/results_week1.md](docs/results_week1.md#versions).
 
@@ -114,6 +119,7 @@ None of their code is copied into this repository: the runbook clones each one. 
 
 - **Week 1 (done):** six systems on clip B2, with the timing correction.
 - **Overnight run (done, 23 November):** repeats on B2, the HUD test on A and B, the other views C, C2, D and D2, and B2 at 30 fps. ViPE on A and MASt3R-SLAM on C hit their time limits.
+- **Multi-player mapping (December):** 20 new clips, one per player of rounds 4 and 8. Mapping all players of a round in one SfM fails: look-alike places glue pieces together turned by 90 or 180 degrees. Our merge maps each player alone and joins two pieces only when two pairs of pieces agree on it. On round 4 (five players, SIFT) it kept the four T players in one map at 0.58 m, where merging on any supported join was off by 22.7 m. Those numbers came before a timing fix: ffmpeg's fps filter had given 4 fps frames 117 ms late, which alone adds about 0.42 m. With the fix, a two-player test went from 0.38 m to 0.09 m. After a death, each recording shows the death cam and then the killer's view, so frames stop 0.1 s before the death, and the team gets the clips cut that way. The third overnight run runs this on all 20 clips and compares it with each player alone, all players in one SfM, DPV-SLAM and ORB-SLAM3 (runbook Part L).
 - **Next:**
   - choose the base system and add a HUD mask, then measure how much accuracy comes back on A, C and D;
   - detect the scene cut in D2 and start a new map there;

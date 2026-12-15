@@ -692,6 +692,44 @@ cd ~/cs2 && bash night2/run_night2.sh < /dev/null 2>&1 | tee -a night2/console.l
 
 - **K6. In the morning,** read `D:\cs2data\night2\REPORT.txt`; the HUD mask previews (`*_hud_preview.jpg`) are next to it. To continue a stopped run, run the last line of K5 again; to rerun jobs, put the start of their names after `run_night2.sh`, as in J3.
 
+## Part L, in WSL: the third overnight run (players' maps merged into one, offline)
+
+[`overnight/run_night3.sh`](../overnight/run_night3.sh) puts several players' views of a round into one map, offline, with structure from motion ([`mpov.py`](../scripts/mpov.py), on pycolmap 4.2, which includes GLOMAP). It uses the 20 clips of December: rounds 4 (`m01_r03`) and 8 (`m01_r07`), one clip per player, with no HUD and no weapon. The jobs run most important first:
+
+- **Ground truth and frames:** the ground truth and per-tick flags of all 20 players ([`gt_round.py`](../scripts/gt_round.py)). Then 4 fps frames from the end of the freeze time to 0.1 s before each player's death, leaving out frames through a sniper scope (the scope overlay is drawn even without the HUD). Flashes, smokes and hits stay in. After a death, a recording shows the death cam for about 4 s and then follows the killer, so its frames copy another player's clip; the picture cuts within 20 ms of the replay's death tick. Each frame is the one stamped exactly at the time in its name. Before 15 December, ffmpeg's fps filter took the last frame of each interval instead, 117 ms late at 4 fps and 17 ms at 15 fps. That alone added about 16 units (0.42 m) to the ATE of 4 fps maps, so earlier 4 fps numbers are too high: on 20 s of two players (SIFT), our merged map went from 15.0 to 3.7 units (0.09 m) with the fix.
+- **Which frames to match:** neighbours in time, plus the most similar frames of the other players by DINOv2 retrieval. ALIKED features and LightGlue matches on the GPU.
+- **Our method:** each player is mapped alone first (incremental SfM). These solo maps are accurate but often break into a few pieces, for example at a flash. The pieces of all players are then merged. Two pieces are joined only if two different pairs of pieces agree on the join, or if one pair is strongly supported (at least 20 frame pairs from 4 moments). CS2 reuses buildings and textures, so look-alike places give joins that are wrong, usually turned by 90 or 180 degrees. In tests on round 4 (five players, SIFT, before that timing fix), merging on any supported pair put everyone in one map 22.7 m off; our rule kept the four T players together at 0.58 m and left the CT, who never shares a view with them, apart. The merge runs per round and for both rounds together (it is the same game map).
+- **Baselines:** DPV-SLAM on each clip; ORB-SLAM3 on each round's clips played one after the other, which merges maps online when it recognizes a place; all players of a round in one SfM (in tests it glued look-alike places together).
+- **Comparisons, in this order:** the naive merge, a stricter match filter for the joint SfM, SIFT instead of ALIKED, global instead of incremental SfM, and two more ORB-SLAM3 runs per round (it varies from run to run).
+- **Matchability:** how often two players' frames match, by their true distance and viewing angle.
+- **Clips for the team** (after our merge, about 20 minutes): the same cut of every clip as MP4 at 1920x1080 and 60 fps, with ground truth per frame and a README, in `D:\cs2data\team_clips` (about 2.4 GB). The full recordings run past each death, so the team should use these instead.
+
+The main table has one row per clip, easiest first (by the share of clean frames), with each method's ATE and the share of the clip's frames it placed. For the merges, a clip is scored in the map of at least two players that holds most of its frames. Each merge also writes `*_joins.txt` (which pieces were joined, and why) and `*_edges.csv` (every candidate join with its true error, for the report). Expect about 12.5 hours for everything. Our merge of both rounds should be done after about 4 hours, the clips for the team soon after, and the online baselines after about 7.5. The run needs about 18 GB on D: and no internet once L2 has passed.
+
+- **L1. Get the new scripts** (Ubuntu, online). Check: the last line lists `lib.sh lib3.sh run_night3.sh setup_night3.sh`.
+
+```bash
+cd ~/VAMR_CS2 && git pull
+mkdir -p ~/cs2/night3
+cp overnight/lib.sh overnight/lib3.sh overnight/run_night3.sh overnight/setup_night3.sh ~/cs2/night3/
+cp scripts/mpov.py scripts/gt_round.py ~/cs2/
+ls ~/cs2/night3
+```
+
+- **L2. Set up and test** (online, about 15 minutes). This makes `~/cs2/sfmenv`, a Python environment on top of the mast3r-slam one, so PyTorch is not downloaded again (about 100 MB). It downloads the model weights it lacks: DINOv2, about 350 MB unless VGGT-SLAM already fetched it; ALIKED, SuperPoint and LightGlue, about 100 MB. Then it makes the ground truth of all 20 clips and runs every step of the night on 20 s of two players, with Python's network access blocked so that anything still needing a download fails now and not at night. Check: every line starts with `PASS`, and the last two say the two players are in one map (joint SfM, then our merge), each with an ATE under about 1 m.
+
+```bash
+bash ~/cs2/night3/setup_night3.sh
+```
+
+- **L3. Start it.** Keep the laptop awake as in J1 and leave the window open. Check: `start gt`, then `ok gt` within a minute.
+
+```bash
+cd ~/cs2 && bash night3/run_night3.sh < /dev/null 2>&1 | tee -a night3/console.log
+```
+
+- **L4. In the morning,** read `D:\cs2data\night3\REPORT.txt` and upload the folder `D:\cs2data\night3` to the shared drive. Also upload `D:\cs2data\team_clips` next to `Multiple_POVs`, and tell the team to use it; its `README.txt` explains the clips. Its `eval` folder holds every score, the main table (`table.txt`, and `table.tex` for the LaTeX report) and a plot of each map over the true paths (`*_paths.png`). To continue a stopped run, run the last line of L3 again; to rerun jobs, put the start of their names after `run_night3.sh`, as in J3.
+
 ## Part I: clean up when the project is done
 
 After the hand-in on 4 January. In PowerShell, enter one line at a time.
