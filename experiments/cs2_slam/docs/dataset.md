@@ -4,6 +4,8 @@ Every clip shows round 3 of one Counter-Strike 2 matchmaking match on de_mirage 
 
 The replay and the videos are not in this repository: they are large, and they show other players' names. The team keeps them in a shared folder. To record your own, follow Part A of [runbook.md](runbook.md).
 
+This page covers the seven November clips. The 20 clips of December, every player's view of two rounds, are described in [dataset_multi_pov.md](dataset_multi_pov.md).
+
 ## How the clips were made
 
 - **Tools:** CS Demo Manager 3.21.1 played the replay in CS2 through HLAE and encoded each clip with FFmpeg (libx264, CRF 18). All settings are in the table in runbook Part A.

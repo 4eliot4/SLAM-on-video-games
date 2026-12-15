@@ -746,7 +746,7 @@ sudo apt-get clean && sudo fstrim -av && df -h /mnt/d | tail -1
 cd ~/cs2 && bash night3/run_night3.sh < /dev/null 2>&1 | tee -a night3/console.log
 ```
 
-- **L4. In the morning,** read `D:\cs2data\night3\REPORT.txt` and upload the folder `D:\cs2data\night3` to the shared drive. Also upload `D:\cs2data\team_clips` next to `Multiple_POVs`, and tell the team to use it; its `README.txt` explains the clips. Its `eval` folder holds every score, the main table (`table.txt`, and `table.tex` for the LaTeX report) and a plot of each map over the true paths (`*_paths.png`). To continue a stopped run, run the last line of L3 again; to rerun jobs, put the start of their names after `run_night3.sh`, as in J3.
+- **L4. In the morning,** read `D:\cs2data\night3\REPORT.txt` and upload the folder `D:\cs2data\night3` to the shared drive. Also upload `D:\cs2data\team_clips` next to `Multiple_POVs`, and tell the team to use it. Its `README.txt` explains the clips, and [dataset_multi_pov.md](dataset_multi_pov.md) gives the full guide. Its `eval` folder holds every score, the main table (`table.txt`, and `table.tex` for the LaTeX report) and a plot of each map over the true paths (`*_paths.png`). To continue a stopped run, run the last line of L3 again; to rerun jobs, put the start of their names after `run_night3.sh`, as in J3.
 
 ## Part I: clean up when the project is done
 

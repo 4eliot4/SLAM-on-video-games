@@ -43,6 +43,7 @@ Tables and notes are in [docs/results_overnight.md](docs/results_overnight.md), 
 | [`docs/results_week1.md`](docs/results_week1.md) | Week 1 results, findings and the timing correction |
 | [`docs/results_overnight.md`](docs/results_overnight.md) | The overnight run of 23 November: repeats, the HUD test, the other views and 30 fps |
 | [`docs/dataset.md`](docs/dataset.md) | The clips, how they were recorded, the camera intrinsics and what the videos contain |
+| [`docs/dataset_multi_pov.md`](docs/dataset_multi_pov.md) | The 20 multi-player clips of December, for the team: which part of each clip to use, timing, ground truth and scoring |
 | [`scripts/`](scripts) | Ground truth, conversion and scoring scripts (see below) |
 | [`configs/`](configs) | Camera files for DPVO, MASt3R-SLAM and ORB-SLAM3, and the WSL settings |
 | [`results/clip1/`](results/clip1) | The scoring output for clip B2, as text and CSV |
@@ -97,6 +98,8 @@ python span.py clip1 27.4 69.1 31.1:65.3 19.3:65 65:82 82:111
 ## Data
 
 The replay (`.dem`) and the videos are not in this repository: they are large and show other players' names. Ask the team for the shared folder, or record your own with Part A of the runbook. `.gitignore` keeps videos, replays, frames and model weights out of the repository.
+
+**Using the 20 multi-player clips of December? Read [docs/dataset_multi_pov.md](docs/dataset_multi_pov.md) first.** The full recordings include the freeze time, and after a player dies they show the death cam and then the killer's view. The guide gives the part of each clip to use, the timing rules, the ground truth and how to score.
 
 ## Systems used
 
