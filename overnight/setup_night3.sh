@@ -14,7 +14,7 @@ fail() { echo "FAIL $1"; }
 
 # 1. Disk space on D: (WSL's disk lives there) and the inputs
 free=$(df -BG --output=avail /mnt/d | tail -1 | tr -dc 0-9)
-if [ "${free:-0}" -ge 20 ]; then pass "D: has $free GB free"; else fail "D: has ${free:-0} GB free; the night needs about 18 GB"; fi
+if [ "${free:-0}" -ge 22 ]; then pass "D: has $free GB free"; else fail "D: has ${free:-0} GB free; the night writes about 15 GB and starts no job below 6 GB free, so with less than 22 GB its last jobs are skipped (runbook L2, if short of space)"; fi
 n=0
 miss=""
 for c in $ALL; do
