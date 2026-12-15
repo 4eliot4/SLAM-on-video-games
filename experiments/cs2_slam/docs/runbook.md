@@ -704,7 +704,7 @@ cd ~/cs2 && bash night2/run_night2.sh < /dev/null 2>&1 | tee -a night2/console.l
 - **Matchability:** how often two players' frames match, by their true distance and viewing angle.
 - **Clips for the team** (after our merge, about 20 minutes): the same cut of every clip as MP4 at 1920x1080 and 60 fps, with ground truth per frame and a README, in `D:\cs2data\team_clips` (about 2.4 GB). The full recordings run past each death, so the team should use these instead.
 
-The main table has one row per clip, easiest first (by the share of clean frames), with each method's ATE and the share of the clip's frames it placed. For the merges, a clip is scored in the map of at least two players that holds most of its frames. Each merge also writes `*_joins.txt` (which pieces were joined, and why) and `*_edges.csv` (every candidate join with its true error, for the report). Expect about 12.5 hours for everything. Our merge of both rounds should be done after about 4 hours, the clips for the team soon after, and the online baselines after about 7.5. The run needs about 18 GB on D: and no internet once L2 has passed.
+The main table has one row per clip, easiest first (by the share of clean frames), with each method's ATE and the share of the clip's frames it placed. For the merges, a clip is scored in the map of at least two players that holds most of its frames. Each merge also writes `*_joins.txt` (which pieces were joined, and why) and `*_edges.csv` (every candidate join with its true error, for the report). Expect about 12.5 hours for everything. Our merge of both rounds should be done after about 4 hours, the clips for the team soon after, and the online baselines after about 7.5. The run writes about 15 GB on D: (Ubuntu's disk and the clips for the team) and starts no job with less than 6 GB free, so start with about 22 GB free. It needs no internet once L2 has passed.
 
 - **L1. Get the new scripts** (Ubuntu, online). Check: the last line lists `lib.sh lib3.sh run_night3.sh setup_night3.sh`.
 
@@ -721,6 +721,24 @@ ls ~/cs2/night3
 ```bash
 bash ~/cs2/night3/setup_night3.sh
 ```
+
+- **If L2 says D: is short of space** (Ubuntu). Ubuntu's disk is one file on D: that grows but never shrinks by itself, so files deleted inside Ubuntu free space on D: only after `fstrim`. First delete what the night does not need: the PNG frames of the November clips (`frames` in `lib.sh` makes them again in seconds), L2's test folder and the download caches. Check: the second line shows less used than the first, and the list shows what is biggest now.
+
+```bash
+df -h / | tail -1
+rm -rf ~/cs2/*_frames ~/cs2/smoke3 ~/.cache/pip
+conda clean --all -y > /dev/null
+df -h / | tail -1
+du -xsh ~/miniconda3/envs/* ~/.cache/* ~/cs2/* ~/MASt3R-SLAM ~/VGGT-SLAM ~/vipe 2>/dev/null | sort -h | tail -12
+```
+
+  Then hand the freed space back to D: (it asks for your Ubuntu password). Check: `fstrim` reports some GiB trimmed on `/`, and the last line shows more space available on D: than before.
+
+```bash
+sudo apt-get clean && sudo fstrim -av && df -h /mnt/d | tail -1
+```
+
+  If D: did not gain space, the disk file is not sparse and has to be compacted. In PowerShell run as administrator, one line at a time: `wsl --shutdown`, then `Get-ChildItem D:\WSL -Recurse -Filter *.vhdx | Select-Object FullName` to find the file, then `diskpart`. In diskpart: `select vdisk file="<that file>"`, `attach vdisk readonly`, `compact vdisk`, `detach vdisk`, `exit`. Then run L2 again.
 
 - **L3. Start it.** Keep the laptop awake as in J1 and leave the window open. Check: `start gt`, then `ok gt` within a minute.
 
