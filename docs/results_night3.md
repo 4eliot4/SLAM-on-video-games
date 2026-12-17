@@ -129,7 +129,35 @@ Every clip, easiest first; each cell is ATE (% of path) and, in brackets, the sh
 | 15–25 m | under 30° | 68 % | 13 % |
 | over 25 m | any | 16–32 % | 0.5–1.7 % |
 
-ALIKED matches views that SIFT cannot, which should help join players. But beyond 25 m it still matches 16–32 % of the pairs, against about 1 % for SIFT. Some of these are long views of the same place, but probably many are look-alike places: CS2 reuses buildings and textures. Our guess, not yet tested, is that such matches are what distort the ALIKED pieces.
+ALIKED matches views that SIFT cannot, which should help join players. But beyond 25 m it still matches 16–32 % of the pairs, against about 1 % for SIFT. Some of these are long views of the same place, but probably many are look-alike places: CS2 reuses buildings and textures. Our guess was that such matches are what distort the ALIKED pieces; the next section supports it.
+
+## A closer look, 17 December: folded pieces, the same frames, the frames left out
+
+We checked night 3's maps again against the ground truth, without running anything new, with [`map_checks.py`](../scripts/map_checks.py) (`folds` and `same_frames`).
+
+**Most distorted solo pieces are folded.** In 11 of the 14 distorted pieces (9 of 11 with ALIKED, 2 of 3 with SIFT), the piece puts two of its frames within 3 m (120 units) of each other although they were truly more than 10 m (400 units) apart. Fitted on 3 s windows, the folded pieces shrink locally to 5–40 % of the true scale and turn by up to 180°. The 17 accurate SIFT pieces keep a scale of 0.95–1.05 throughout. In 10 of these 11 pieces, 79–100 % of such pairs are more than 5 s apart. That is the gap of the far pairs of one player's frames that retrieval proposes for loop closure, which night 3 kept with at least 80 verified matches. So a match between two look-alike places that the player passed at different times probably folded the map there. ALIKED with LightGlue lets such matches through far more often than SIFT. The worst pair of each folded piece:
+
+| Features | Piece | Folded pairs | Worst pair: times, placed apart, truly apart |
+|---|---|---:|---|
+| ALIKED | round 8, Uvuvwevwe | 781 | 18.0 and 89.5 s: 2.9 m, 72.0 m |
+| SIFT | round 4, ESCO | 564 | 26.0 and 64.0 s: 2.4 m, 28.3 m |
+| ALIKED | round 4, ESCO | 353 | 27.8 and 66.5 s: 2.5 m, 16.6 m |
+| ALIKED | round 8, logga- | 209 | 37.0 and 48.2 s: 2.3 m, 47.6 m |
+| ALIKED | round 4, DEVIL 110 | 162 | 90.2 and 110.0 s: 2.8 m, 42.7 m |
+| ALIKED | round 8, DEVIL 110 | 97 | 9.2 and 48.5 s: 2.7 m, 33.3 m |
+| ALIKED | round 4, logga- | 96 | 25.0 and 92.8 s: 2.5 m, 71.3 m |
+| ALIKED | round 8, {ESC}? | 17 | 3.8 and 35.0 s: 2.9 m, 32.7 m |
+| ALIKED | round 8, berty | 14 | 3.2 and 100.5 s: 3.0 m, 32.7 m |
+| ALIKED | round 8, Уругвай | 13 | 10.5 and 61.2 s: 2.5 m, 62.3 m |
+| SIFT | round 8, DEVIL 110 | 11 | 55.8 and 58.5 s: 2.9 m, 12.0 m |
+
+SIFT's round-8 DEVIL 110 piece is the exception: its pairs are only 2–4 s apart, where the piece's scale collapses to 0.09, which looks like a squeeze, not a loop. The three distorted pieces without such pairs bend without folding: ALIKED's ESCO and Vovchik in round 8 (local scale down to 0.38 and 0.2), and SIFT's berty in round 8 (scale drifting between 0.82 and 1.31). The fourth overnight run tests the fix: solo maps from frame pairs at most 2.1 s apart (runbook Part M).
+
+**On the same frames, ours is about 10 times more accurate than DPV-SLAM.** The main table scores each method on the frames it places, and ours places 83 % of them. On exactly the frames our SIFT merge places, with DPV-SLAM aligned alone on those frames and ours with its map's one alignment, ours has the lower error on 16 of 20 clips, with a median 10.3 times lower. The four exceptions are ESCO (a folded piece), {ESC}? and f0rz1k in round 4, and Vovchik in round 8.
+
+**Where the frames we do not place are.** Of the 5,508 frames, 4.7 % are in no solo piece at all, 13.3 % are in solo pieces the merge left out, and 82.1 % are in the main maps. The pieces left out include an accurate 235-frame piece of Уругвай in round 4, and 179 frames of Uvuvwevwe, 94 of Vovchik and 81 of logga- in round 8. A looser join rule could add them; the fourth overnight run measures what that costs in wrong joins.
+
+**Strong support alone does not make a join right.** Even between two accurate pieces, a wrong join can have strong support. In round 8, DEVIL 110 at 84–97 s and f0rz1k at 2–51 s share 113 frame pairs from 29 moments, yet that join would turn one against the other by 179°. ESCO and f0rz1k share 54 frame pairs, wrong by 180°. Our merge did not make these joins only because both pieces were already in one map through better-supported joins.
 
 ## Speed
 
@@ -158,5 +186,5 @@ Ours with SIFT takes about 45 minutes for both rounds, twice the length of the p
 
 ## Next
 
-- Score ORB-SLAM3 again and merge both rounds with SIFT (runbook L5, about 20 minutes), then fill in the missing rows here.
-- Write the report. L5 also writes the main table again (`eval/table.tex`), with ours as SIFT.
+- The fourth overnight run (runbook Part M) scores ORB-SLAM3 again and merges both rounds with SIFT (what L5 would do). It also tests the fixes above: solo maps without far pairs, one bundle adjustment of each merged map, the join rule from strict to naive, and fairer baselines (SIFT for the joint SfM, DPV-SLAM three times per clip).
+- Write the report.

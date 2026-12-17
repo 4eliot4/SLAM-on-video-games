@@ -757,7 +757,39 @@ cp scripts/mpov.py scripts/gt_round.py ~/cs2/
 cd ~/cs2 && bash night3/run_night3.sh merge_sift_all rescore_orb < /dev/null 2>&1 | tee -a night3/console.log
 ```
 
-  Then upload `D:\cs2data\night3` to the shared drive again, replacing the earlier copy.
+  Then upload `D:\cs2data\night3` to the shared drive again, replacing the earlier copy. Part M runs both jobs too, so skip L5 if you go on to Part M.
+
+## Part M, in WSL: the fourth overnight run (why some players' maps fold, and fixes)
+
+[`overnight/run_night4.sh`](../overnight/run_night4.sh) follows up night 3 ([results_night3.md](results_night3.md)). It works on night 3's frames, match databases and solo maps in `~/cs2/mpov`, so it computes no features again and needs no internet. Night 3's analysis found that most wrong solo maps are folded: a match between two look-alike places that one player passed at different times puts frames that were truly 10 to 70 m apart within 3 m of each other. Every wrong join in the merges involved such a piece. The jobs, most important first:
+
+- **Check** (about 2 minutes): the new code on two players of round 4.
+- **What L5 would do:** our SIFT merge of both rounds, and ORB-SLAM3 scored again.
+- **Sequential solo maps:** each player mapped again from frame pairs at most 2.1 s apart, so no far pair can fold the map, and revisits are left to the merge. Then merged, with SIFT and later with ALIKED.
+- **Refinement (new):** the merge moves each piece as one rigid block. `mpov.py refine` triangulates every verified match with the merged poses, then runs one bundle adjustment of all players together, with the camera fixed and a robust loss. Matches between look-alike places do not fit the merged poses and are dropped. It runs on night 3's merges, on the sequential ones, and once on night 3's without the far pairs, to see whether refining alone undoes a fold.
+- **The join rule:** from "a second agreeing pair of pieces always needed" to the naive merge, on each set of solo maps, to show how many players each rule places against how many joins it gets wrong.
+- **Fairer baselines:** all players in one SfM with SIFT too (global, and incremental with the strict filter), and DPV-SLAM twice more per clip, as it varies from run to run.
+
+The report has the main table in four parts (ours and its variants, the join rules, the baselines, the solo maps), one line per map and every join checked against the ground truth. Expect about 7 hours before the last two jobs, the incremental SfM of all players, which take up to 3 hours each; if they are still running in the morning, stop the run. It writes about 3 GB on D:.
+
+- **M1. Get the new scripts** (Ubuntu, online). Check: the `ls` line lists `lib.sh lib3.sh lib4.sh run_night4.sh`, and the last line shows at least 10G available on D:.
+
+```bash
+cd ~/VAMR_CS2 && git pull
+mkdir -p ~/cs2/night4
+cp overnight/lib.sh overnight/lib3.sh overnight/lib4.sh overnight/run_night4.sh ~/cs2/night4/
+cp scripts/mpov.py ~/cs2/
+ls ~/cs2/night4
+df -h /mnt/d | tail -1
+```
+
+- **M2. Start it.** Keep the laptop awake as in J1 and leave the window open. Check: `start check4`, then within about 3 minutes `ok check4` with two `main model:` lines and one `group` line. If it says `failed check4`, let it run anyway: the other jobs do not depend on it.
+
+```bash
+cd ~/cs2 && bash night4/run_night4.sh < /dev/null 2>&1 | tee -a night4/console.log
+```
+
+- **M3. In the morning,** press Ctrl+C if it is still running, then copy the folder `D:\cs2data\night4` to the shared drive. Its `REPORT.txt` has the tables; its `eval` folder holds every score and plot. If `check4` failed, also copy the output of `tail -30 ~/cs2/night4/logs/check4.log`. To continue a stopped run, run the line of M2 again; to rerun jobs, put the start of their names after `run_night4.sh`, as in J3.
 
 ## Part I: clean up when the project is done
 
