@@ -1,6 +1,6 @@
 # Dataset: CS2 replay clips with ground truth
 
-Every clip shows round 3 of one Counter-Strike 2 matchmaking match on de_mirage (match `m01`), rendered from the match replay. The replay (`.dem`) stores every player's position and view angles 64 times per second, so each frame of each clip has an exact camera pose.
+Every clip shows round 4 of one Counter-Strike 2 matchmaking match on de_mirage (match `m01`; the score is CT 3, T 0 when the round starts), rendered from the match replay. The `r03` in the file names counts the rounds already played, so it is one lower than the round number. The replay (`.dem`) stores every player's position and view angles 64 times per second, so each frame of each clip has an exact camera pose.
 
 The replay and the videos are not in this repository: they are large, and they show other players' names. The team keeps them in a shared folder. To record your own, follow Part A of [runbook.md](runbook.md).
 
