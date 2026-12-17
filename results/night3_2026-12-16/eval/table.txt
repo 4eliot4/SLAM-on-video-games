@@ -1,0 +1,37 @@
+== Main table: ATE as % of the path each run covers, then the share of the clip's frames it placed
+   (clean = share of the clip's frames with no flash, smoke, fire or hit; easy >= 60 %, hard < 30 %)
+clip                   clean frames              merged              solo         joint_sfm       naive_merge           orb3_kf           dpvslam       merged_sift    merged_2rounds
+r07_T_f0rz1k             99%    219       5.49 %  100 %     0.32 %  100 %           not run     5.49 %  100 %        not in map     3.29 %  100 %     0.22 %  100 %     5.91 %  100 %
+r07_T_urugvay            99%    431       1.41 %  100 %     0.88 %  100 %           not run     1.41 %  100 %        not in map     4.88 %  100 %     0.11 %   85 %     1.54 %  100 %
+r03_CT_esco              99%    298       3.93 %  100 %     2.72 %  100 %           not run     3.92 %  100 %        not in map     3.83 %  100 %     7.76 %  100 %    24.10 %  100 %
+r03_T_f0rz1k             91%     45       7.59 %  100 %     0.23 %  100 %           not run     7.50 %  100 %        not in map     0.17 %  100 %     2.27 %  100 %     5.87 %  100 %
+r07_CT_uvuvwevwe         85%    430      11.02 %  100 %     8.04 %  100 %           not run    11.02 %  100 %        not in map     6.63 %  100 %     0.06 %   51 %    10.21 %  100 %
+r07_CT_allganja          82%     76       7.14 %  100 %     1.14 %  100 %           not run     7.14 %  100 %        not in map     4.55 %  100 %     0.39 %   83 %    11.29 %  100 %
+r07_T_berty              77%    423       1.93 %  100 %     1.35 %  100 %           not run     1.93 %  100 %        not in map     4.84 %  100 %     0.27 %   96 %     2.26 %  100 %
+r07_T_logga              77%    431       2.28 %  100 %     1.31 %  100 %           not run     2.28 %  100 %        not in map     5.22 %  100 %     0.24 %   77 %     2.12 %  100 %
+r07_CT_escq              77%    132       5.31 %  100 %     3.35 %  100 %           not run     5.31 %  100 %        not in map     6.99 %  100 %     0.12 %   89 %     7.17 %  100 %
+r03_CT_vovchik           75%    363       1.69 %  100 %     0.08 %  100 %           not run     1.68 %  100 %        not in map     1.01 %  100 %     0.82 %  100 %     5.66 %  100 %
+r03_T_devil110           70%    368       4.39 %   98 %     3.86 %   98 %           not run     4.21 %  100 %        not in map     4.40 %  100 %     0.65 %   94 %     4.82 %   98 %
+r03_T_logga              67%    368       7.87 %   96 %     6.52 %   96 %           not run     7.87 %   96 %        not in map     5.07 %  100 %     1.82 %   80 %     7.64 %   96 %
+r03_CT_allganja          66%    106       2.77 %  100 %     0.16 %   69 %           not run     2.77 %  100 %        not in map     4.49 %  100 %     1.81 %   88 %     6.17 %  100 %
+r03_T_berty              66%    297       1.92 %  100 %     0.06 %  100 %           not run     1.91 %  100 %        not in map     5.83 %  100 %     0.62 %   98 %     2.10 %  100 %
+r07_T_devil110           61%    431       3.30 %  100 %     1.24 %   88 %           not run     3.30 %  100 %        not in map     6.55 %  100 %     0.40 %   90 %     3.34 %  100 %
+r07_CT_esco              49%    185       5.52 %  100 %     3.07 %  100 %           not run     5.52 %  100 %        not in map     2.59 %  100 %     0.08 %   99 %     5.67 %  100 %
+r03_T_urugvay            48%    368       5.99 %   98 %     0.46 %   65 %           not run     5.99 %   98 %        not in map     7.21 %  100 %     0.69 %   33 %     6.10 %   98 %
+r07_CT_vovchik           32%    143      32.25 %  100 %    11.65 %  100 %           not run    32.25 %  100 %        not in map     4.26 %  100 %     0.82 %   27 %    18.23 %  100 %
+r03_CT_escq              30%    148       2.78 %   99 %     0.11 %   99 %           not run     2.76 %   99 %        not in map     4.31 %  100 %     1.69 %   78 %     7.63 %   99 %
+r03_CT_uvuvwevwe         30%    246       2.15 %   99 %     0.09 %   99 %           not run     2.15 %   99 %        not in map     5.76 %  100 %     0.91 %   90 %     4.13 %   99 %
+Median ATE (% of path) and mean share placed, over the clips each run placed:
+  easy (15 clips)                       3.93 %  100 %     1.24 %   97 %                 -     3.92 %  100 %                 -     4.84 %  100 %     0.40 %   89 %     5.87 %  100 %
+  medium (3 clips)                      5.99 %   99 %     3.07 %   88 %                 -     5.99 %   99 %                 -     4.26 %  100 %     0.69 %   53 %     6.10 %   99 %
+  hard (2 clips)                        2.46 %   99 %     0.10 %   99 %                 -     2.45 %   99 %                 -     5.04 %  100 %     1.30 %   84 %     5.88 %   99 %
+  all (20 clips)                        4.16 %   99 %     1.19 %   96 %                 -     4.06 %  100 %                 -     4.70 %  100 %     0.64 %   83 %     5.89 %   99 %
+  (a clip a run did not place counts in neither number; compare how many each run placed:)
+    merged: placed 20 of 20 clips
+    solo: placed 20 of 20 clips
+    joint_sfm: placed 0 of 20 clips
+    naive_merge: placed 20 of 20 clips
+    orb3_kf: placed 0 of 20 clips
+    dpvslam: placed 20 of 20 clips
+    merged_sift: placed 20 of 20 clips
+    merged_2rounds: placed 20 of 20 clips

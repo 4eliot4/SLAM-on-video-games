@@ -35,6 +35,19 @@ We ran the same systems on the other clips: A (full HUD) and B (kill feed, weapo
 
 Tables and notes are in [docs/results_overnight.md](docs/results_overnight.md), the raw numbers in [`results/overnight_2026-11-23/`](results/overnight_2026-11-23).
 
+## Third overnight run, 15–16 December: every player of a round in one map
+
+We mapped the 20 clips of December offline with structure from motion: rounds 4 and 8, ten players each. Our method maps each player alone, then merges the solo maps where two pairs of pieces agree on the join.
+
+- **One map per round:** with SIFT, all ten players of round 8 are in one map with an ATE of 0.80 m, each within 0.06–0.82 % of their path. Round 4 is 6.57 m off, because some players' solo maps were already distorted.
+- **Better than SLAM on each clip:** our median error per player is 0.64 % of the path, against 4.70 % for DPV-SLAM run on each clip alone, and ours is better on 18 of 20 clips. It places 83 % of the frames, DPV-SLAM all of them.
+- **The join rule works:** all 52 joins between two accurate pieces were right; all 22 wrong joins involve a distorted solo piece.
+- **SIFT, not ALIKED:** ALIKED with LightGlue matches far more views across wide baselines, but 11 of its 20 solo maps are more than 3 m off, and its merged maps 14–20 m. SIFT's solo maps break into more pieces, but 17 of the 20 biggest are within 0.13 m.
+- **All players in one SfM fails:** the global SfM is 33 m off with the cameras turned by 130–175°, and the incremental one did not finish in 3 hours.
+- **Still to come:** ORB-SLAM3 (a scoring bug, now fixed) and our SIFT merge of both rounds.
+
+Tables, plots and notes are in [docs/results_night3.md](docs/results_night3.md), the raw numbers in [`results/night3_2026-12-16/`](results/night3_2026-12-16).
+
 ## Repository layout
 
 | Path | Contents |
@@ -42,12 +55,14 @@ Tables and notes are in [docs/results_overnight.md](docs/results_overnight.md), 
 | [`docs/runbook.md`](docs/runbook.md) | Every step and command we ran, from recording the clips to the results tables |
 | [`docs/results_week1.md`](docs/results_week1.md) | Week 1 results, findings and the timing correction |
 | [`docs/results_overnight.md`](docs/results_overnight.md) | The overnight run of 23 November: repeats, the HUD test, the other views and 30 fps |
+| [`docs/results_night3.md`](docs/results_night3.md) | The third overnight run, 15–16 December: every player of a round in one map, our merge against the baselines |
 | [`docs/dataset.md`](docs/dataset.md) | The clips, how they were recorded, the camera intrinsics and what the videos contain |
 | [`docs/dataset_multi_pov.md`](docs/dataset_multi_pov.md) | The 20 multi-player clips of December, for the team: which part of each clip to use, timing, ground truth and scoring |
 | [`scripts/`](scripts) | Ground truth, conversion and scoring scripts (see below) |
 | [`configs/`](configs) | Camera files for DPVO, MASt3R-SLAM and ORB-SLAM3, and the WSL settings |
 | [`results/clip1/`](results/clip1) | The scoring output for clip B2, as text and CSV |
 | [`results/overnight_2026-11-23/`](results/overnight_2026-11-23) | The overnight run's report, and every run and stretch as CSV |
+| [`results/night3_2026-12-16/`](results/night3_2026-12-16) | The third run's report, main table, every map's scores, the checks of every join, and four plots |
 | [`overnight/`](overnight) | The unattended runners: one job after another, with time limits, logs and a report, and they can resume. `run_night3.sh` is the multi-player mapping run (runbook Part L) |
 
 | Script | What it does |
@@ -94,6 +109,9 @@ python span.py clip1 27.4 69.1 31.1:65.3 19.3:65 65:82 82:111
 - **Game HUDs:** score by stretch. Whole-clip scores hid the HUD's effect almost completely.
 - **Unattended runs:** start them with `< /dev/null`. Under `timeout`, ffmpeg otherwise stops to wait for the terminal, and the run hangs without an error.
 - **Monocular start-up:** no monocular system can measure depth while the player stands still in freeze time. Start the scoring after freeze time, or report it separately.
+- **Frame times:** ffmpeg's fps filter takes the last frame of each interval, 117 ms late at 4 fps, which alone added about 0.42 m to our maps. Take the frame stamped at each time instead.
+- **Look-alike places:** CS2 reuses buildings and textures. One SfM over all players glues look-alike places together, turned by 90 or 180 degrees; map each player alone first.
+- **Time units:** the trajectory ORB-SLAM3 saves in EuRoC format is in nanoseconds. Scored as seconds, it matches no frame, and the run looks like a failure.
 
 ## Data
 
@@ -122,9 +140,10 @@ None of their code is copied into this repository: the runbook clones each one. 
 
 - **Week 1 (done):** six systems on clip B2, with the timing correction.
 - **Overnight run (done, 23 November):** repeats on B2, the HUD test on A and B, the other views C, C2, D and D2, and B2 at 30 fps. ViPE on A and MASt3R-SLAM on C hit their time limits.
-- **Multi-player mapping (December):** 20 new clips, one per player of rounds 4 and 8. Mapping all players of a round in one SfM fails: look-alike places glue pieces together turned by 90 or 180 degrees. Our merge maps each player alone and joins two pieces only when two pairs of pieces agree on it. On round 4 (five players, SIFT) it kept the four T players in one map at 0.58 m, where merging on any supported join was off by 22.7 m. Those numbers came before a timing fix: ffmpeg's fps filter had given 4 fps frames 117 ms late, which alone adds about 0.42 m. With the fix, a two-player test went from 0.38 m to 0.09 m. After a death, each recording shows the death cam and then the killer's view, so frames stop 0.1 s before the death, and the team gets the clips cut that way. The third overnight run runs this on all 20 clips and compares it with each player alone, all players in one SfM, DPV-SLAM and ORB-SLAM3 (runbook Part L).
+- **Multi-player mapping (done, 15–16 December):** 20 new clips, one per player of rounds 4 and 8, also cut for the team at each player's death ([docs/dataset_multi_pov.md](docs/dataset_multi_pov.md)). Our merge of the players' solo SIFT maps puts each round's ten players in one map (0.80 m on round 8, 6.57 m on round 4) and beats DPV-SLAM on 18 of 20 clips; all players in one SfM fails. ORB-SLAM3's scores and our SIFT merge of both rounds follow (runbook L5).
 - **Next:**
+  - score ORB-SLAM3 again and merge both rounds with SIFT (runbook L5);
   - choose the base system and add a HUD mask, then measure how much accuracy comes back on A, C and D;
   - detect the scene cut in D2 and start a new map there;
-  - merge the maps of two players (B2 and C2) and draw the estimated paths on the de_mirage map;
+  - draw the merged maps' paths on the de_mirage map;
   - write the report.

@@ -1,0 +1,3 @@
+== solo_aliked_r07_CT_allganja: 1 clips, 76 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 76 of 76 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 37.7 units = 0.96 m, 15923 points
+    r07_CT_allganja: 76 of 76 frames, 2.2-42.8 s, ATE 37.7 units (1.14 % of 3316), median 9.4, alone 37.7, rotation 1.3 deg

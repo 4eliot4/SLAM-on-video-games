@@ -746,7 +746,18 @@ sudo apt-get clean && sudo fstrim -av && df -h /mnt/d | tail -1
 cd ~/cs2 && bash night3/run_night3.sh < /dev/null 2>&1 | tee -a night3/console.log
 ```
 
-- **L4. In the morning,** read `D:\cs2data\night3\REPORT.txt` and upload the folder `D:\cs2data\night3` to the shared drive. Also upload `D:\cs2data\team_clips` next to `Multiple_POVs`, and tell the team to use it. Its `README.txt` explains the clips, and [dataset_multi_pov.md](dataset_multi_pov.md) gives the full guide. Its `eval` folder holds every score, the main table (`table.txt`, and `table.tex` for the LaTeX report) and a plot of each map over the true paths (`*_paths.png`). To continue a stopped run, run the last line of L3 again; to rerun jobs, put the start of their names after `run_night3.sh`, as in J3.
+- **L4. In the morning,** read `D:\cs2data\night3\REPORT.txt` and upload the folder `D:\cs2data\night3` to the shared drive. Also upload `D:\cs2data\team_clips` next to `Multiple_POVs`, and tell the team to use it. Its `README.txt` explains the clips, and [dataset_multi_pov.md](dataset_multi_pov.md) gives the full guide. Its `eval` folder holds every score, the main table (`table.txt`, and `table.tex` for the LaTeX report) and a plot of each map over the true paths (`*_paths.png`). To continue a stopped run, run the last line of L3 again; to rerun jobs, put the start of their names after `run_night3.sh`, as in J3. If `status.tsv` lists jobs as `skipped-disk`, D: had less than 6 GB free when their turn came, and the runner skipped them rather than fail. Free some space (as under L2), then run the last line of L3 again: it runs every job not yet done, the skipped ones included. On 15 December this happened at 12:52, and 55 jobs ran the next day.
+
+- **L5. Score ORB-SLAM3 again and merge both rounds with SIFT** (Ubuntu, online for `git pull`, about 20 minutes; added 17 December). The night's ORB-SLAM3 runs are fine, but its scoring read their times as seconds. Our patch saves ORB-SLAM3's biggest map in nanoseconds, so every run said "no model with ground truth". The job `rescore_orb` scores the six runs again without running them. `merge_sift_all` is our SIFT merge of both rounds, which the night did not include. Naming the two jobs runs only them, so the timed-out incremental SfM jobs do not start again. After each job the runner rebuilds the main table (now with ours as SIFT) and the report, and copies them to `D:\cs2data\night3`. Check: `ok merge_sift_all` with one `main model:` line, then `ok rescore_orb` with six.
+
+```bash
+cd ~/VAMR_CS2 && git pull
+cp overnight/lib.sh overnight/lib3.sh overnight/run_night3.sh overnight/setup_night3.sh ~/cs2/night3/
+cp scripts/mpov.py scripts/gt_round.py ~/cs2/
+cd ~/cs2 && bash night3/run_night3.sh merge_sift_all rescore_orb < /dev/null 2>&1 | tee -a night3/console.log
+```
+
+  Then upload `D:\cs2data\night3` to the shared drive again, replacing the earlier copy.
 
 ## Part I: clean up when the project is done
 

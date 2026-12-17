@@ -83,6 +83,7 @@ job match_sift 20 matchability3 sift
 for c in $ALL; do job solo_sift_$c 25 solo sift $c; done
 job merge_sift_r07 30 merge3 sift r07 merge_sift_r07
 job merge_sift_r03 30 merge3 sift r03 merge_sift_r03
+job merge_sift_all 60 merge3 sift all merge_sift_all     # added after night 3: SIFT gave the best maps
 
 # 6. Global SfM (GLOMAP, now part of COLMAP) instead of incremental, all players of a round together
 job glob_aliked_r07 90 sfm aliked global r07 glob_aliked_r07 0
@@ -93,6 +94,7 @@ job orb_r07_r2 45 orb3 r07 orb_r07_r2
 job orb_r03_r2 45 orb3 r03 orb_r03_r2
 job orb_r07_r3 45 orb3 r07 orb_r07_r3
 job orb_r03_r3 45 orb3 r03 orb_r03_r3
+job rescore_orb 20 rescore_orb3     # added after night 3, whose ORB-SLAM3 scores read nanoseconds as seconds
 job table_end 10 table3
 
 echo "$(date '+%H:%M') all jobs done. Report: ~/cs2/night3/REPORT.txt (also D:\\cs2data\\night3\\REPORT.txt)"
