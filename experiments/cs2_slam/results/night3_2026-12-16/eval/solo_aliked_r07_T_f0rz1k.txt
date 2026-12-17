@@ -1,0 +1,3 @@
+== solo_aliked_r07_T_f0rz1k: 1 clips, 219 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 219 of 219 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 18.2 units = 0.46 m, 34676 points
+    r07_T_f0rz1k: 219 of 219 frames, 2.2-56.8 s, ATE 18.2 units (0.32 % of 5653), median 2.5, alone 18.2, rotation 0.2 deg

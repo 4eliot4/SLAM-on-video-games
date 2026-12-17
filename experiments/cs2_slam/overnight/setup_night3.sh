@@ -101,7 +101,7 @@ step glob_sift "main model" sfm sift global r07 glob_sift_r07 0
 step solo "main model" solo aliked r07_T_logga
 step solo2 "main model" solo aliked r07_T_urugvay
 step merge "main model" merge3 aliked r07 merge_aliked_r07
-step orb "main model|maps started" orb3 r07_T_logga orb_r07
+step orb "main model" orb3 r07_T_logga orb_r07
 step dpvslam "main model" dpvslam3 r07_T_logga dpvslam_r07_T_logga
 step table "all" table3
 if grep -q "main model: 2 of 2 players merged" "$P/inc_aliked.log"; then

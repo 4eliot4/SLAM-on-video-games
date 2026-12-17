@@ -1,0 +1,3 @@
+== dpvslam_r03_T_urugvay: 1 clips, 1380 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 1380 of 1380 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 731.8 units = 18.59 m, 0 points
+    r03_T_urugvay: 1380 of 1380 frames, 19.1-111.0 s, ATE 731.8 units (7.21 % of 10152), median 463.5, alone 731.8, rotation 78.2 deg

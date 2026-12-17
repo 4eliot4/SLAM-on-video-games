@@ -1,0 +1,3 @@
+== solo_aliked_r07_CT_vovchik: 1 clips, 143 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 143 of 143 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 331.1 units = 8.41 m, 16331 points
+    r07_CT_vovchik: 143 of 143 frames, 2.2-37.8 s, ATE 331.1 units (11.65 % of 2842), median 93.9, alone 331.1, rotation 173.2 deg

@@ -1,0 +1,3 @@
+== solo_aliked_r07_CT_escq: 1 clips, 132 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 132 of 132 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 250.0 units = 6.35 m, 27233 points
+    r07_CT_escq: 132 of 132 frames, 2.2-54.2 s, ATE 250.0 units (3.35 % of 7454), median 71.9, alone 250.0, rotation 4.4 deg

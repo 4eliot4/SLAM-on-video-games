@@ -1,0 +1,3 @@
+== dpvslam_r03_CT_allganja: 1 clips, 400 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 400 of 400 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 221.8 units = 5.63 m, 0 points
+    r03_CT_allganja: 400 of 400 frames, 19.1-45.7 s, ATE 221.8 units (4.49 % of 4940), median 189.4, alone 221.8, rotation 30.6 deg

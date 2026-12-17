@@ -1,0 +1,4 @@
+== solo_sift_r07_T_f0rz1k: 1 clips, 219 frames, 2 models
+  main model: 1 of 1 players merged (at least 10 frames each), 197 of 219 frames registered (90 %; clean frames 91 %, other frames 0 %), ATE 3.5 units = 0.09 m, 30525 points
+    r07_T_f0rz1k: 197 of 219 frames, 2.2-51.2 s, ATE 3.5 units (0.08 % of 4582), median 1.9, alone 3.5, rotation 0.2 deg
+  other model: 23 frames, players r07_T_f0rz1k 23, ATE 2.6

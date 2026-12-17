@@ -1,0 +1,7 @@
+== solo_sift_r07_T_berty: 1 clips, 423 frames, 5 models
+  main model: 1 of 1 players merged (at least 10 frames each), 297 of 423 frames registered (70 %; clean frames 61 %, other frames 100 %), ATE 40.2 units = 1.02 m, 37776 points
+    r07_T_berty: 297 of 423 frames, 11.0-109.8 s, ATE 40.2 units (0.32 % of 12410), median 16.6, alone 40.2, rotation 0.5 deg
+  other model: 108 frames, players r07_T_berty 108, ATE 2.3
+  other model: 26 frames, players r07_T_berty 26, ATE 3.0
+  other model: 15 frames, players r07_T_berty 15, ATE 2.7
+  other model: 13 frames, players r07_T_berty 13, ATE 87.2

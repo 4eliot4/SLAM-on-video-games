@@ -1,0 +1,3 @@
+== dpvslam_r07_CT_esco: 1 clips, 696 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 696 of 696 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 152.4 units = 3.87 m, 0 points
+    r07_CT_esco: 696 of 696 frames, 2.1-48.4 s, ATE 152.4 units (2.59 % of 5887), median 93.3, alone 152.4, rotation 2.0 deg
