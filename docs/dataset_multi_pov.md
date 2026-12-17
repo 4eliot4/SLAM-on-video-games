@@ -3,7 +3,7 @@
 These are 20 recordings of match `m01` on de_mirage, one for each of the 10 players in two rounds. Each shows the player's first-person view without HUD, weapon or crosshair, rendered from the match replay. The replay gives every frame its true camera pose. All clips of a round run on one clock, and all 20 share one world frame, the map's. So the set works for single-player SLAM (20 sequences of 11 to 108 s) and for merging several players' maps.
 
 > **Do not run a model on a whole recording.** Each recording covers the whole round, whatever happens to the player:
-> - **Freeze time** (the first 19.07 s of r03 and the first 2.03 s of r07): the players can turn but cannot move, so a monocular system has nothing to triangulate.
+> - **Freeze time** (the first 19.07 s of round 4 and the first 2.03 s of round 8): the players can turn but cannot move, so a monocular system has nothing to triangulate.
 > - **After a death the recording goes on.** About 4 s of death cam follow, then the killer's view until the round ends (another live player's view if the killer is dead too). These frames copy another player's recording. They have no ground truth for this player, and the camera jumps at each switch. In multi-player work they would also fake views that two players never shared.
 >
 > Use the cut clips in `team_clips`, or cut the recordings to the windows in [Where each clip is usable](#where-each-clip-is-usable). Of the 36.8 min recorded, 23.8 min are usable.
@@ -11,7 +11,7 @@ These are 20 recordings of match `m01` on de_mirage, one for each of the 10 play
 ## Files
 
 - **`Multiple_POVs/` in the team's shared folder: the full recordings.**
-  - `m01_r03/` and `m01_r07/` hold ten recordings each, named `m01_<round>_<side>_<player>_clean.avi`. They are AVI files with H.264 video (1920×1080, 60 fps) and a sound track.
+  - `m01_r03/` and `m01_r07/` hold ten recordings each, named `m01_<r03|r07>_<side>_<player>_clean.avi`. They are AVI files with H.264 video (1920×1080, 60 fps) and a sound track.
   - `Multiple_POVs/m01_r03/` also holds the November clips (`m01_r03_A_…` to `m01_r03_D2_…`, `.mp4`). They are an older set, recorded with older versions of CS2 and HLAE and described in [dataset.md](dataset.md). B2 and C2 show the same views as `m01_r03_T_devil110` and `m01_r03_T_logga` (DEVIL 110 and logga-, over the same ticks), so do not count them as extra players.
 - **`team_clips/`, next to `Multiple_POVs`: the same recordings, already cut** by [`mpov.py`](../scripts/mpov.py) `team_clips` in our third overnight run. Until it is uploaded, cut the recordings yourself (see [Getting frames](#getting-frames)). Each clip has three files in `m01_r03/` or `m01_r07/`, for example:
   - `m01_r03_T_berty.mp4`: H.264, 1920×1080, 60 fps, no sound. Frame i (counting from 0) is at i/60 s.
@@ -23,12 +23,12 @@ These are 20 recordings of match `m01` on de_mirage, one for each of the 10 play
 
 ## Rounds and players
 
-| Our name | Round of the match | Ticks | Freeze time ends |
-|---|---|---|---|
-| `r03` | 4th | 19680–26784 (111 s) | 19.065 s (tick 20898) |
-| `r07` | 8th | 45129–52150 (110 s) | 2.033 s (tick 45257) |
+| Round of the match | Score when it starts | File names start with | Ticks | Freeze time ends |
+|---|---|---|---|---|
+| 4 | CT 3, T 0 | `m01_r03_` | 19680–26784 (111 s) | 19.065 s (tick 20898) |
+| 8 | CT 5, T 2 | `m01_r07_` | 45129–52150 (110 s) | 2.033 s (tick 45257) |
 
-The number in our names is one lower than the round's place in the match: during `r03` the replay counts 3 rounds played. When in doubt, give ticks.
+The number in a file name counts the rounds already played, so it is one lower than the round. We keep the file names as they are. In text, always write the round (round 4, round 8), and use `r03` and `r07` only inside file names. When in doubt, give ticks.
 
 Every player keeps their side and label in both rounds:
 
@@ -54,7 +54,7 @@ Each clip is usable from the end of the freeze time to 0.1 s before the player's
 - **Ticks:** the replay ticks those frames show.
 - **Ends:** the replay's death time, on the recording's clock. The picture cuts away within 20 ms of it.
 
-#### r03
+#### Round 4 (files `m01_r03_…`)
 
 | Clip | Player | Use (s) | Decoded frames | Ticks | Ends | Killed by |
 |---|---|---|---|---|---|---|
@@ -69,7 +69,7 @@ Each clip is usable from the end of the freeze time to 0.1 s before the player's
 | `CT_escq` | {ESC}? | 19.067–56.017 | 1140–3357 | 20898–23263 | dies at 56.13 s (tick 23270) | Уругвай |
 | `CT_vovchik` | {ESC}Vovchik | 19.067–109.767 | 1140–6582 | 20898–26703 | dies at 109.88 s (tick 26710) | Уругвай |
 
-#### r07
+#### Round 8 (files `m01_r07_…`)
 
 | Clip | Player | Use (s) | Decoded frames | Ticks | Ends | Killed by |
 |---|---|---|---|---|---|---|
@@ -125,15 +125,15 @@ Each round has one clock: t, the time in seconds since the recording started. Al
 - **The first frame is stamped 4/60 s, not 0**, because each file begins with empty slots.
   - Read frame by frame, frame i (counting from 0) is at t = (i + 4)/60 s.
   - OpenCV gives exactly this: after `cap.read()`, `cap.get(cv2.CAP_PROP_POS_MSEC)` is (i + 4)/60 × 1000 ms.
-  - Do not trust `CAP_PROP_FRAME_COUNT`. It said 6661 for the r03 berty recording, which has 6659 frames. Count the frames you read instead.
+  - Do not trust `CAP_PROP_FRAME_COUNT`. It said 6661 for berty's round-4 recording, which has 6659 frames. Count the frames you read instead.
 - **A plain `ffmpeg -i rec.avi frames/%06d.png` pads the start.** It writes the first frame 5 times, so that the images start at 0 s (6663 images for 6659 frames), and image m (numbered from 1) is at (m − 1)/60 s. To get the frames as stored, add `-fps_mode passthrough` (in ffmpeg before 5.1: `-vsync passthrough`).
 - **Do not subsample with ffmpeg's fps filter** (`-vf fps=…`, or `-r` as an output option).
   - Because of the 4/60 s start, it labels frames late: by 1/60 s at 15 fps and by 7/60 s at 4 fps. That alone added 0.42 m of error to our 4 fps maps.
   - Take every k-th frame instead (see [Getting frames](#getting-frames)).
-- **A frame shows the game 2/60 s before its time stamp.** The frame at t shows tick `start + 64 × (t − 2/60)`, where start is 19680 for r03 and 45129 for r07.
+- **A frame shows the game 2/60 s before its time stamp.** The frame at t shows tick `start + 64 × (t − 2/60)`, where start is 19680 for round 4 and 45129 for round 8.
   - We measured this in week 1 and checked it again on these clips.
   - The ground truth already includes the shift: look up each frame at its own t.
-- **In a team clip, frame i is at i/60 s from the clip's start**, and `_frames.csv` gives its time in the full recording. All team clips of a round start at the same moment, the end of the freeze time, so frame i of every r03 clip shows the same instant.
+- **In a team clip, frame i is at i/60 s from the clip's start**, and `_frames.csv` gives its time in the full recording. All team clips of a round start at the same moment, the end of the freeze time, so frame i of every round-4 clip shows the same instant.
 
 ## Ground truth
 
@@ -211,7 +211,7 @@ while i <= last:
 python scripts/mpov.py team_clips Multiple_POVs gt my_clips r03_T_berty,r07_T_logga --width 960 --death_margin 0.1
 ```
 
-**With ffmpeg alone**, cut by time with `trim`, and put each bound a quarter of a frame early. `trim` rounds its bounds to the nearest frame, and a bound half a frame off can round either way. For decoded frames a to b the bounds are `start = (a + 3.75)/60` and `end = (b + 4.75)/60`. For r03 berty (frames 1140–5592):
+**With ffmpeg alone**, cut by time with `trim`, and put each bound a quarter of a frame early. `trim` rounds its bounds to the nearest frame, and a bound half a frame off can round either way. For decoded frames a to b the bounds are `start = (a + 3.75)/60` and `end = (b + 4.75)/60`. For berty in round 4 (frames 1140–5592):
 
 ```bash
 ffmpeg -i m01_r03_T_berty_clean.avi -map 0:v:0 -an -vf "trim=start=19.0625:end=93.279167,setpts=PTS-STARTPTS" -c:v libx264 -crf 18 -pix_fmt yuv420p m01_r03_T_berty.mp4
@@ -252,5 +252,5 @@ evo_ape tum gt_all.txt est_all.txt -as
 - **ffmpeg's fps filter labels frames late.** Take every k-th frame instead.
 - **`trim` with bounds at half a frame** can cut one frame early or late. Put the bounds a quarter frame early.
 - **Look-alike places.** CS2 reuses buildings and wall textures, so features match between different places. When we put several players into one SfM, such matches joined pieces of the map turned by 90° or 180°. Check every join against the ground truth.
-- **Scoped frames** are a different, zoomed camera. They occur in r07, for ALL GANJA MAN, {ESC}? and, briefly, berty.
+- **Scoped frames** are a different, zoomed camera. They occur in round 8, for ALL GANJA MAN, {ESC}? and, briefly, berty.
 - **The November clips** in `Multiple_POVs/m01_r03/` come from an older recording setup. Do not mix their frames with these.
