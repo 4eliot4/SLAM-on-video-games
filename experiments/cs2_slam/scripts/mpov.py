@@ -1,4 +1,4 @@
-# mpov.py: offline mapping of several players' views of one CS2 round into one map (night 3). One subcommand per step:
+# mpov.py: offline mapping of several players' views of one CS2 round into one map (nights 3 and 4). One subcommand per step:
 #   frames        JPG frames of each clip from the end of the freeze time to 0.1 s before the player's death (after it
 #                 a recording shows a death cam, then the killer's view), without scoped frames; each JPG is the frame
 #                 stamped exactly at the time in its name
@@ -11,6 +11,7 @@
 #   map           global (GLOMAP) or incremental SfM on some of the clips (a round, both rounds, one player)
 #   eval          every model against the ground truth: players merged, frames registered, ATE per player
 #   merge         ours: the players' solo maps joined where two piece pairs agree on the join (look-alike places don't)
+#   refine        ours, then one bundle adjustment of each merged map, all players together (night 4)
 #   concat        clips one after the other as one sequence for a SLAM system; eval_traj scores its trajectory
 #   matchability  for frame pairs from two different players: verified matches against the true change of viewpoint
 #   table         the main table: one row per clip, from the easiest to the hardest, one column per run
@@ -1145,7 +1146,7 @@ def cmd_merge(a):
         log.append(f"  not joined {label(e['a'])} + {label(e['b'])}: {e['support']} of {e['links']} frame pairs, "
                    f"{e['moments']} moments, no second piece pair agrees")
 
-    results = []
+    results, saved = [], []
     for r in sorted({find(p) for p in range(len(subs))}):
         members = sorted((p for p in range(len(subs)) if find(p) == r), key=lambda p: -len(subs[p]["names"]))
         names, seen, C, Rl, pts, col = [], set(), [], [], [], []
@@ -1162,11 +1163,21 @@ def cmd_merge(a):
             col.append(subs[p]["col"])
         if len(names) < 3:
             continue
+        saved.append((names, C, Rl))
         ev = evaluate_model(names, np.array(C), np.array(Rl), info, gts, a.min_frames)
         if ev:
             ev["dir"] = f"group of {len(members)} pieces"
             ev["points"] = int(sum(len(x) for x in pts))
             results.append((ev, np.concatenate(pts), np.concatenate(col)))
+    if a.save_poses:
+        # every map the merge made, in its own coordinates, for refine: world-to-camera rotation and translation
+        with open(a.save_poses, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["group", "name"] + [f"r{i}{j}" for i in range(3) for j in range(3)] + ["tx", "ty", "tz"])
+            for g, (names, C, Rl) in enumerate(saved):
+                for n, c, rl in zip(names, C, Rl):
+                    Rcw = np.asarray(rl).T
+                    w.writerow([g, n] + [f"{v:.9f}" for v in Rcw.ravel()] + [f"{v:.6f}" for v in -Rcw @ c])
     print("\n".join(log))
     write_report(a, seqs, info, gts, results)
     with open(f"{a.out}/{a.name}_joins.txt", "w") as f:
@@ -1210,6 +1221,75 @@ def cmd_merge(a):
     print(txt)
     with open(f"{a.out}/{a.name}_joins.txt", "a") as f:
         f.write(txt + "\n")
+
+
+def cmd_refine(a):
+    """Ours, refined. The merge moves each piece as one rigid block, so a piece that bends a little stays bent, and
+    the players are tied only where two pieces were joined. Here each merged map of several players (merge
+    --save_poses) is refined as a whole: every verified match in the database is triangulated with the merged poses,
+    then bundle adjustment moves all frames and points of all players together, the camera fixed, with a robust loss,
+    and drops points with large errors (COLMAP's iterative global refinement). A match between two look-alike places
+    does not fit the merged poses, so it is not triangulated. Each player's views shared with the others can then
+    straighten that player's own path. The ground truth is used only to score the result."""
+    import pycolmap
+    seqs = parse_seqs(a.seqs, a.frames)
+    info = {n: (t, c) for n, t, c in read_frames(a.frames, set(seqs))}
+    gts = {s: load_gt(a.gt, a.match, s) for s in seqs}
+    groups = {}
+    for row in csv.DictReader(open(a.poses)):
+        if row["name"] in info:
+            groups.setdefault(int(row["group"]), []).append(row)
+    db = pycolmap.Database.open(a.db)
+    results = []
+    for g, rows in sorted(groups.items()):
+        players = {seq_of(r["name"]) for r in rows}
+        if len(players) < a.min_players:
+            continue
+        t0 = time.time()
+        o = pycolmap.DatabaseCacheOptions()
+        o.min_num_matches = a.min_matches
+        o.image_names = {r["name"] for r in rows}
+        cache = pycolmap.DatabaseCache.create(db, o)
+        rec = pycolmap.Reconstruction()
+        rec.load(cache)
+        for r in rows:
+            im = rec.find_image_with_name(r["name"])
+            Rcw = np.array([float(r[f"r{i}{j}"]) for i in range(3) for j in range(3)]).reshape(3, 3)
+            U, _, Vt = np.linalg.svd(Rcw)                  # re-orthonormalise after the text round trip
+            frame = rec.frame(im.frame_id)
+            frame.rig_from_world = pycolmap.Rigid3d(pycolmap.Rotation3d(U @ Vt),
+                                                    np.array([float(r[k]) for k in ("tx", "ty", "tz")]))
+            rec.register_frame(im.frame_id)
+        mapper = pycolmap.IncrementalMapper(cache)
+        mapper.begin_reconstruction(rec)
+        tri = pycolmap.IncrementalTriangulatorOptions()
+        for image_id in list(rec.reg_image_ids()):
+            mapper.triangulate_image(tri, image_id)
+        n_before = rec.num_points3D()
+        mo = pycolmap.IncrementalMapperOptions()
+        ba = pycolmap.BundleAdjustmentOptions()
+        ba.refine_focal_length = False
+        ba.refine_principal_point = False
+        ba.refine_extra_params = False
+        ba.ceres.loss_function_type = pycolmap.LossFunctionType.CAUCHY
+        ba.ceres.loss_function_scale = a.loss_px
+        ba.ceres.solver_options.max_num_iterations = a.ba_iters
+        mapper.iterative_global_refinement(a.refinements, 0.0005, mo, ba, tri, normalize_reconstruction=False)
+        mapper.end_reconstruction(False)
+        names, C, R = model_poses(rec, info)
+        print(f"group {g}: {len(rows)} frames of {len(players)} players, {n_before} points triangulated, "
+              f"{rec.num_points3D()} after refinement, {len(names)} frames kept, {(time.time() - t0) / 60:.1f} min")
+        if len(names) < 3:
+            continue
+        ev = evaluate_model(names, C, R, info, gts, a.min_frames)
+        if ev:
+            ev["dir"] = f"merged group {g}, refined"
+            ev["points"] = rec.num_points3D()
+            pts = np.array([p.xyz for p in rec.points3D.values()]).reshape(-1, 3)
+            col = np.array([p.color for p in rec.points3D.values()]).reshape(-1, 3)
+            results.append((ev, pts, col))
+    db.close()
+    write_report(a, seqs, info, gts, results)
 
 
 # ----------------------------------------------------------------------------------------------------------- concat
@@ -1494,6 +1574,18 @@ def main():
     p.add_argument("--min_frames", type=int, default=10)
     p.add_argument("--list_models", type=int, default=6)
     p.add_argument("--list_rejected", type=int, default=8)
+    p.add_argument("--save_poses", help="CSV of every merged map's poses, for refine")
+    p = sub.add_parser("refine")
+    p.add_argument("frames"), p.add_argument("gt"), p.add_argument("db"), p.add_argument("poses")
+    p.add_argument("out"), p.add_argument("name"), p.add_argument("seqs")
+    p.add_argument("--match", default="m01")
+    p.add_argument("--min_players", type=int, default=2, help="refine only maps of at least this many players")
+    p.add_argument("--min_matches", type=int, default=15)
+    p.add_argument("--refinements", type=int, default=3)
+    p.add_argument("--ba_iters", type=int, default=50)
+    p.add_argument("--loss_px", type=float, default=2.0, help="scale of the robust (Cauchy) loss, in pixels")
+    p.add_argument("--min_frames", type=int, default=10)
+    p.add_argument("--list_models", type=int, default=6)
     p = sub.add_parser("concat")
     p.add_argument("frames"), p.add_argument("out"), p.add_argument("seqs")
     p.add_argument("--fps", type=float, default=15)
