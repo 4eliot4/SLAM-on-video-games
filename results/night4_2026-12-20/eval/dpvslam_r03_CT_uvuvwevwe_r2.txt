@@ -1,0 +1,3 @@
+== dpvslam_r03_CT_uvuvwevwe_r2: 1 clips, 923 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 923 of 923 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 515.2 units = 13.08 m, 0 points
+    r03_CT_uvuvwevwe: 923 of 923 frames, 19.1-80.5 s, ATE 515.2 units (6.15 % of 8370), median 441.1, alone 515.2, rotation 53.2 deg

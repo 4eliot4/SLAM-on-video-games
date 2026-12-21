@@ -1,0 +1,4 @@
+== solo_seq_aliked_r03_CT_escq: 1 clips, 148 frames, 2 models
+  main model: 1 of 1 players merged (at least 10 frames each), 115 of 148 frames registered (78 %; clean frames 100 %, other frames 68 %), ATE 32.3 units = 0.82 m, 15318 points
+    r03_CT_escq: 115 of 148 frames, 19.2-48.5 s, ATE 32.3 units (0.81 % of 3991), median 7.3, alone 32.3, rotation 1.4 deg
+  other model: 32 frames, players r03_CT_escq 32, ATE 69.0

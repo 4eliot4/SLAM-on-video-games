@@ -1,0 +1,26 @@
+merge_aliked_all          22 joins,  7 wrong; between accurate pieces   6,  0 wrong
+merge_aliked_r03          11 joins,  5 wrong; between accurate pieces   5,  0 wrong
+merge_aliked_r07          10 joins,  3 wrong; between accurate pieces   0,  0 wrong
+merge_seqaliked_all       48 joins, 20 wrong; between accurate pieces  14,  0 wrong
+merge_seqaliked_r03       24 joins,  9 wrong; between accurate pieces  11,  0 wrong
+merge_seqaliked_r07       22 joins,  9 wrong; between accurate pieces   5,  0 wrong
+merge_seqsift_all         88 joins, 13 wrong; between accurate pieces  71,  2 wrong
+merge_seqsift_r03         33 joins,  5 wrong; between accurate pieces  30,  3 wrong
+merge_seqsift_r07         42 joins,  7 wrong; between accurate pieces  26,  1 wrong
+merge_sift_all            61 joins,  9 wrong; between accurate pieces  48,  0 wrong
+merge_sift_r03            26 joins,  6 wrong; between accurate pieces  20,  0 wrong
+merge_sift_r07            27 joins,  1 wrong; between accurate pieces  21,  0 wrong
+
+12 merges, 414 joins: wrong of made
+                two accurate pieces  a distorted piece
+witnessed                  3 of 178           52 of 96
+strong alone                3 of 79           36 of 61
+
+wrong joins between two accurate pieces: 6
+  merge_seqsift_r03 join 31 (strong alone): turned 179.9 deg, shifted 4.79 of the piece's size; 36 of 38 frame pairs, 5 moments; r03_CT_esco 23-30 s (30 frames) + r03_T_devil110 98-111 s (50 frames)
+  merge_seqsift_r07 join 28 (strong alone): turned 179.5 deg, shifted 5.17 of the piece's size; 111 of 113 frame pairs, 29 moments; r07_T_devil110 84-97 s (50 frames) + r07_T_f0rz1k 2-46 s (174 frames)
+  merge_seqsift_r03 join 32 (strong alone): turned 3.3 deg, shifted 1.88 of the piece's size; 20 of 20 frame pairs, 4 moments; r03_T_urugvay 24-48 s (93 frames) + r03_T_urugvay 58-65 s (28 frames)
+  merge_seqsift_all join 73 (witnessed): turned 2.9 deg, shifted 1.57 of the piece's size; 19 of 19 frame pairs, 4 moments; r03_T_urugvay 24-48 s (93 frames) + r03_T_urugvay 65-72 s (28 frames)
+  merge_seqsift_all join 78 (witnessed): turned 1.6 deg, shifted 1.41 of the piece's size; 15 of 15 frame pairs, 2 moments; r03_T_urugvay 24-48 s (93 frames) + r03_T_urugvay 53-57 s (15 frames)
+  merge_seqsift_r03 join 33 (witnessed): turned 1.6 deg, shifted 1.41 of the piece's size; 15 of 15 frame pairs, 2 moments; r03_T_urugvay 24-48 s (93 frames) + r03_T_urugvay 53-57 s (15 frames)
+-> results/night4_2026-12-20/checks/joins.csv

@@ -1,0 +1,8 @@
+== solo_seq_sift_r03_T_devil110: 1 clips, 368 frames, 6 models
+  main model: 1 of 1 players merged (at least 10 frames each), 150 of 368 frames registered (41 %; clean frames 48 %, other frames 24 %), ATE 6.0 units = 0.15 m, 43333 points
+    r03_T_devil110: 150 of 368 frames, 30.5-69.2 s, ATE 6.0 units (0.11 % of 5289), median 2.9, alone 6.0, rotation 0.2 deg
+  other model: 50 frames, players r03_T_devil110 50, ATE 3.4
+  other model: 44 frames, players r03_T_devil110 44, ATE 1.9
+  other model: 31 frames, players r03_T_devil110 31, ATE 2.4
+  other model: 31 frames, players r03_T_devil110 31, ATE 2.7
+  other model: 31 frames, players r03_T_devil110 31, ATE 2.4

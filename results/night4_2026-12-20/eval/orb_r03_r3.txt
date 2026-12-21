@@ -1,0 +1,12 @@
+== orb_r03_r3: 10 clips, 9784 frames, 1 models
+  main model: 3 of 10 players merged (at least 10 frames each), 270 of 9784 frames registered (3 %; clean frames 4 %, other frames 1 %), ATE 5.6 units = 0.14 m, 0 points
+    r03_CT_allganja: not in the main model (400 frames)
+    r03_CT_esco: not in the main model (1119 frames)
+    r03_CT_escq: not in the main model (555 frames)
+    r03_CT_uvuvwevwe: not in the main model (923 frames)
+    r03_CT_vovchik: not in the main model (1361 frames)
+    r03_T_berty: 152 of 1114 frames, 24.3-77.2 s, ATE 3.1 units (0.05 % of 6002), median 2.7, alone 3.1, rotation 0.2 deg
+    r03_T_devil110: 85 of 1380 frames, 31.2-65.3 s, ATE 3.9 units (0.08 % of 4662), median 3.2, alone 3.7, rotation 0.3 deg
+    r03_T_f0rz1k: not in the main model (172 frames)
+    r03_T_logga: 33 of 1380 frames, 46.7-58.5 s, ATE 13.1 units (0.61 % of 2141), median 2.9, alone 12.7, rotation 0.2 deg
+    r03_T_urugvay: not in the main model (1380 frames)

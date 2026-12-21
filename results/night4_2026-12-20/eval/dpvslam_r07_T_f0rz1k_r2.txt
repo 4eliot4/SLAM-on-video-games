@@ -1,0 +1,3 @@
+== dpvslam_r07_T_f0rz1k_r2: 1 clips, 823 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 823 of 823 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 203.6 units = 5.17 m, 0 points
+    r07_T_f0rz1k: 823 of 823 frames, 2.1-56.9 s, ATE 203.6 units (3.60 % of 5653), median 66.4, alone 203.6, rotation 1.6 deg

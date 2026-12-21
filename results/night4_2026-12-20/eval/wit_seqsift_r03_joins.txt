@@ -1,0 +1,9 @@
+  not joined r03_T_berty 19-77 s (233 frames) + r03_T_devil110 30-69 s (150 frames): 1701 of 1701 frame pairs, 126 moments, no second piece pair agrees
+  not joined r03_CT_escq 19-36 s (65 frames) + r03_CT_vovchik 19-88 s (276 frames): 1084 of 1084 frame pairs, 53 moments, no second piece pair agrees
+  not joined r03_T_devil110 30-69 s (150 frames) + r03_T_logga 28-65 s (146 frames): 609 of 609 frame pairs, 62 moments, no second piece pair agrees
+  not joined r03_T_berty 19-77 s (233 frames) + r03_T_logga 28-65 s (146 frames): 541 of 542 frame pairs, 62 moments, no second piece pair agrees
+  not joined r03_CT_escq 30-48 s (69 frames) + r03_CT_escq 19-36 s (65 frames): 353 of 354 frame pairs, 40 moments, no second piece pair agrees
+  not joined r03_CT_allganja 28-46 s (73 frames) + r03_CT_uvuvwevwe 25-31 s (26 frames): 331 of 331 frame pairs, 14 moments, no second piece pair agrees
+  not joined r03_T_berty 80-93 s (55 frames) + r03_T_devil110 90-98 s (31 frames): 202 of 202 frame pairs, 14 moments, no second piece pair agrees
+  not joined r03_T_devil110 82-90 s (31 frames) + r03_T_logga 67-80 s (48 frames): 193 of 193 frame pairs, 15 moments, no second piece pair agrees
+  check against the ground truth (not used by the merge; wrong = turned > 10 deg or shifted > 0.5 of the piece's size, each piece aligned alone, so a piece that is itself wrong, see piece_*_own_ate in wit_seqsift_r03_edges.csv, blurs this): of 66 usable piece pairs 13 are wrong; joins made 0, wrong 0; witnesses 0, wrong 0

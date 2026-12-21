@@ -791,6 +791,16 @@ cd ~/cs2 && bash night4/run_night4.sh < /dev/null 2>&1 | tee -a night4/console.l
 
 - **M3. In the morning,** press Ctrl+C if it is still running, then copy the folder `D:\cs2data\night4` to the shared drive. Its `REPORT.txt` has the tables; its `eval` folder holds every score and plot. If `check4` failed, also copy the output of `tail -30 ~/cs2/night4/logs/check4.log`. To continue a stopped run, run the line of M2 again; to rerun jobs, put the start of their names after `run_night4.sh`, as in J3.
 
+- **M4. Rerun the failed refinement** (Ubuntu, online for `git pull`, about an hour; added 21 December; optional). The night finished 126 of its 128 jobs ([results_night4.md](results_night4.md)). `ba_sift_noloop_r03` failed at once: with the loop pairs switched off, some frames of night 3's round-4 map had no verified pair left, and `mpov.py refine` stopped on the first of them. It now skips such frames and counts them. This job tests whether refinement alone undoes round 4's fold. Naming the two jobs runs only them, and `table_end` rebuilds the tables. Every job sets the match filter it needs, so the rerun changes no other result. Check: `ok ba_sift_noloop_r03`, then `group` lines (one may say how many frames had no verified pair left) and a `main model:` line, then `ok table_end`.
+
+```bash
+cd ~/VAMR_CS2 && git pull
+cp scripts/mpov.py ~/cs2/
+cd ~/cs2 && bash night4/run_night4.sh ba_sift_noloop_r03 table_end < /dev/null 2>&1 | tee -a night4/console.log
+```
+
+  Then copy `D:\cs2data\night4` to the shared drive again, replacing the earlier copy. `ba_seqaliked_r07`, which hit its time limit, is not worth another run: ALIKED's merges are 14–30 m off.
+
 ## Part I: clean up when the project is done
 
 After the hand-in on 4 January. In PowerShell, enter one line at a time.

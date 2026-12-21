@@ -1,0 +1,3 @@
+== dpvslam_r03_T_logga_r3: 1 clips, 1380 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 1380 of 1380 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 763.3 units = 19.39 m, 0 points
+    r03_T_logga: 1380 of 1380 frames, 19.1-111.0 s, ATE 763.3 units (4.97 % of 15353), median 695.1, alone 763.3, rotation 168.2 deg
