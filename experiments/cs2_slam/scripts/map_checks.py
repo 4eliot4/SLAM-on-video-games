@@ -1,5 +1,5 @@
-"""map_checks.py: two checks of mpov.py's maps against the ground truth, from the files in an eval folder (results of
-analysis on 17 December 2026 in docs/results_night3.md).
+"""map_checks.py: three checks of mpov.py's maps against the ground truth, from the files in an eval folder (results in
+docs/results_night3.md, analysis of 17 December 2026, and docs/results_night4.md).
 
 folds <eval> <gt> <out.csv> [--prefix solo_]
     For the biggest piece of every solo map (<prefix>*_paths.csv: camera centres after the piece's own Sim(3) fit):
@@ -10,7 +10,14 @@ folds <eval> <gt> <out.csv> [--prefix solo_]
 same_frames <eval> <gt> [--merge merge_sift_{round}] [--solo solo_sift_{clip}] [--other dpvslam_{clip}] [--table table.csv]
     For each clip: on exactly the frames the merge's main map places, its error (the map's one alignment) against the
     other run's (interpolated at those times and aligned alone on them); then where the clip's frames are: in no solo
-    piece, in solo pieces the merge left out, or in the main map.
+    piece, in solo pieces the merge left out, or in the main map. --other takes several runs, comma-separated
+    (dpvslam_{clip},dpvslam_{clip}_r2,dpvslam_{clip}_r3): then the other error is their median on each clip.
+joins <eval> [--prefix merge_] [--out joins.csv]
+    Every join the merges made (<prefix>*_edges.csv), by how it was accepted and whether its two pieces are accurate.
+    Witnessed: at least one other pair of pieces agreed with it (rows "witness <n>"); strong alone: none did. A piece is
+    accurate if its own ATE, aligned alone, is under 40 units (1 m). A join is wrong if it turns one piece against the
+    other by more than 10 degrees, or shifts it by more than half the piece's size. Lists the wrong joins between two
+    accurate pieces. The merges never see the ground truth; these columns are only for the report.
 Ground truth: <gt>/m01_<clip>_gt.tum from gt_round.py. Units are game units (1 unit = 2.54 cm)."""
 import argparse
 import csv
@@ -20,6 +27,7 @@ import os
 import numpy as np
 
 NEAR, FAR, W = 120.0, 400.0, 12          # units, units, frames per window (3 s at 4 fps)
+ACC, ROT, POS = 40.0, 10.0, 0.5          # accurate piece (units), wrong join (degrees, share of the piece's size)
 
 
 def umeyama(src, dst):
@@ -100,7 +108,7 @@ def cmd_same_frames(a):
     ratios, tot = [], np.zeros(4)
     for clip in sorted(table):
         merge = f"{a.eval}/{a.merge.format(round=clip[:3], clip=clip)}_paths.csv"
-        other = f"{a.eval}/{a.other.format(round=clip[:3], clip=clip)}_paths.csv"
+        others = [f"{a.eval}/{o.format(round=clip[:3], clip=clip)}_paths.csv" for o in a.other.split(",")]
         solo = f"{a.eval}/{a.solo.format(round=clip[:3], clip=clip)}_frames.csv"
         if not (os.path.exists(merge) and os.path.exists(solo)):
             print(f"{clip:18s} missing {merge if not os.path.exists(merge) else solo}")
@@ -113,14 +121,19 @@ def cmd_same_frames(a):
         if len(t) >= 3:
             Y = gt_at(a.gt, clip, t)
             ours = float(np.sqrt(((X - Y) ** 2).sum(1).mean()))
-            if os.path.exists(other):
+            errs = []
+            for other in others:
+                if not os.path.exists(other):
+                    continue
                 td, Xd = path_xyz(other)
                 inside = (t >= td.min()) & (t <= td.max())
                 if inside.sum() >= 3:
                     Xi = np.stack([np.interp(t[inside], td, Xd[:, k]) for k in range(3)], 1)
                     s, R, tr = umeyama(Xi, Y[inside])
-                    other_err = float(np.sqrt(((s * Xi @ R.T + tr - Y[inside]) ** 2).sum(1).mean()))
-                    ratios.append(other_err / ours)
+                    errs.append(float(np.sqrt(((s * Xi @ R.T + tr - Y[inside]) ** 2).sum(1).mean())))
+            if errs:
+                other_err = float(np.median(errs))
+                ratios.append(other_err / ours)
         print(f"{clip:18s} {len(t):6d} {ours:7.1f} {other_err:7.1f} {other_err / ours:6.1f} | {c[0]:5d} {c[1]:8d} "
               f"{c[2]:8d} {c[3]:5d}")
     r = np.array(ratios)
@@ -128,6 +141,54 @@ def cmd_same_frames(a):
         print(f"other / ours on the same frames: median {np.median(r):.1f}x, ours better on {(r > 1).sum()} of {len(r)}")
     print(f"all clips: {int(tot[0])} frames; in no solo piece {tot[1] / tot[0]:.1%}; in pieces left out of the main "
           f"map {tot[2] / tot[0]:.1%}; in the main maps {tot[3] / tot[0]:.1%}")
+
+
+def cmd_joins(a):
+    out = []
+    for p in sorted(glob.glob(f"{a.eval}/{a.prefix}*_edges.csv")):
+        run = os.path.basename(p)[:-len("_edges.csv")]
+        r = rows(p)
+        witnessed = {x["decision"].split()[1] for x in r if x["decision"].startswith("witness ")}
+        for x in r:
+            if not x["decision"].startswith("join ") or x["true_rot_err_deg"] in ("", "nan"):
+                continue
+            n = x["decision"].split()[1]
+            own = (x["piece_a_own_ate"], x["piece_b_own_ate"])
+            accurate = all(v not in ("", "nan") and float(v) < ACC for v in own)
+            rot, pos = float(x["true_rot_err_deg"]), float(x["true_pos_err_rel"])
+            out.append(dict(run=run, join=int(n), kind="witnessed" if n in witnessed else "strong alone",
+                            pieces="accurate" if accurate else "distorted", wrong=int(rot > ROT or pos > POS),
+                            rot_deg=rot, pos_rel=pos, support=x["support"], frame_pairs=x["frame_pairs"],
+                            moments=x["moments"], piece_a=x["piece_a"], piece_b=x["piece_b"],
+                            piece_a_own_ate=own[0], piece_b_own_ate=own[1]))
+    if not out:
+        print(f"no joins in {a.eval}/{a.prefix}*_edges.csv")
+        return
+    for run in sorted({o["run"] for o in out}):
+        j = [o for o in out if o["run"] == run]
+        acc = [o for o in j if o["pieces"] == "accurate"]
+        print(f"{run:24s} {len(j):3d} joins, {sum(o['wrong'] for o in j):2d} wrong; between accurate pieces "
+              f"{len(acc):3d}, {sum(o['wrong'] for o in acc):2d} wrong")
+    print(f"\n{len({o['run'] for o in out})} merges, {len(out)} joins: wrong of made")
+    print(f"{'':14s} {'two accurate pieces':>20s} {'a distorted piece':>18s}")
+    for kind in ("witnessed", "strong alone"):
+        cells = []
+        for pieces in ("accurate", "distorted"):
+            c = [o for o in out if o["kind"] == kind and o["pieces"] == pieces]
+            cells.append(f"{sum(o['wrong'] for o in c)} of {len(c)}")
+        print(f"{kind:14s} {cells[0]:>20s} {cells[1]:>18s}")
+    bad = sorted((o for o in out if o["wrong"] and o["pieces"] == "accurate"), key=lambda o: -o["rot_deg"])
+    print(f"\nwrong joins between two accurate pieces: {len(bad)}")
+    for o in bad:
+        print(f"  {o['run']} join {o['join']} ({o['kind']}): turned {o['rot_deg']:.1f} deg, shifted {o['pos_rel']:.2f} "
+              f"of the piece's size; {o['support']} of {o['frame_pairs']} frame pairs, {o['moments']} moments; "
+              f"{o['piece_a']} + {o['piece_b']}")
+    if a.out:
+        with open(a.out, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(out[0]))
+            w.writeheader()
+            w.writerows(out)
+        print(f"-> {a.out}")
 
 
 def main():
@@ -140,8 +201,12 @@ def main():
     p.add_argument("eval"), p.add_argument("gt")
     p.add_argument("--merge", default="merge_sift_{round}")
     p.add_argument("--solo", default="solo_sift_{clip}")
-    p.add_argument("--other", default="dpvslam_{clip}")
+    p.add_argument("--other", default="dpvslam_{clip}", help="one run, or several comma-separated (their median)")
     p.add_argument("--table", default="table.csv", help="the main table's CSV, for the clips and their frame counts")
+    p = sub.add_parser("joins")
+    p.add_argument("eval")
+    p.add_argument("--prefix", default="merge_", help="merges to check, e.g. merge_seqsift_")
+    p.add_argument("--out", help="CSV with one row per join")
     a = ap.parse_args()
     globals()["cmd_" + a.cmd](a)
 

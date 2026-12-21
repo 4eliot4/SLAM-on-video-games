@@ -1,0 +1,5 @@
+== solo_seq_aliked_r07_T_urugvay: 1 clips, 431 frames, 3 models
+  main model: 1 of 1 players merged (at least 10 frames each), 342 of 431 frames registered (79 %; clean frames 79 %, other frames 100 %), ATE 375.7 units = 9.54 m, 49721 points
+    r07_T_urugvay: 342 of 431 frames, 2.2-87.5 s, ATE 375.7 units (4.09 % of 9189), median 311.3, alone 375.7, rotation 7.0 deg
+  other model: 81 frames, players r07_T_urugvay 81, ATE 23.5
+  other model: 28 frames, players r07_T_urugvay 28, ATE 9.4

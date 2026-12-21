@@ -1,0 +1,6 @@
+== solo_seq_sift_r03_T_logga: 1 clips, 368 frames, 4 models
+  main model: 1 of 1 players merged (at least 10 frames each), 146 of 368 frames registered (40 %; clean frames 46 %, other frames 26 %), ATE 4.1 units = 0.10 m, 26900 points
+    r03_T_logga: 146 of 368 frames, 28.5-64.8 s, ATE 4.1 units (0.06 % of 7328), median 3.5, alone 4.1, rotation 0.6 deg
+  other model: 101 frames, players r03_T_logga 101, ATE 136.7
+  other model: 48 frames, players r03_T_logga 48, ATE 2.0
+  other model: 35 frames, players r03_T_logga 35, ATE 3.1

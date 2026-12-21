@@ -1,0 +1,18 @@
+== wit_seqsift_r03: 10 clips, 2607 frames, 41 models
+  main model: 1 of 10 players merged (at least 10 frames each), 276 of 2607 frames registered (11 %; clean frames 11 %, other frames 10 %), ATE 2.7 units = 0.07 m, 52362 points
+    r03_CT_allganja: not in the main model (106 frames)
+    r03_CT_esco: not in the main model (298 frames)
+    r03_CT_escq: not in the main model (148 frames)
+    r03_CT_uvuvwevwe: not in the main model (246 frames)
+    r03_CT_vovchik: 276 of 363 frames, 19.2-88.0 s, ATE 2.7 units (0.05 % of 5813), median 1.4, alone 2.7, rotation 0.2 deg
+    r03_T_berty: not in the main model (297 frames)
+    r03_T_devil110: not in the main model (368 frames)
+    r03_T_f0rz1k: not in the main model (45 frames)
+    r03_T_logga: not in the main model (368 frames)
+    r03_T_urugvay: not in the main model (368 frames)
+  other model: 233 frames, players r03_T_berty 233, ATE 2.7
+  other model: 150 frames, players r03_T_devil110 150, ATE 6.0
+  other model: 146 frames, players r03_T_logga 146, ATE 4.1
+  other model: 140 frames, players r03_CT_esco 140, ATE 1.8
+  other model: 108 frames, players r03_CT_esco 108, ATE 18.4
+  ... and 35 smaller models

@@ -1,0 +1,4 @@
+== solo_seq_aliked_r07_CT_allganja: 1 clips, 76 frames, 2 models
+  main model: 1 of 1 players merged (at least 10 frames each), 44 of 76 frames registered (58 %; clean frames 58 %, other frames 57 %), ATE 44.7 units = 1.14 m, 9152 points
+    r07_CT_allganja: 44 of 76 frames, 32.0-42.8 s, ATE 44.7 units (3.12 % of 1432), median 18.1, alone 44.7, rotation 10.0 deg
+  other model: 26 frames, players r07_CT_allganja 26, ATE 3.8

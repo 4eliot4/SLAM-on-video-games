@@ -1,0 +1,3 @@
+== dpvslam_r03_CT_vovchik_r3: 1 clips, 1361 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 1361 of 1361 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 97.6 units = 2.48 m, 0 points
+    r03_CT_vovchik: 1361 of 1361 frames, 19.1-109.7 s, ATE 97.6 units (1.12 % of 8735), median 54.5, alone 97.6, rotation 7.0 deg

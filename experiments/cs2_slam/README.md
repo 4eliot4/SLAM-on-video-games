@@ -45,9 +45,22 @@ We mapped the 20 clips of December offline with structure from motion: rounds 4 
 - **SIFT, not ALIKED:** ALIKED with LightGlue matches far more views across wide baselines, but 11 of its 20 solo maps are more than 3 m off, and its merged maps 14–20 m. SIFT's solo maps break into more pieces, but 17 of the 20 biggest are within 0.13 m.
 - **All players in one SfM fails:** the global SfM is 33 m off with the cameras turned by 130–175°, and the incremental one did not finish in 3 hours.
 - **Why some solo maps are wrong (analysis, 17 December):** they are folded. A match between two look-alike places that one player passed at different times puts frames that were truly 10–70 m apart within 3 m of each other: 9 of the 11 wrong ALIKED solo maps, 2 of the 3 wrong SIFT ones. On exactly the frames ours places, ours beats DPV-SLAM on 16 of 20 clips, with a median error 10 times lower.
-- **Still to come, in the fourth overnight run (runbook Part M):** ORB-SLAM3 (a scoring bug, now fixed), our SIFT merge of both rounds, and tests of the fixes: solo maps without the far pairs that fold them, one bundle adjustment of each merged map, the join rule from strict to naive, and fairer baselines.
+- **Followed up in the fourth overnight run (below):** ORB-SLAM3 (a scoring bug, now fixed), our SIFT merge of both rounds, and tests of the fixes: solo maps without the far pairs that fold them, one bundle adjustment of each merged map, the join rule from strict to naive, and fairer baselines.
 
 Tables, plots and notes are in [docs/results_night3.md](docs/results_night3.md), the raw numbers in [`results/night3_2026-12-16/`](results/night3_2026-12-16).
+
+## Fourth overnight run, 20 December: both rounds in one map
+
+The fourth run tested those fixes on night 3's frames, matches and solo maps: 128 jobs in 19 hours, of which 126 finished.
+
+- **Both rounds in one map is the best map so far:** with sequential SIFT solo maps (each player mapped from frame pairs at most 2.1 s apart) and one bundle adjustment, all 20 players of rounds 4 and 8 are in one map with an ATE of 1.86 m, and 90 % of the frames are placed. The median player is within 0.29 % of their path, against 4.40–4.70 % for DPV-SLAM's three runs, and ours is lower than DPV-SLAM's median run on 19 of 20 clips.
+- **The same pieces merged one round at a time fail** (22.5 m on round 8, 19.0 m on round 4). In each round, one join between two accurate pieces turned a player by 180° between look-alike places. Both had strong support from a single pair of pieces; joins confirmed by a second pair turned a piece by 6.4° at most. In the merge of both rounds, those pieces had already joined through joins that players of the other round helped confirm.
+- **Sequential solo maps stop the folds with SIFT:** only 1 of the 20 biggest pieces still has folded pairs, and ESCO's round-4 piece, night 3's worst at 7.10 m, is now 0.05 m off. But the pieces are smaller, so a merge has more joins to make. ALIKED's pieces stay distorted.
+- **Night 3's merges stay the best per round:** 0.80 m on round 8, and 6.22 m on round 4 with a looser join rule (10 frame pairs from 3 moments), which places 94 % of the frames. The naive rule breaks round 8 (9.91 m), and witnesses alone join nothing.
+- **Baselines:** one incremental SfM of all players with a strict filter gives the most accurate map of round 8 (0.34 m, 72 % of the frames), but fails on round 4 (17.98 m). Global SfM fails on both rounds (20–33 m). ORB-SLAM3, now scored, keeps 2–4 % of the frames in its biggest map. Refinement helps a little and cannot undo a wrong join.
+- **Two jobs did not finish:** the refinement of the sequential ALIKED map of round 8 hit its time limit, and the refinement of round 4 without loop pairs failed on a bug, now fixed in `mpov.py` (runbook M4 runs it again).
+
+Tables, plots and notes are in [docs/results_night4.md](docs/results_night4.md), the raw numbers and the checks of every join in [`results/night4_2026-12-20/`](results/night4_2026-12-20).
 
 ## Repository layout
 
@@ -57,6 +70,7 @@ Tables, plots and notes are in [docs/results_night3.md](docs/results_night3.md),
 | [`docs/results_week1.md`](docs/results_week1.md) | Week 1 results, findings and the timing correction |
 | [`docs/results_overnight.md`](docs/results_overnight.md) | The overnight run of 23 November: repeats, the HUD test, the other views and 30 fps |
 | [`docs/results_night3.md`](docs/results_night3.md) | The third overnight run, 15–16 December: every player of a round in one map, our merge against the baselines |
+| [`docs/results_night4.md`](docs/results_night4.md) | The fourth overnight run, 20 December: sequential solo maps, refinement, the join rule from strict to naive, fairer baselines, and both rounds in one map |
 | [`docs/dataset.md`](docs/dataset.md) | The clips, how they were recorded, the camera intrinsics and what the videos contain |
 | [`docs/dataset_multi_pov.md`](docs/dataset_multi_pov.md) | The 20 multi-player clips of December, for the team: which part of each clip to use, timing, ground truth and scoring |
 | [`scripts/`](scripts) | Ground truth, conversion and scoring scripts (see below) |
@@ -64,6 +78,7 @@ Tables, plots and notes are in [docs/results_night3.md](docs/results_night3.md),
 | [`results/clip1/`](results/clip1) | The scoring output for clip B2, as text and CSV |
 | [`results/overnight_2026-11-23/`](results/overnight_2026-11-23) | The overnight run's report, and every run and stretch as CSV |
 | [`results/night3_2026-12-16/`](results/night3_2026-12-16) | The third run's report, main table, every map's scores, the checks of every join, and four plots |
+| [`results/night4_2026-12-20/`](results/night4_2026-12-20) | The fourth run's report and job list, its tables, every map's scores and joins, the checks (joins, folds, the same frames) and four plots |
 | [`overnight/`](overnight) | The unattended runners: one job after another, with time limits, logs and a report, and they can resume. `run_night3.sh` is the multi-player mapping run (runbook Part L), `run_night4.sh` its follow-up (Part M) |
 
 | Script | What it does |
@@ -79,7 +94,7 @@ Tables, plots and notes are in [docs/results_night3.md](docs/results_night3.md),
 | `find_player.py` | The exact in-game name of a player from part of it, for `gt_from_demo.py` |
 | `gt_round.py` | The ground truth of every player of a round, found by Steam ID, with per-tick flags (alive, scoped, flashed, hit, near a smoke or fire) |
 | `mpov.py` | Several players' views of a round mapped offline with structure from motion (pycolmap with GLOMAP): each player alone, then the solo maps merged where two pairs of pieces agree on the join; `refine` then adjusts each merged map, all players together; also all players in one SfM, the scores and the main table. `team_clips` cuts every clip to the player's own view, with ground truth per frame, for the team |
-| `map_checks.py` | Two checks of those maps against the ground truth: `folds` finds solo maps folded by a false loop closure, `same_frames` compares ours with another run on exactly the frames ours places, and counts where the other frames went |
+| `map_checks.py` | Three checks of those maps against the ground truth: `folds` finds solo maps folded by a false loop closure; `same_frames` compares ours with other runs (the median of several) on exactly the frames ours places, and counts where the other frames went; `joins` sorts every join of the merges by how it was accepted and whether its pieces are accurate, and lists the wrong ones |
 
 ## Reproducing the results
 
@@ -143,8 +158,10 @@ None of their code is copied into this repository: the runbook clones each one. 
 - **Week 1 (done):** six systems on clip B2, with the timing correction.
 - **Overnight run (done, 23 November):** repeats on B2, the HUD test on A and B, the other views C, C2, D and D2, and B2 at 30 fps. ViPE on A and MASt3R-SLAM on C hit their time limits.
 - **Multi-player mapping (done, 15–16 December):** 20 new clips, one per player of rounds 4 and 8, also cut for the team at each player's death ([docs/dataset_multi_pov.md](docs/dataset_multi_pov.md)). Our merge of the players' solo SIFT maps puts each round's ten players in one map (0.80 m on round 8, 6.57 m on round 4) and beats DPV-SLAM on 18 of 20 clips; all players in one SfM fails. The analysis of 17 December found that the wrong solo maps are folded by matches between look-alike places.
+- **Fourth overnight run (done, 20 December):** sequential solo maps, refinement, the join rule from strict to naive, and fairer baselines ([docs/results_night4.md](docs/results_night4.md)). Both rounds in one map, all 20 players at 1.86 m, is the best map so far; the same pieces merged one round at a time fail on a 180° join between look-alike places, so night 3's merges stay the best per round. One refinement failed on a bug, now fixed (runbook M4).
 - **Next:**
-  - the fourth overnight run (runbook Part M): ORB-SLAM3's scores, our SIFT merge of both rounds, and tests of the fixes (solo maps without far pairs, one bundle adjustment of each merged map, the join rule, fairer baselines);
+  - one pipeline for the report: sequential SIFT solo maps, each player's map cut where it breaks (a step faster than the player can move), joins checked for consistency and not only for support (no player may jump, and joins around a cycle must agree), one refinement, scored on all 20 clips;
+  - a held-out test: the checks were designed on these clips, so tune on one round and test on the other;
   - choose the base system and add a HUD mask, then measure how much accuracy comes back on A, C and D;
   - detect the scene cut in D2 and start a new map there;
   - draw the merged maps' paths on the de_mirage map;

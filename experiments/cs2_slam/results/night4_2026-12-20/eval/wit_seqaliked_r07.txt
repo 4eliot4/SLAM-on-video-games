@@ -1,0 +1,18 @@
+== wit_seqaliked_r07: 10 clips, 2901 frames, 24 models
+  main model: 1 of 10 players merged (at least 10 frames each), 379 of 2901 frames registered (13 %; clean frames 9 %, other frames 25 %), ATE 685.5 units = 17.41 m, 71074 points
+    r07_CT_allganja: not in the main model (76 frames)
+    r07_CT_esco: not in the main model (185 frames)
+    r07_CT_escq: not in the main model (132 frames)
+    r07_CT_uvuvwevwe: not in the main model (430 frames)
+    r07_CT_vovchik: not in the main model (143 frames)
+    r07_T_berty: not in the main model (423 frames)
+    r07_T_devil110: 379 of 431 frames, 2.2-96.8 s, ATE 685.5 units (5.95 % of 11518), median 471.7, alone 685.5, rotation 65.7 deg
+    r07_T_f0rz1k: not in the main model (219 frames)
+    r07_T_logga: not in the main model (431 frames)
+    r07_T_urugvay: not in the main model (431 frames)
+  other model: 349 frames, players r07_CT_uvuvwevwe 349, ATE 920.1
+  other model: 342 frames, players r07_T_urugvay 342, ATE 375.7
+  other model: 276 frames, players r07_T_logga 276, ATE 41.1
+  other model: 225 frames, players r07_T_berty 225, ATE 64.2
+  other model: 219 frames, players r07_T_f0rz1k 219, ATE 3.6
+  ... and 18 smaller models

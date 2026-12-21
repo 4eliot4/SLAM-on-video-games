@@ -1,0 +1,7 @@
+piece_a,piece_b,same_player,frame_pairs,support,moments,points,strong,decision,true_rot_err_deg,true_pos_err_rel,piece_a_own_ate,piece_b_own_ate
+r03_T_berty 19-77 s (233 frames),r03_T_devil110 30-90 s (189 frames),0,1726,1726,139,705719,1,join 1,0.1,0.00,2.7,3.0
+r03_T_devil110 30-90 s (189 frames),r03_T_devil110 70-90 s (64 frames),1,257,247,25,151134,1,witness 2,0.8,0.10,3.0,11.9
+r03_T_berty 79-93 s (57 frames),r03_T_devil110 90-98 s (31 frames),0,202,202,14,29824,1,join 3,0.9,0.02,2.4,2.7
+r03_T_berty 19-77 s (233 frames),r03_T_devil110 21-29 s (31 frames),0,43,43,3,7011,0,not joined,0.8,0.13,2.7,2.4
+r03_T_berty 19-77 s (233 frames),r03_T_devil110 70-90 s (64 frames),0,17,17,10,462,0,join 2,0.8,0.13,2.7,11.9
+r03_T_devil110 98-111 s (50 frames),r03_T_devil110 90-98 s (31 frames),1,9,3,2,46,0,not joined,90.1,2.50,3.3,2.7

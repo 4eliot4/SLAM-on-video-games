@@ -1252,14 +1252,20 @@ def cmd_refine(a):
         cache = pycolmap.DatabaseCache.create(db, o)
         rec = pycolmap.Reconstruction()
         rec.load(cache)
+        missing = 0
         for r in rows:
             im = rec.find_image_with_name(r["name"])
+            if im is None:              # no verified pair left for this frame (e.g. filter --loop_min switched off
+                missing += 1            # its only pairs), so the cache did not load it: it cannot be refined
+                continue
             Rcw = np.array([float(r[f"r{i}{j}"]) for i in range(3) for j in range(3)]).reshape(3, 3)
             U, _, Vt = np.linalg.svd(Rcw)                  # re-orthonormalise after the text round trip
             frame = rec.frame(im.frame_id)
             frame.rig_from_world = pycolmap.Rigid3d(pycolmap.Rotation3d(U @ Vt),
                                                     np.array([float(r[k]) for k in ("tx", "ty", "tz")]))
             rec.register_frame(im.frame_id)
+        if missing:
+            print(f"group {g}: {missing} of {len(rows)} frames have no verified pair left in the database, not refined")
         mapper = pycolmap.IncrementalMapper(cache)
         mapper.begin_reconstruction(rec)
         tri = pycolmap.IncrementalTriangulatorOptions()

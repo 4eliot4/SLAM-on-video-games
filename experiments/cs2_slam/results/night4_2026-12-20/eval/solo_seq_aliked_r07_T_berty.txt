@@ -1,0 +1,6 @@
+== solo_seq_aliked_r07_T_berty: 1 clips, 423 frames, 4 models
+  main model: 1 of 1 players merged (at least 10 frames each), 225 of 423 frames registered (53 %; clean frames 41 %, other frames 96 %), ATE 64.2 units = 1.63 m, 40676 points
+    r07_T_berty: 225 of 423 frames, 2.2-59.8 s, ATE 64.2 units (0.93 % of 6893), median 17.1, alone 64.2, rotation 1.1 deg
+  other model: 103 frames, players r07_T_berty 103, ATE 35.5
+  other model: 52 frames, players r07_T_berty 52, ATE 4.6
+  other model: 49 frames, players r07_T_berty 49, ATE 51.8

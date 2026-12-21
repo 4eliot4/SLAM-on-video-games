@@ -1,0 +1,23 @@
+clip               frames    ours   other  ratio | total no_piece left_out  main
+r03_CT_allganja        93    89.2   205.3    2.3 |   106       13        0    93
+r03_CT_esco           297   638.8   344.7    0.5 |   298        1        0   297
+r03_CT_escq           115    63.8     5.0    0.1 |   148        3       30   115
+r03_CT_uvuvwevwe      222    76.3   524.6    6.9 |   246       24        0   222
+r03_CT_vovchik        363    71.9    87.4    1.2 |   363        0        0   363
+r03_T_berty           290    53.8   512.1    9.5 |   297        7        0   290
+r03_T_devil110        345    74.0   498.4    6.7 |   368       23        0   345
+r03_T_f0rz1k           45    55.5     3.9    0.1 |    45        0        0    45
+r03_T_logga           295   240.3   711.5    3.0 |   368       38       35   295
+r03_T_urugvay         121    69.7   769.2   11.0 |   368       12      235   121
+r07_CT_allganja        63    12.3   128.3   10.4 |    76       13        0    63
+r07_CT_esco           184     4.7   139.2   29.6 |   185        1        0   184
+r07_CT_escq           117     8.2   508.4   61.9 |   132       15        0   117
+r07_CT_uvuvwevwe      221     8.6   853.0   98.6 |   430       30      179   221
+r07_CT_vovchik         39    15.2     4.9    0.3 |   143       10       94    39
+r07_T_berty           406    40.1   714.3   17.8 |   423        5       12   406
+r07_T_devil110        387    52.1   817.6   15.7 |   431       27       17   387
+r07_T_f0rz1k          219    12.5   202.8   16.2 |   219        0        0   219
+r07_T_logga           333    35.3   628.6   17.8 |   431       17       81   333
+r07_T_urugvay         365    16.4   636.0   38.7 |   431       18       48   365
+other / ours on the same frames: median 10.0x, ours better on 16 of 20
+all clips: 5508 frames; in no solo piece 4.7%; in pieces left out of the main map 13.3%; in the main maps 82.1%

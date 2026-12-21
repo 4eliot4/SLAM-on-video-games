@@ -4,6 +4,8 @@ The third run mapped all 20 clips of December offline: rounds 4 and 8 of match m
 
 Two results are still missing: ORB-SLAM3, because of a scoring bug (now fixed, see [What went wrong](#what-went-wrong)), and our SIFT merge of both rounds, which the night did not include. Both follow after runbook L5, about 20 minutes on the laptop.
 
+**Update, 21 December:** the fourth run did both and tested the fixes below ([results_night4.md](results_night4.md)). ORB-SLAM3 keeps 2–4 % of the frames in its biggest map. Our SIFT merge of both rounds is 11.98 m off with these solo maps; with sequential solo maps and one refinement, it holds all 20 players at 1.86 m. It also found that a join between two accurate pieces can be wrong: 6 of 257 over its 12 merges, two of them turned by 180°.
+
 **The clips and the jobs** (runbook [Part L](runbook.md#part-l-in-wsl-the-third-overnight-run-players-maps-merged-into-one-offline); the clips are described in [dataset_multi_pov.md](dataset_multi_pov.md)). Frames at 4 fps run from the end of the freeze time to 0.1 s before each player's death, 5,508 in all, without frames seen through a scope. DINOv2 picks which frames of other players to match. Every mapping method was run with ALIKED features and LightGlue; ours also with COLMAP's SIFT.
 - **Ours:** each player mapped alone (incremental SfM), then the pieces merged, per round and for both rounds.
 - **Naive merge:** the same pieces, joined on any pair of pieces with at least 3 frame pairs from 2 moments.
@@ -186,5 +188,5 @@ Ours with SIFT takes about 45 minutes for both rounds, twice the length of the p
 
 ## Next
 
-- The fourth overnight run (runbook Part M) scores ORB-SLAM3 again and merges both rounds with SIFT (what L5 would do). It also tests the fixes above: solo maps without far pairs, one bundle adjustment of each merged map, the join rule from strict to naive, and fairer baselines (SIFT for the joint SfM, DPV-SLAM three times per clip).
+- The fourth overnight run (runbook Part M) scores ORB-SLAM3 again and merges both rounds with SIFT (what L5 would do). It also tests the fixes above: solo maps without far pairs, one bundle adjustment of each merged map, the join rule from strict to naive, and fairer baselines (SIFT for the joint SfM, DPV-SLAM three times per clip). It ran on 20 December: see [results_night4.md](results_night4.md).
 - Write the report.

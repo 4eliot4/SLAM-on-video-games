@@ -1,0 +1,3 @@
+== dpvslam_r03_T_devil110_r3: 1 clips, 1380 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 1380 of 1380 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 513.6 units = 13.05 m, 0 points
+    r03_T_devil110: 1380 of 1380 frames, 19.1-111.0 s, ATE 513.6 units (4.36 % of 11783), median 435.5, alone 513.6, rotation 167.1 deg

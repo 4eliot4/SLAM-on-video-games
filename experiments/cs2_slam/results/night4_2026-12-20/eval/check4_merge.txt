@@ -1,0 +1,7 @@
+== check4_merge: 2 clips, 665 frames, 4 models
+  main model: 2 of 2 players merged (at least 10 frames each), 466 of 665 frames registered (70 %; clean frames 69 %, other frames 73 %), ATE 2.8 units = 0.07 m, 113998 points
+    r03_T_berty: 233 of 297 frames, 19.2-77.2 s, ATE 2.8 units (0.04 % of 7294), median 2.3, alone 2.7, rotation 0.1 deg
+    r03_T_devil110: 233 of 368 frames, 30.5-90.0 s, ATE 2.9 units (0.04 % of 7292), median 2.5, alone 2.8, rotation 0.1 deg
+  other model: 88 frames, players r03_T_berty 57, r03_T_devil110 31, ATE 2.9
+  other model: 50 frames, players r03_T_devil110 50, ATE 3.3
+  other model: 31 frames, players r03_T_devil110 31, ATE 2.4

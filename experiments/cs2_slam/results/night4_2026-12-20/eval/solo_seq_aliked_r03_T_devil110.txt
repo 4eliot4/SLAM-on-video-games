@@ -1,0 +1,5 @@
+== solo_seq_aliked_r03_T_devil110: 1 clips, 368 frames, 3 models
+  main model: 1 of 1 players merged (at least 10 frames each), 188 of 368 frames registered (51 %; clean frames 62 %, other frames 25 %), ATE 14.0 units = 0.36 m, 30614 points
+    r03_T_devil110: 188 of 368 frames, 21.2-71.0 s, ATE 14.0 units (0.20 % of 6940), median 10.3, alone 14.0, rotation 0.8 deg
+  other model: 165 frames, players r03_T_devil110 165, ATE 165.8
+  other model: 10 frames, players r03_T_devil110 10, ATE 32.8

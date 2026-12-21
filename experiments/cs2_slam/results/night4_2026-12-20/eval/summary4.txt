@@ -1,0 +1,55 @@
+ba_aliked_r03                      10 of 10 players   98.7 % frames  ATE   556.0 units (14.12 m)  median player ATE   3.45 % of path  models 1
+ba_aliked_r07                      10 of 10 players  100.0 % frames  ATE   690.6 units (17.54 m)  median player ATE   5.34 % of path  models 1
+ba_seqaliked_r03                   10 of 10 players   96.5 % frames  ATE   646.7 units (16.43 m)  median player ATE   6.45 % of path  models 1
+ba_seqsift_all                     20 of 20 players   90.1 % frames  ATE    73.3 units ( 1.86 m)  median player ATE   0.29 % of path  models 2
+ba_seqsift_r03                      8 of 10 players   36.5 % frames  ATE   750.1 units (19.05 m)  median player ATE  22.02 % of path  models 3
+ba_seqsift_r07                     10 of 10 players   78.2 % frames  ATE   894.9 units (22.73 m)  median player ATE   7.17 % of path  models 3
+ba_sift_all                        20 of 20 players   91.7 % frames  ATE   421.2 units (10.70 m)  median player ATE   2.17 % of path  models 2
+ba_sift_noloop_r07                 10 of 10 players   80.5 % frames  ATE    30.5 units ( 0.78 m)  median player ATE   0.19 % of path  models 3
+ba_sift_r03                        10 of 10 players   83.9 % frames  ATE   258.4 units ( 6.56 m)  median player ATE   1.31 % of path  models 1
+ba_sift_r07                        10 of 10 players   80.5 % frames  ATE    30.3 units ( 0.77 m)  median player ATE   0.19 % of path  models 3
+glob_aliked_r03                    10 of 10 players   99.1 % frames  ATE  1286.8 units (32.68 m)  median player ATE  15.30 % of path  models 1
+glob_aliked_r07                    10 of 10 players  100.0 % frames  ATE  1293.2 units (32.85 m)  median player ATE  11.12 % of path  models 1
+glob_sift_r03                      10 of 10 players   98.6 % frames  ATE  1287.2 units (32.70 m)  median player ATE  15.16 % of path  models 1
+glob_sift_r07                      10 of 10 players   99.9 % frames  ATE   797.8 units (20.26 m)  median player ATE   4.52 % of path  models 1
+loose_seqaliked_r03                10 of 10 players   97.9 % frames  ATE   648.3 units (16.47 m)  median player ATE   6.47 % of path  models 2
+loose_seqaliked_r07                10 of 10 players   99.2 % frames  ATE  1192.7 units (30.29 m)  median player ATE   9.59 % of path  models 1
+loose_seqsift_r03                   8 of 10 players   36.5 % frames  ATE   749.6 units (19.04 m)  median player ATE  21.98 % of path  models 8
+loose_seqsift_r07                  10 of 10 players   79.6 % frames  ATE   882.5 units (22.42 m)  median player ATE   6.59 % of path  models 10
+loose_sift_r03                     10 of 10 players   94.0 % frames  ATE   244.8 units ( 6.22 m)  median player ATE   1.00 % of path  models 2
+loose_sift_r07                     10 of 10 players   80.5 % frames  ATE    31.4 units ( 0.80 m)  median player ATE   0.23 % of path  models 10
+merge_aliked_all                   20 of 20 players   99.3 % frames  ATE   771.5 units (19.60 m)  median player ATE   5.89 % of path  models 2
+merge_aliked_r03                   10 of 10 players   98.7 % frames  ATE   556.0 units (14.12 m)  median player ATE   3.35 % of path  models 2
+merge_aliked_r07                   10 of 10 players  100.0 % frames  ATE   690.3 units (17.53 m)  median player ATE   5.40 % of path  models 1
+merge_seqaliked_all                20 of 20 players   98.3 % frames  ATE  1009.0 units (25.63 m)  median player ATE  10.70 % of path  models 3
+merge_seqaliked_r03                10 of 10 players   96.5 % frames  ATE   647.3 units (16.44 m)  median player ATE   6.44 % of path  models 3
+merge_seqaliked_r07                10 of 10 players   98.7 % frames  ATE  1187.4 units (30.16 m)  median player ATE   9.86 % of path  models 2
+merge_seqsift_all                  20 of 20 players   90.1 % frames  ATE    81.9 units ( 2.08 m)  median player ATE   0.41 % of path  models 7
+merge_seqsift_r03                   8 of 10 players   36.5 % frames  ATE   749.6 units (19.04 m)  median player ATE  21.98 % of path  models 8
+merge_seqsift_r07                  10 of 10 players   78.2 % frames  ATE   886.9 units (22.53 m)  median player ATE   7.20 % of path  models 12
+merge_sift_all                     20 of 20 players   91.7 % frames  ATE   471.5 units (11.98 m)  median player ATE   2.68 % of path  models 6
+merge_sift_r03                     10 of 10 players   83.9 % frames  ATE   258.5 units ( 6.57 m)  median player ATE   1.30 % of path  models 4
+merge_sift_r07                     10 of 10 players   80.5 % frames  ATE    31.4 units ( 0.80 m)  median player ATE   0.23 % of path  models 10
+naive_aliked_r03                   10 of 10 players   99.0 % frames  ATE   555.3 units (14.11 m)  median player ATE   3.35 % of path  models 1
+naive_aliked_r07                   10 of 10 players  100.0 % frames  ATE   690.3 units (17.53 m)  median player ATE   5.40 % of path  models 1
+naive_seqaliked_r03                10 of 10 players   98.2 % frames  ATE   647.8 units (16.45 m)  median player ATE   6.48 % of path  models 1
+naive_seqaliked_r07                10 of 10 players   99.2 % frames  ATE  1192.7 units (30.29 m)  median player ATE   9.59 % of path  models 1
+naive_seqsift_r03                  10 of 10 players   92.8 % frames  ATE  1043.3 units (26.50 m)  median player ATE  11.53 % of path  models 2
+naive_seqsift_r07                  10 of 10 players   87.2 % frames  ATE   885.3 units (22.49 m)  median player ATE   6.76 % of path  models 7
+naive_sift_r03                     10 of 10 players   95.4 % frames  ATE   377.1 units ( 9.58 m)  median player ATE   1.17 % of path  models 1
+naive_sift_r07                     10 of 10 players   87.7 % frames  ATE   390.1 units ( 9.91 m)  median player ATE   1.57 % of path  models 7
+orb_r03                             2 of 10 players    3.5 % frames  ATE    30.0 units ( 0.76 m)  median player ATE   0.41 % of path  models 1
+orb_r03_r2                          4 of 10 players    4.1 % frames  ATE    12.5 units ( 0.32 m)  median player ATE   0.28 % of path  models 1
+orb_r03_r3                          3 of 10 players    2.8 % frames  ATE     5.6 units ( 0.14 m)  median player ATE   0.08 % of path  models 1
+orb_r07                             2 of 10 players    2.4 % frames  ATE     6.3 units ( 0.16 m)  median player ATE   0.19 % of path  models 1
+orb_r07_r2                          1 of 10 players    1.8 % frames  ATE     4.1 units ( 0.11 m)  median player ATE   0.11 % of path  models 1
+orb_r07_r3                          2 of 10 players    2.4 % frames  ATE     5.2 units ( 0.13 m)  median player ATE   0.17 % of path  models 1
+strict_aliked_r03                  10 of 10 players   69.2 % frames  ATE   958.5 units (24.35 m)  median player ATE  11.19 % of path  models 1
+strict_sift_r03                     9 of 10 players   68.2 % frames  ATE   707.8 units (17.98 m)  median player ATE   6.83 % of path  models 6
+strict_sift_r07                    10 of 10 players   71.9 % frames  ATE    13.5 units ( 0.34 m)  median player ATE   0.05 % of path  models 1
+wit_seqaliked_r03                   1 of 10 players   13.9 % frames  ATE   601.7 units (15.28 m)  median player ATE   6.90 % of path  models 27
+wit_seqaliked_r07                   1 of 10 players   13.1 % frames  ATE   685.5 units (17.41 m)  median player ATE   5.95 % of path  models 24
+wit_seqsift_r03                     1 of 10 players   10.6 % frames  ATE     2.7 units ( 0.07 m)  median player ATE   0.05 % of path  models 41
+wit_seqsift_r07                     1 of 10 players    7.3 % frames  ATE     3.5 units ( 0.09 m)  median player ATE   0.05 % of path  models 54
+wit_sift_r03                        1 of 10 players   10.6 % frames  ATE     2.6 units ( 0.07 m)  median player ATE   0.05 % of path  models 30
+wit_sift_r07                        1 of 10 players   10.2 % frames  ATE    40.2 units ( 1.02 m)  median player ATE   0.32 % of path  models 37

@@ -1,0 +1,9 @@
+== solo_seq_sift_r07_CT_uvuvwevwe: 1 clips, 430 frames, 8 models
+  main model: 1 of 1 players merged (at least 10 frames each), 117 of 430 frames registered (27 %; clean frames 22 %, other frames 55 %), ATE 3.3 units = 0.08 m, 23128 points
+    r07_CT_uvuvwevwe: 117 of 430 frames, 17.5-48.0 s, ATE 3.3 units (0.12 % of 2629), median 2.7, alone 3.3, rotation 0.4 deg
+  other model: 98 frames, players r07_CT_uvuvwevwe 98, ATE 2.0
+  other model: 84 frames, players r07_CT_uvuvwevwe 84, ATE 2.0
+  other model: 43 frames, players r07_CT_uvuvwevwe 43, ATE 1.5
+  other model: 21 frames, players r07_CT_uvuvwevwe 21, ATE 1.0
+  other model: 19 frames, players r07_CT_uvuvwevwe 19, ATE 88.0
+  ... and 2 smaller models
