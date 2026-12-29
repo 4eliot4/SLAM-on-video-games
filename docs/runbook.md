@@ -801,6 +801,17 @@ cd ~/cs2 && bash night4/run_night4.sh ba_sift_noloop_r03 table_end < /dev/null 2
 
   Then copy `D:\cs2data\night4` to the shared drive again, replacing the earlier copy. `ba_seqaliked_r07`, which hit its time limit, is not worth another run: ALIKED's merges are 14–30 m off.
 
+## Part N: the final run
+
+The final run needs a GPU with 24 GB or more, so it does not run on the laptop. Its folder has everything except the pictures and LoopMap's weights, and its own steps: [final_run/README.md](../final_run/README.md). What it is built on is in [results_joins.md](results_joins.md).
+
+The pictures for it (`loopmap_frames.tar`, 371 MB) are the frames of Part L. To pack them again in WSL:
+
+```bash
+cd ~/cs2/mpov && tar -cf /mnt/d/cs2data/loopmap_frames.tar frames
+ls -lh /mnt/d/cs2data/loopmap_frames.tar
+```
+
 ## Part I: clean up when the project is done
 
 After the hand-in on 4 January. In PowerShell, enter one line at a time.

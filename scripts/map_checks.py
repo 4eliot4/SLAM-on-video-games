@@ -1,5 +1,5 @@
-"""map_checks.py: three checks of mpov.py's maps against the ground truth, from the files in an eval folder (results in
-docs/results_night3.md, analysis of 17 December 2026, and docs/results_night4.md).
+"""map_checks.py: five checks of mpov.py's maps against the ground truth, from the files in an eval folder (results in
+docs/results_night3.md, analysis of 17 December 2026, docs/results_night4.md and docs/results_joins.md).
 
 folds <eval> <gt> <out.csv> [--prefix solo_]
     For the biggest piece of every solo map (<prefix>*_paths.csv: camera centres after the piece's own Sim(3) fit):
@@ -18,16 +18,30 @@ joins <eval> [--prefix merge_] [--out joins.csv]
     accurate if its own ATE, aligned alone, is under 40 units (1 m). A join is wrong if it turns one piece against the
     other by more than 10 degrees, or shifts it by more than half the piece's size. Lists the wrong joins between two
     accurate pieces. The merges never see the ground truth; these columns are only for the report.
+windows <eval> <gt> <run> [<run> ...] [--seconds 20] [--out windows.csv]
+    The relative error next to the ATE. One wrong join ruins the ATE of a whole map even where the rest is right, so
+    each clip is cut into equal windows of at most 20 s, and each window of the run's path is aligned alone. Printed
+    per run: the share of the clips' frames placed, the ATE of the whole map, the median ATE of the windows, how many
+    windows are over 1 m, and the 1 s error (the median over the windows of the RMSE of the displacement over 1 s, in
+    the window's alignment). A run is an eval name, where {clip} and {round} stand for each clip and its round
+    (dpvslam_{clip}); a window counts if the run places at least 10 of its frames, spread over at least 5 s.
+loopmap <eval> <gt> <part> <run> [<run> ...] [--out loopmap_windows.csv]
+    SLAM against global methods: the same two errors on the 37 windows (at most 20 s, round 4) of the team's LoopMap
+    part, for its LoopMap and COLMAP, which see one window at a time, and for our runs, which see whole clips. <part>
+    is a folder with its plan.json and scores/positions.csv (from that part's branch of the team repo). A
+    method counts in a window if it places at least 4 of its frames.
 Ground truth: <gt>/m01_<clip>_gt.tum from gt_round.py. Units are game units (1 unit = 2.54 cm)."""
 import argparse
 import csv
 import glob
+import json
 import os
 
 import numpy as np
 
 NEAR, FAR, W = 120.0, 400.0, 12          # units, units, frames per window (3 s at 4 fps)
 ACC, ROT, POS = 40.0, 10.0, 0.5          # accurate piece (units), wrong join (degrees, share of the piece's size)
+M = 0.0254                               # metres per unit
 
 
 def umeyama(src, dst):
@@ -191,6 +205,119 @@ def cmd_joins(a):
         print(f"-> {a.out}")
 
 
+def window_errors(t, X, Y):
+    """ATE of the path X at times t against the true one Y after one Sim(3), and the RMSE of the displacement over 1 s
+    in that alignment (nan with fewer than 5 pairs of frames 1 s apart)."""
+    s, R, tr = umeyama(X, Y)
+    Z = s * X @ R.T + tr
+    j = np.array([np.argmin(np.abs(t - x - 1)) for x in t])
+    ok = np.abs(t[j] - t - 1) < 0.02
+    d = (Z[j] - Z - Y[j] + Y)[ok]
+    return (float(np.sqrt(((Z - Y) ** 2).sum(1).mean())),
+            float(np.sqrt((d ** 2).sum(1).mean())) if ok.sum() >= 5 else float("nan"))
+
+
+def cmd_windows(a):
+    clips = sorted(os.path.basename(p)[4:-7] for p in glob.glob(f"{a.gt}/m01_*_gt.tum"))
+    G = {c: np.loadtxt(f"{a.gt}/m01_{c}_gt.tum")[:, :4] for c in clips}
+    span = {}                                             # first and last time of our frames of each clip
+    for p in glob.glob(f"{a.eval}/*_frames.csv"):
+        for r in rows(p):
+            c, t = r["name"].split("/")[0], float(r["t"])
+            lo, hi = span.get(c, (t, t))
+            span[c] = (min(lo, t), max(hi, t))
+    at = lambda c, t: np.stack([np.interp(t, G[c][:, 0], G[c][:, k]) for k in (1, 2, 3)], 1)
+    out = []
+    print(f"{'run':30s} {'placed':>7s} {'ATE':>8s} {'window ATE':>11s} {'over 1 m':>10s} {'1 s error':>10s}")
+    for run in a.runs:
+        placed = total = 0
+        per_map, ates, steps = {}, [], []
+        for c in clips:
+            name = run.format(clip=c, round=c[:3])
+            p = f"{a.eval}/{name}_paths.csv"
+            if c not in span or not os.path.exists(p):
+                continue
+            kept = json.load(open(f"{a.eval}/{name}.json"))["kept"]
+            if c not in kept:
+                continue
+            total += kept[c]
+            t, X = path_xyz(p, c)
+            if not len(t):
+                continue
+            placed += len(t)
+            Y = at(c, t)
+            per_map.setdefault(name, []).append((X, Y))
+            lo, hi = span[c]
+            edges = np.linspace(lo, hi + 1e-6, int(np.ceil((hi - lo) / a.seconds)) + 1)
+            for k in range(len(edges) - 1):
+                sel = (t >= edges[k]) & (t < edges[k + 1])
+                if sel.sum() < 10 or np.ptp(t[sel]) < 5:
+                    continue
+                ate, step = window_errors(t[sel], X[sel], Y[sel])
+                ates.append(ate)
+                steps.append(step)
+                out.append([run, c, k, f"{edges[k]:.2f}", f"{edges[k + 1]:.2f}", int(sel.sum()), f"{ate * M:.4f}",
+                            f"{step * M:.4f}"])
+        if not ates:
+            print(f"{run:30s} nothing to score")
+            continue
+        err = []                                          # the paths are already in the map's one alignment
+        for v in per_map.values():
+            X, Y = np.concatenate([x for x, _ in v]), np.concatenate([y for _, y in v])
+            err.append((float(np.sqrt(((X - Y) ** 2).sum(1).mean())) * M, len(X)))
+        ate = f"{err[0][0]:.2f} m" if len(err) == 1 else f"{np.median([e for e, _ in err]):.2f} m*"
+        print(f"{run:30s} {placed / total:7.1%} {ate:>8s} {np.median(ates) * M:9.3f} m {sum(x * M > 1 for x in ates):4d} "
+              f"of {len(ates):3d} {np.nanmedian(steps) * M:8.3f} m")
+    print("* one map per clip or round: the median of their ATEs")
+    if a.out:
+        with open(a.out, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["run", "clip", "window", "t0", "t1", "frames", "ate_m", "error_1s_m"])
+            w.writerows(out)
+
+
+def cmd_loopmap(a):
+    part = {}                                            # the LoopMap part's own poses, with the true positions (m)
+    for r in rows(f"{a.part}/scores/positions.csv"):
+        part.setdefault((r["window"], r["method"]), []).append(
+            [float(r[k]) for k in ("time_s", "local_x", "local_y", "local_z", "ref_x_m", "ref_y_m", "ref_z_m")])
+    out, table = [], {}
+
+    def add(method, window, n, frames, t, X, Y):
+        ate, step = window_errors(t, X, Y) if n >= 4 else (float("nan"), float("nan"))
+        table.setdefault(method, []).append((min(1, n / frames), ate, step))
+        out.append([method, window, f"{min(1, n / frames):.4f}", f"{ate:.4f}", f"{step:.4f}"])
+
+    for k, clip, video in json.load(open(f"{a.part}/plan.json")):
+        window, c = f"{clip}_{k:02d}", f"r03_{clip}"
+        t0, t1 = (video[0] + 4) / 60, (video[-1] + 4) / 60          # a clip's first frame is stamped 4/60 s
+        for method in ("loopmap", "colmap"):
+            v = np.array(sorted(part.get((window, method), []))).reshape(-1, 7)
+            add(method, window, len(v), len(video), v[:, 0], v[:, 1:4], v[:, 4:])
+        G = np.loadtxt(f"{a.gt}/m01_{c}_gt.tum")[:, :4]
+        for run in a.runs:
+            p = f"{a.eval}/{run.format(clip=c, round=c[:3])}_paths.csv"
+            t, X = path_xyz(p, c) if os.path.exists(p) else (np.zeros(0), np.zeros((0, 3)))
+            sel = (t > t0 - 0.13) & (t < t1 + 0.13)      # our frames are stamped 1/15 s earlier than theirs
+            t, X = t[sel], X[sel]
+            add(run, window, len(t), len(video), t, X * M,
+                np.stack([np.interp(t, G[:, 0], G[:, i]) for i in (1, 2, 3)], 1) * M)
+    print(f"{'method':24s} {'windows':>8s} {'placed':>7s} {'median ATE':>11s} {'1 s error':>10s} {'over 1 m':>9s}")
+    for method, v in table.items():
+        v = np.array(v)
+        ok = np.isfinite(v[:, 1])
+        if not ok.any():
+            print(f"{method:24s} {0:5d}/{len(v)}")
+            continue
+        print(f"{method:24s} {ok.sum():5d}/{len(v)} {v[:, 0].mean():7.1%} {np.median(v[ok, 1]):9.3f} m "
+              f"{np.nanmedian(v[ok, 2]):8.3f} m {(v[ok, 1] > 1).sum():9d}")
+    if a.out:
+        with open(a.out, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["method", "window", "placed", "ate_m", "error_1s_m"])
+            w.writerows(out)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -207,6 +334,13 @@ def main():
     p.add_argument("eval")
     p.add_argument("--prefix", default="merge_", help="merges to check, e.g. merge_seqsift_")
     p.add_argument("--out", help="CSV with one row per join")
+    p = sub.add_parser("windows")
+    p.add_argument("eval"), p.add_argument("gt"), p.add_argument("runs", nargs="+")
+    p.add_argument("--seconds", type=float, default=20)
+    p.add_argument("--out", help="CSV with one row per window")
+    p = sub.add_parser("loopmap")
+    p.add_argument("eval"), p.add_argument("gt"), p.add_argument("part"), p.add_argument("runs", nargs="+")
+    p.add_argument("--out", help="CSV with one row per method and window")
     a = ap.parse_args()
     globals()["cmd_" + a.cmd](a)
 
