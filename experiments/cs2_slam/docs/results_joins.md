@@ -1,6 +1,6 @@
 # When can we trust a join? The no-jump check, 40 repeats and the relative error (24–29 December)
 
-The fourth run ([results_night4.md](results_night4.md)) left one question open. Its best map (both rounds, 1.86 m) was made from the same pieces that failed when each round was merged alone (22.5 m on round 8, 19.0 m on round 4). This page shows why, what helps, and how sure we can be. Everything here uses the fourth run's frames, matches and solo maps. The final run ([final_run/](../final_run/README.md)) builds on it.
+The fourth run ([results_night4.md](results_night4.md)) left one question open. Its best map (both rounds, 1.86 m) was made from the same pieces that failed when each round was merged alone (22.5 m on round 8, 19.0 m on round 4). This page shows why, what helps, and how sure we can be. The windows, the seams and the counts of wrong joins come from the fourth run's own files. For the 40 repeats, and for the numbers on cutting and on longer pieces next to them, the frames, matches and solo maps were made again on 25 December, from the same clips with the same settings, so those pieces differ a little from the fourth run's. The final run ([final_run/](../final_run/README.md)) builds on it.
 
 A **piece** is an unbroken part of one player's map. A **join** lays one piece onto another, with one Sim(3).
 
@@ -56,7 +56,7 @@ We repeated each merge 40 times, each time without a random tenth of the possibl
 | Both rounds in one map | neighbours only | no check | 8.1 / 10.3 / 13.0 m | 0 % |
 | Both rounds in one map | neighbours only | no-jump check | 5.0 / 24.6 / 24.7 m | 8 % |
 
-"Neighbours only" are solo maps from matches at most about 2 s apart, "all matches" are night 3's solo maps. The files of the first two rows of round 4 and of round 8 are in [`results/repeats_2026-12-25/`](../results/repeats_2026-12-25). The files of the other rows were lost with a temporary folder, only this summary is left. The final run makes all rows again except the longer rule.
+"Neighbours only" are solo maps from matches at most about 2 s apart, "all matches" are solo maps with night 3's settings. Both kinds were made again for the repeats. The files of the first two rows of round 4 and of round 8 are in [`results/repeats_2026-12-25/`](../results/repeats_2026-12-25). The files of the other rows were lost with a temporary folder, only this summary is left. The final run makes all rows again except the longer rule.
 
 - **Round 8 is the fair test.** The check was designed on three clips of round 4.
 - **1.86 m for both rounds was a lucky run.** For both rounds together the check is not enough.
