@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #10161f; color: #f2f2f2; font: 14px/1.45 system-ui, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  #panel { position: fixed; left: 12px; top: 12px; max-width: 250px; background: rgba(16,22,31,.82); border: 1px solid #2b3543; border-radius: 10px; padding: 12px 14px; }
+  #panel h1 { font-size: 15px; margin: 0 0 6px; } #panel p { margin: 0 0 8px; color: #aeb8c4; font-size: 12.5px; }
+  #names { display: grid; gap: 2px; margin: 6px 0; }
+  #names button { all: unset; cursor: pointer; padding: 2px 6px; border-radius: 6px; display: flex; align-items: center; gap: 8px; }
+  #names button:hover { background: #223044; } #names button.on { background: #31445e; }
+  .dot { display: inline-flex; width: 18px; height: 18px; border-radius: 9px; align-items: center; justify-content: center; font: 700 11px system-ui; color: #fff; flex: none; }
+  .tag { position: fixed; transform: translate(-50%, -50%); pointer-events: none; border: 2px solid #fff; box-sizing: content-box; }
+  #bar { position: fixed; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 12px; align-items: center; background: rgba(16,22,31,.82); border: 1px solid #2b3543; border-radius: 10px; padding: 8px 14px; }
+  #bar input[type=range] { flex: 1; } #bar button { font: inherit; padding: 3px 12px; border-radius: 6px; border: 1px solid #44536a; background: #223044; color: inherit; cursor: pointer; }
+  label { user-select: none; white-space: nowrap; }
+  @media (max-width: 640px) { #panel { max-width: 180px; font-size: 12px; } #panel p { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel"><h1 id="title"></h1><p>Drag to turn, right-drag or two fingers to move, wheel to zoom. Click a player to see the map through that player's eyes.</p>
+  <div id="names"></div><label><input type="checkbox" id="paths" checked> paths</label></div>
+<div id="bar"><button id="play">Play</button><input type="range" id="time" min="0" max="1000" value="1000" aria-label="time"><span id="clock"></span></div>
+<script>
+const DATA = /*DATA*/null;
+const $ = id => document.getElementById(id), canvas = $("c"), gl = canvas.getContext("webgl2", { antialias: false });
+if (!gl) document.body.textContent = "This page needs a browser with WebGL 2.";
+$("title").textContent = document.title = DATA.title;
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const pos = new Uint16Array(bytes(DATA.points).buffer), col = bytes(DATA.colours), siz = bytes(DATA.sizes), N = siz.length;
+function program(v, f) {
+  const p = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) {
+    const o = gl.createShader(t); gl.shaderSource(o, "#version 300 es\nprecision highp float;\n" + s); gl.compileShader(o);
+    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o);
+    gl.attachShader(p, o);
+  }
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw gl.getProgramInfoLog(p);
+  return new Proxy({ p }, { get: (o, k) => k === "p" ? p : gl.getUniformLocation(p, k) });
+}
+const cloud = program(`
+  layout(location=0) in vec3 a; layout(location=1) in vec3 c; layout(location=2) in float s;
+  uniform mat4 m; uniform vec3 lo; uniform float span, px; out vec3 k;
+  void main() { gl_Position = m * vec4(lo + a * span, 1.); gl_PointSize = clamp(1.5 * s * .255 * px / gl_Position.w, 1.5, 40.); k = c; }`, `
+  in vec3 k; out vec4 o; void main() { vec2 d = gl_PointCoord - .5; if (dot(d, d) > .25) discard; o = vec4(k, 1.); }`);
+const light = program(`
+  out vec2 u; void main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); u = p; gl_Position = vec4(p * 2. - 1., 0., 1.); }`, `
+  in vec2 u; uniform sampler2D c, d; uniform vec2 px; uniform float near, far; out vec4 o;
+  float l(vec2 p) { float z = texture(d, p).r * 2. - 1.; return log2(2. * near * far / (far + near - z * (far - near))); }
+  void main() {
+    if (texture(d, u).r >= 1.) { o = vec4(.063, .086, .122, 1.); return; }
+    float z = l(u), s = 0.;
+    for (int k = 0; k < 8; k++) { float a = float(k) * .7854; for (int r = 1; r < 3; r++) s += clamp(z - l(u + vec2(cos(a), sin(a)) * px * 1.4 * float(r)), 0., .12); }
+    o = vec4(texture(c, u).rgb * exp(-1.6 * s), 1.);
+  }`);
+const lines = program(`
+  layout(location=0) in vec3 a; layout(location=1) in vec3 b; layout(location=2) in vec4 c;
+  uniform mat4 m; uniform vec2 size; uniform float w, now; out vec3 k; out float t;
+  void main() {
+    vec4 p = m * vec4(a, 1.), q = m * vec4(b, 1.); t = c.w; k = c.rgb;
+    if (p.w < .1 || q.w < .1 || c.w > now) { gl_Position = vec4(2., 2., 2., 1.); return; }
+    vec2 s = p.xy / p.w * size, e = q.xy / q.w * size, d = e - s; d = length(d) > 0. ? normalize(d) : vec2(1., 0.);
+    vec2 n = vec2(-d.y, d.x); bool far = gl_VertexID > 1; float side = gl_VertexID % 2 == 0 ? 1. : -1.;
+    vec2 x = (far ? e + d * w * .5 : s - d * w * .5) + n * side * w; gl_Position = vec4(x / size, 0., 1.);
+  }`, `in vec3 k; in float t; uniform float white; out vec4 o; void main() { o = vec4(mix(k, vec3(1.), white), 1.); }`);
+const vao = f => { const v = gl.createVertexArray(); gl.bindVertexArray(v); f(); gl.bindVertexArray(null); return v; };
+const buffer = (data, at, n, type, norm, stride = 0, off = 0, every = 0) => {
+  if (data) { gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); }
+  gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, n, type, norm, stride, off); if (every) gl.vertexAttribDivisor(at, every);
+};
+const cloudVao = vao(() => { buffer(pos, 0, 3, gl.UNSIGNED_SHORT, true); buffer(col, 1, 3, gl.UNSIGNED_BYTE, true); buffer(siz, 2, 1, gl.UNSIGNED_BYTE, true); });
+const hex = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16) / 255), seg = [];
+for (const q of DATA.paths) for (let k = 1; k < q.t.length; k++) if (q.t[k] - q.t[k - 1] < 1) seg.push(...q.p[k - 1], ...q.p[k], ...hex(q.colour), q.t[k]);
+const lineVao = vao(() => { buffer(new Float32Array(seg), 0, 3, gl.FLOAT, false, 40, 0, 1); buffer(null, 1, 3, gl.FLOAT, false, 40, 12, 1); buffer(null, 2, 4, gl.FLOAT, false, 40, 24, 1); });
+const t0 = Math.min(...DATA.paths.map(q => q.t[0])), t1 = Math.max(...DATA.paths.map(q => q.t[q.t.length - 1]));
+let now = t1, playing = false, follow = -1, fb = null, tex = [], size = [0, 0];
+const all = DATA.paths.flatMap(q => q.p), mid = [0, 1, 2].map(k => (Math.min(...all.map(p => p[k])) + Math.max(...all.map(p => p[k]))) / 2);
+const cam = { at: mid.slice(), turn: DATA.turn * Math.PI / 180, tilt: .85, dist: 1.65 * Math.hypot(...[0, 1].map(k => Math.max(...all.map(p => Math.abs(p[k] - mid[k]))))) };
+const tags = DATA.paths.map((q, k) => {
+  const e = document.createElement("div"); e.className = "dot tag"; e.style.background = q.colour; e.textContent = q.no; document.body.append(e);
+  const b = document.createElement("button"); b.innerHTML = `<span class="dot" style="background:${q.colour}">${q.no}</span>`; b.append(q.name + (DATA.many ? ", " + q.round : ""));
+  b.onclick = () => { follow = follow === k ? -1 : k; [...$("names").children].forEach((x, i) => x.classList.toggle("on", i === follow)); if (follow >= 0 && now >= q.t[q.t.length - 1]) set(q.t[0]); draw(); };
+  $("names").append(b); return e;
+});
+const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[j * 4 + i] += a[k * 4 + i] * b[j * 4 + k]; return o; };
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = a => { const n = Math.hypot(...a); return a.map(v => v / n); };
+const viewOf = (eye, r, u, b) => new Float32Array([r[0], u[0], b[0], 0, r[1], u[1], b[1], 0, r[2], u[2], b[2], 0, -dot(r, eye), -dot(u, eye), -dot(b, eye), 1]);
+function place(q, t) {                                   // position and view of a player at a time, or null
+  const n = q.t.length; if (t < q.t[0] - .2 || t > q.t[n - 1] + .3) return null;
+  let k = 0; while (k < n - 2 && q.t[k + 1] <= t) k++;
+  const f = Math.min(1, Math.max(0, (t - q.t[k]) / (q.t[k + 1] - q.t[k] || 1))), mix = (a, b) => a.map((v, i) => v + f * (b[i] - v));
+  return { p: mix(q.p[k], q.p[k + 1]), look: unit(mix(q.look[k], q.look[k + 1])), down: unit(mix(q.down[k], q.down[k + 1])) };
+}
+function frame() {
+  const w = canvas.width, h = canvas.height; if (fb && size[0] === w && size[1] === h) return;
+  tex.forEach(t => gl.deleteTexture(t)); fb = fb || gl.createFramebuffer(); size = [w, h];
+  tex = [[gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE], [gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT]].map(f => {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, f[0], w, h, 0, f[1], f[2], null);
+    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
+    for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); return t; });
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex[0], 0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex[1], 0);
+}
+function draw() {
+  const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  frame();
+  const me = follow >= 0 ? place(DATA.paths[follow], now) : null, near = me ? .1 : cam.dist * .02, far = me ? 200 : cam.dist * 6;
+  const f = me ? w / h * .75 / (w / h) * 4 / 3 : 1.8, fy = me ? .75 * w / h : f;       // the game shows 106 degrees: tan = 4/3
+  let view;
+  if (me) { const b = me.look.map(v => -v), r = unit(cross(me.down, me.look)), u = cross(b, r); view = viewOf(me.p, r, u, b); }
+  else { const c = Math.cos(cam.tilt), b = [c * Math.cos(cam.turn), c * Math.sin(cam.turn), Math.sin(cam.tilt)], r = [-Math.sin(cam.turn), Math.cos(cam.turn), 0], u = cross(b, r);
+    view = viewOf(cam.at.map((v, k) => v + cam.dist * b[k]), r, u, b); }
+  const m = mul(new Float32Array([fy * h / w, 0, 0, 0, 0, fy, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0]), view);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, w, h); gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.useProgram(cloud.p); gl.uniformMatrix4fv(cloud.m, false, m); gl.uniform3fv(cloud.lo, DATA.lo); gl.uniform1f(cloud.span, DATA.span); gl.uniform1f(cloud.px, fy * h / 2);
+  gl.bindVertexArray(cloudVao); gl.drawArrays(gl.POINTS, 0, N);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.disable(gl.DEPTH_TEST); gl.useProgram(light.p);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex[0]); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex[1]);
+  gl.uniform1i(light.c, 0); gl.uniform1i(light.d, 1); gl.uniform2f(light.px, dpr / w, dpr / h); gl.uniform1f(light.near, near); gl.uniform1f(light.far, far); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  if ($("paths").checked && !me) {
+    gl.useProgram(lines.p); gl.uniformMatrix4fv(lines.m, false, m); gl.uniform2f(lines.size, w / 2, h / 2); gl.uniform1f(lines.now, now); gl.bindVertexArray(lineVao);
+    for (const [wide, white] of [[2.4, 1], [1.4, 0]]) { gl.uniform1f(lines.w, wide * dpr); gl.uniform1f(lines.white, white); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, seg.length / 10); }
+  }
+  DATA.paths.forEach((q, k) => {
+    const s = k === follow ? null : place(q, now), e = tags[k]; let v = null;
+    if (s) { const p = [0, 1, 3].map(i => m[i] * s.p[0] + m[4 + i] * s.p[1] + m[8 + i] * s.p[2] + m[12 + i]); if (p[2] > .2) v = [p[0] / p[2], p[1] / p[2]]; }
+    e.style.display = v && Math.abs(v[0]) < 1 && Math.abs(v[1]) < 1 ? "" : "none"; if (v) { e.style.left = (v[0] + 1) / 2 * innerWidth + "px"; e.style.top = (1 - v[1]) / 2 * innerHeight + "px"; }
+  });
+  $("clock").textContent = (now - t0).toFixed(1) + " s"; $("time").value = 1000 * (now - t0) / (t1 - t0);
+}
+function set(t) { now = Math.min(t1, Math.max(t0, t)); draw(); }
+$("time").oninput = e => { playing = false; $("play").textContent = "Play"; set(t0 + e.target.value / 1000 * (t1 - t0)); };
+$("paths").onchange = draw;
+let last = 0; const tick = s => { if (!playing) return; set(now + (last ? (s - last) / 1000 : 0) * (follow >= 0 ? 1 : 2)); last = s; if (now >= t1) { playing = false; $("play").textContent = "Play"; } else requestAnimationFrame(tick); };
+$("play").onclick = () => { playing = !playing; $("play").textContent = playing ? "Pause" : "Play"; if (playing) { if (now >= t1) now = t0; last = 0; requestAnimationFrame(tick); } };
+const hold = new Map();
+canvas.oncontextmenu = e => e.preventDefault();
+canvas.onpointerdown = e => { canvas.setPointerCapture(e.pointerId); hold.set(e.pointerId, [e.clientX, e.clientY]); };
+canvas.onpointerup = canvas.onpointercancel = e => hold.delete(e.pointerId);
+const move = (dx, dy) => { const k = cam.dist / innerHeight * 1.1, c = Math.cos(cam.turn), s = Math.sin(cam.turn); cam.at[0] += k * (s * dx - c * dy); cam.at[1] += k * (-c * dx - s * dy); };
+canvas.onpointermove = e => {
+  const p = hold.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1];
+  if (hold.size === 2) { const o = [...hold.entries()].find(x => x[0] !== e.pointerId)[1], a = Math.hypot(p[0] - o[0], p[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); cam.dist *= a / Math.max(b, 1); move(dx / 2, dy / 2); }
+  else if (e.buttons & 2 || e.shiftKey) move(dx, dy);
+  else { cam.turn -= dx * .006; cam.tilt = Math.min(1.56, Math.max(.05, cam.tilt + dy * .006)); }
+  hold.set(e.pointerId, [e.clientX, e.clientY]); draw();
+};
+canvas.onwheel = e => { e.preventDefault(); cam.dist = Math.min(600, Math.max(2, cam.dist * Math.exp(e.deltaY * .001))); draw(); };
+addEventListener("resize", draw); addEventListener("keydown", e => { if (e.key === " " && e.target === document.body) { e.preventDefault(); $("play").click(); } if (e.key === "Escape" && follow >= 0) $("names").children[follow].click(); });
+if (location.hash.startsWith("#player=")) { const k = +location.hash.slice(8).split(",")[0], t = +(location.hash.split("t=")[1] || 0); $("names").children[k].click(); set(t0 + t); }
+draw();
+</script>
+</body>
+</html>

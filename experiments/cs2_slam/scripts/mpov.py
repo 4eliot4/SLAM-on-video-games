@@ -1,4 +1,4 @@
-# mpov.py: offline mapping of several players' views of one CS2 round into one map (nights 3 and 4). One subcommand per step:
+# mpov.py: offline mapping of several players' views of one CS2 round into one map (nights 3 and 4, final run). One subcommand per step:
 #   frames        JPG frames of each clip from the end of the freeze time to 0.1 s before the player's death (after it
 #                 a recording shows a death cam, then the killer's view), without scoped frames; each JPG is the frame
 #                 stamped exactly at the time in its name
@@ -10,8 +10,12 @@
 #   filter        switch off weak long-range matches, which repeated wall textures produce between different places
 #   map           global (GLOMAP) or incremental SfM on some of the clips (a round, both rounds, one player)
 #   eval          every model against the ground truth: players merged, frames registered, ATE per player
-#   merge         ours: the players' solo maps joined where two piece pairs agree on the join (look-alike places don't)
+#   merge         ours: the players' solo maps joined where two piece pairs agree on the join (look-alike places don't);
+#                 --no_jump also refuses every join that makes a player jump, --settle then adjusts all joins together,
+#                 and --vote takes out a join that most others speak against (docs/results_joins.md)
 #   refine        ours, then one bundle adjustment of each merged map, all players together (night 4)
+#   posed         another method's camera poses (LoopMap's, loopmap_windows.py) as solo maps, for merge
+#   eval_poses    another method's poses of a whole map (LoopMap on all players at once), scored like merge
 #   concat        clips one after the other as one sequence for a SLAM system; eval_traj scores its trajectory
 #   matchability  for frame pairs from two different players: verified matches against the true change of viewpoint
 #   table         the main table: one row per clip, from the easiest to the hardest, one column per run
@@ -19,6 +23,7 @@
 # Frame names carry the clip time: r03_T_devil110/t045250.jpg is DEVIL 110 at 45.250 s of clip m01_r03.
 # Ground truth comes from gt_round.py: <gt>/<match>_<round>_<label>_gt.tum, _flags.csv and <match>_<round>_players.txt.
 import argparse
+import collections
 import csv
 import glob
 import json
@@ -38,6 +43,18 @@ UNIT_M = 0.0254                      # one game unit is about one inch
 
 def seq_of(name):
     return name.split("/")[0]
+
+
+def patiently(f, *args):
+    """COLMAP needs a short write lock whenever it opens a database, and gives up at once while another program has it.
+    Steps that start together on one database therefore try again, for up to two minutes."""
+    for k in range(120):
+        try:
+            return f(*args)
+        except RuntimeError as e:
+            if "database" not in str(e) or k == 119:
+                raise
+            time.sleep(0.5 + np.random.default_rng().random())
 
 
 def read_frames(frames, seqs=None):
@@ -380,7 +397,7 @@ def load_dinov2(name):
     local = os.path.join(torch.hub.get_dir(), "facebookresearch_dinov2_main")
     if os.path.isdir(local):
         return torch.hub.load(local, name, source="local")
-    return torch.hub.load("facebookresearch/dinov2", name)
+    return torch.hub.load("facebookresearch/dinov2", name, trust_repo=True, skip_validation=True)
 
 
 def cmd_retrieval(a):
@@ -479,10 +496,17 @@ def cmd_sift(a):
     p = pycolmap.ImportedPairingOptions()
     p.match_list_path = a.pairs
     pycolmap.match_image_pairs(a.db, matching_options=m, pairing_options=p, verification_options=two_view_options())
-    db = pycolmap.Database.open(a.db)
+    db = patiently(pycolmap.Database.open, a.db)
     print(f"SIFT: {db.num_images()} frames, {db.num_keypoints()} keypoints, {db.num_matched_image_pairs()} pairs matched, "
           f"{db.num_verified_image_pairs()} verified; features {t1 - t0:.0f} s, matching {time.time() - t1:.0f} s")
     db.close()
+    if a.drop_descriptors:
+        import sqlite3
+        con = sqlite3.connect(a.db)
+        con.execute("DELETE FROM descriptors")
+        con.commit()
+        con.execute("VACUUM")
+        con.close()
     forget_filter(a.db)
 
 
@@ -493,13 +517,13 @@ def cmd_learned(a):
     from lightglue import ALIKED, LightGlue, SuperPoint
     from lightglue.utils import load_image
     names = [n for n, _, _ in read_frames(a.frames)]
-    db = pycolmap.Database.open(a.db)       # creates the database if it is not there; import_images needs one
+    db = patiently(pycolmap.Database.open, a.db)       # creates the database if it is not there; import_images needs one
     have = {im.name for im in db.read_all_images()}
     db.close()
     if any(n not in have for n in names):
         pycolmap.import_images(a.db, a.frames, camera_mode=pycolmap.CameraMode.SINGLE, image_names=names,
                                options=reader_options())
-    db = pycolmap.Database.open(a.db)
+    db = patiently(pycolmap.Database.open, a.db)
     ids = {im.name: im.image_id for im in db.read_all_images()}
     lost = [n for n in names if n not in ids]
     if lost:
@@ -578,7 +602,7 @@ def cmd_learned(a):
     db.close()
     t2 = time.time()
     pycolmap.verify_matches(a.db, a.pairs, options=two_view_options())
-    db = pycolmap.Database.open(a.db)
+    db = patiently(pycolmap.Database.open, a.db)
     print(f"{a.feature}+LightGlue: {n_done} pairs matched in {t2 - t1:.0f} s ({matches_total / max(n_done, 1):.0f} matches "
           f"per pair, {n_empty} pairs with none), verified in {time.time() - t2:.0f} s; {db.num_verified_image_pairs()} "
           f"verified pairs in {a.db}")
@@ -657,7 +681,7 @@ def cmd_map(a):
         ba.refine_focal_length = False
         ba.refine_principal_point = False
         ba.refine_extra_params = False
-        recs = pycolmap.global_mapping(a.db, a.frames, a.out, o)
+        recs = patiently(pycolmap.global_mapping, a.db, a.frames, a.out, o)
     else:
         o = pycolmap.IncrementalPipelineOptions()
         o.image_names = names
@@ -667,7 +691,7 @@ def cmd_map(a):
         o.ba_refine_extra_params = False
         if a.max_minutes > 0:
             o.max_runtime_seconds = int(a.max_minutes * 60)
-        recs = pycolmap.incremental_mapping(a.db, a.frames, a.out, o)
+        recs = patiently(pycolmap.incremental_mapping, a.db, a.frames, a.out, o)
     secs = time.time() - t0
     sizes = sorted((rec.num_reg_images() for rec in recs.values()), reverse=True)
     with open(f"{a.out}/run.json", "w") as f:
@@ -923,6 +947,12 @@ def merge_pieces(models, prefix, seqs, info, min_piece):
                 P["R"][im.name] = np.array(T.rotation.matrix())
                 P["t"][im.name] = np.array(T.translation)
                 P["obs"][im.name] = obs
+            if os.path.exists(f"{d}/extra.csv"):       # posed: frames with a given pose but no verified match
+                for row in csv.DictReader(open(f"{d}/extra.csv")):
+                    if row["name"] in info and row["name"] not in P["R"]:
+                        P["names"].append(row["name"])
+                        P["R"][row["name"]], P["t"][row["name"]] = row_pose(row)
+                        P["obs"][row["name"]] = {}
             if len(P["names"]) < min_piece:
                 continue
             P["names"].sort(key=lambda n: info[n][0])
@@ -932,6 +962,77 @@ def merge_pieces(models, prefix, seqs, info, min_piece):
             P["col"] = np.array([p.color for p in rec.points3D.values()]).reshape(-1, 3)
             pieces.append(P)
     return pieces
+
+
+def cut_pieces(pieces, limit, min_piece):
+    """Splits a piece wherever its player would have to move more than `limit` times as fast as usual (the piece's
+    90th-percentile speed) from one frame to the next: there the solo map is broken, and usually both sides are right
+    on their own. This is the rule of the team's cut-and-rejoin experiment; it uses no ground truth."""
+    out = []
+    for P in pieces:
+        dt = np.diff(P["time"])
+        v = np.linalg.norm(np.diff(P["C"], axis=0), axis=1) / dt
+        top = np.percentile(v[dt <= 1.05 * np.median(dt)], 90)
+        ends = [0] + [int(i) + 1 for i in np.where(v > limit * top)[0]] + [len(P["names"])]
+        if len(ends) == 2:
+            out.append(P)
+            continue
+        for i, j in zip(ends[:-1], ends[1:]):
+            if j - i < min_piece:
+                continue
+            Q = dict(P, names=P["names"][i:j], C=P["C"][i:j], time=P["time"][i:j])
+            for k in ("R", "t", "obs"):
+                Q[k] = {n: P[k][n] for n in Q["names"]}
+            if "parts" in P:                       # the windows of a chain, as far as they lie on this side
+                Q["parts"] = [dict(x, names=[n for n in x["names"] if n in Q["R"]]) for x in P["parts"]]
+                Q["parts"] = [x for x in Q["parts"] if x["names"]]
+            # a point needs two frames of this side; its position tells it apart
+            seen = collections.Counter(x.tobytes() for o in Q["obs"].values() for x, _ in o.values())
+            Q["obs"] = {n: {m: v for m, v in o.items() if seen[v[0].tobytes()] > 1} for n, o in Q["obs"].items()}
+            keep = np.array([seen[x.tobytes()] > 1 for x in P["pts"]], bool)
+            Q["pts"], Q["col"] = P["pts"][keep], P["col"][keep]
+            out.append(Q)
+    return out
+
+
+def chain_pieces(pieces, a):
+    """Puts the pieces of one player that share frames together into one long piece, before any other join. LoopMap's
+    windows overlap by design (loopmap_windows.py): the frames two of them share see the same keypoints, and their 3D
+    points give the Sim(3) from one window to the next (merge_fit). Long pieces have more matches with the other
+    players, so a look-alike place is outvoted more easily."""
+    rng, out = np.random.default_rng(0), []
+    for P in sorted(pieces, key=lambda x: (x["seq"], x["time"][0])):
+        A = out[-1] if out and out[-1]["seq"] == P["seq"] else None
+        L = []
+        for n in (n for n in (A["names"] if A else []) if n in P["R"]):
+            k = sorted(set(A["obs"][n]) & set(P["obs"][n]))
+            if len(k) >= a.min_link_points:
+                L.append((n, n, np.array([P["obs"][n][i][0] for i in k]), np.array([A["obs"][n][i][0] for i in k]),
+                          np.array([P["obs"][n][i][1] for i in k]), np.array([A["obs"][n][i][1] for i in k]), 0, 1))
+        got = merge_fit(L, [P, A], rng, a.iters, a.px, a.min_link_points) if len(L) >= a.min_links else None
+        if got is None or len(got[1]) < a.min_links:
+            out.append(P)
+            continue
+        S = got[0]                                 # the new window's coordinates -> the chain's
+        Q = dict(A, R=dict(A["R"]), t=dict(A["t"]), obs=dict(A["obs"]))
+        new = {"names": list(P["names"]), "R": {}, "t": {}, "obs": {}}    # the window itself, for settle
+        for n, c in zip(P["names"], sim3_apply(S, P["C"])):
+            obs = {i: (sim3_apply(S, x[None])[0], uv) for i, (x, uv) in P["obs"][n].items()}
+            new["R"][n] = P["R"][n] @ S[1].T
+            new["t"][n], new["obs"][n] = -new["R"][n] @ c, obs
+            if n in A["R"]:                        # a shared frame keeps the chain's pose and gains the window's points
+                Q["obs"][n] = {**obs, **A["obs"][n]}
+                continue
+            Q["R"][n], Q["t"][n], Q["obs"][n] = new["R"][n], new["t"][n], obs
+        Q["parts"] = A.get("parts", [{k: A[k] for k in new}]) + [new]
+        when = {**dict(zip(A["names"], A["time"])), **dict(zip(P["names"], P["time"]))}
+        Q["names"] = sorted(when, key=when.get)
+        Q["time"] = np.array([when[n] for n in Q["names"]])
+        Q["C"] = np.array([-Q["R"][n].T @ Q["t"][n] for n in Q["names"]])
+        Q["pts"] = np.concatenate([A["pts"], sim3_apply(S, P["pts"]) if len(P["pts"]) else P["pts"]])
+        Q["col"] = np.concatenate([A["col"], P["col"]])
+        out[-1] = Q
+    return out
 
 
 def merge_links(db, pieces, min_inliers):
@@ -1046,6 +1147,463 @@ def sim3_angle(a, b):
     return float(np.degrees(np.arccos(np.clip((np.trace(a[1] @ b[1].T) - 1) / 2, -1, 1))))
 
 
+def merge_follow(subs, gap):
+    """Pairs (p, q) of pieces of one player where q starts at most `gap` seconds after p ends. In a right map the
+    player walks from the end of p to the start of q, so the step between them must be possible."""
+    out = []
+    for s in sorted({x["seq"] for x in subs}):
+        o = sorted((p for p in range(len(subs)) if subs[p]["seq"] == s), key=lambda p: subs[p]["time"][0])
+        out += [(p, q) for p, q in zip(o[:-1], o[1:]) if 0 < subs[q]["time"][0] - subs[p]["time"][-1] <= gap]
+    return out
+
+
+def merge_seam(P, Q, Tp, Tq, inside, limit):
+    """The speed a player needs to get from the end of piece P to the start of piece Q in a joined map, as a multiple
+    of the fastest possible one, measured at the seam and `inside` frames inside both pieces (the last frames before
+    a break are often off themselves). Fastest possible: `limit` times the player's own 90th-percentile speed in the
+    two pieces, since CS2 players mostly run at one top speed; so neither the map's scale nor ground truth is needed."""
+    a, b = sim3_apply(Tp, P["C"]), sim3_apply(Tq, Q["C"])
+    v = np.concatenate([np.linalg.norm(np.diff(c, axis=0), axis=1) / np.diff(x["time"]) for c, x in ((a, P), (b, Q))])
+    dt = np.concatenate([np.diff(P["time"]), np.diff(Q["time"])])
+    top = limit * np.percentile(v[dt < 0.3] if (dt < 0.3).any() else v, 90)
+    return tuple(float(np.linalg.norm(b[i] - a[-1 - i]) / (Q["time"][i] - P["time"][-1 - i]) / max(top, 1e-12))
+                 for i in (0, inside))
+
+
+def seam_verdict(ratios):
+    """-1: the player jumps (too fast both times), 1: walks on smoothly (possible both times), 0: unclear."""
+    return -1 if min(ratios) > 1 else 0 if max(ratios) > 1 else 1
+
+
+def merge_greedy(subs, edges, a, follow, banned=frozenset()):
+    """The merge itself: the best-supported trusted join between two groups of pieces is made first, then the next one
+    is looked for. A join is trusted when two different piece pairs agree on it or one piece pair alone is strong.
+    With a.no_jump, a join that would make a player jump is refused; with a.smooth_witness, a player who walks on
+    smoothly across it counts as a second witness. `banned` holds the indices of edges not to use. Returns each
+    piece's group, its Sim(3) into the group's coordinates, the joins made, the refused ones, and the score (smooth
+    follow-ons, total support) that merge_solve compares."""
+    n = len(subs)
+    root, T = list(range(n)), [(1.0, np.eye(3), np.zeros(3)) for _ in subs]
+    joins, refused, cache = [], {}, {}
+
+    def candidates(g_to, g_from, ks):
+        """The trusted joins between two groups: (score, edge, the Sim(3) that moves g_from, witnesses, smooth)."""
+        cams = np.concatenate([sim3_apply(T[p], subs[p]["C"]) for p in range(n) if root[p] == g_from])
+        Ms = []
+        for k in ks:                               # g_from's coordinates -> g_to's, as this edge implies
+            e = edges[k]
+            if root[e["b"]] == g_from:             # piece b's coordinates = S(piece a's)
+                Ms.append(sim3_compose(T[e["a"]], sim3_compose(sim3_inverse(e["S"]), sim3_inverse(T[e["b"]]))))
+            else:
+                Ms.append(sim3_compose(T[e["b"]], sim3_compose(e["S"], sim3_inverse(T[e["a"]]))))
+        moved = [sim3_apply(M, cams) for M in Ms]
+        out = []
+        for i, k in enumerate(ks):
+            spread = np.linalg.norm(moved[i] - moved[i].mean(0), axis=1).mean() + 1e-9
+            wit = [ks[j] for j in range(len(ks)) if j == i or (
+                sim3_angle(Ms[i], Ms[j]) < a.agree_deg
+                and np.linalg.norm(moved[i] - moved[j], axis=1).mean() < a.agree_frac * spread)]
+            trusted, smooth = len(wit) >= 2 or edges[k]["strong"], 0
+            if a.no_jump:
+                seams = []
+                for p, q in follow:
+                    if {root[p], root[q]} == {g_to, g_from}:
+                        Tp, Tq = (sim3_compose(Ms[i], T[x]) if root[x] == g_from else T[x] for x in (p, q))
+                        seams.append((p, q, merge_seam(subs[p], subs[q], Tp, Tq, a.inside, a.speed_limit)))
+                verdicts = [seam_verdict(x[2]) for x in seams]
+                if -1 in verdicts:
+                    if trusted:
+                        refused[k] = [x for x, v in zip(seams, verdicts) if v == -1]
+                    continue
+                smooth = verdicts.count(1)
+                trusted = trusted or (a.smooth_witness and smooth >= 1)
+            if trusted:
+                out.append((sum(edges[w]["support"] for w in wit), k, Ms[i], wit, smooth))
+        return out
+
+    while True:
+        by_pair = {}
+        for k, e in enumerate(edges):
+            ga, gb = root[e["a"]], root[e["b"]]
+            if e["usable"] and k not in banned and ga != gb:
+                by_pair.setdefault((min(ga, gb), max(ga, gb)), []).append(k)
+        best = None
+        for pair, ks in by_pair.items():
+            if pair not in cache:                  # unchanged until one of the two groups grows
+                cache[pair] = candidates(*pair, ks)
+            for cand in cache[pair]:
+                if best is None or cand[0] > best[0][0]:
+                    best = (cand, pair)
+        if best is None:
+            break
+        (score, k, M, wit, smooth), (g_to, g_from) = best
+        for p in range(n):
+            if root[p] == g_from:
+                T[p], root[p] = sim3_compose(M, T[p]), g_to
+        cache = {pair: c for pair, c in cache.items() if g_to not in pair and g_from not in pair}
+        joins.append({"edge": k, "wit": wit, "smooth": smooth, "support": score})
+    good = sum(root[p] == root[q] and seam_verdict(merge_seam(subs[p], subs[q], T[p], T[q], a.inside, a.speed_limit)) == 1
+               for p, q in follow) if a.no_jump else 0
+    return {"root": root, "T": T, "joins": joins, "refused": refused, "score": (good, sum(j["support"] for j in joins))}
+
+
+def merge_solve(subs, edges, a, banned=frozenset()):
+    """merge_greedy, and with a.undo a second look at every join it made: if leaving one out (with its witnesses) lets
+    more players walk on smoothly, or as many with more support, it is undone, until nothing improves."""
+    follow = merge_follow(subs, a.gap) if a.no_jump else []
+    best, undone = merge_greedy(subs, edges, a, follow, banned), []
+    while a.no_jump and a.undo:
+        tries = [banned | set(j["wit"]) for j in best["joins"]]
+        tries = [(merge_greedy(subs, edges, a, follow, b), b) for b in tries]
+        top = max(tries, key=lambda x: x[0]["score"], default=None)
+        if top is None or top[0]["score"] <= best["score"]:
+            break
+        undone.append(sorted(top[1] - banned))
+        best, banned = top
+    return best, undone
+
+
+def split_parts(P, size, overlap):
+    """A piece as short parts for settle, each at most `size` frames long, neighbours sharing at least `overlap` frames
+    (which hold them together). A chain of LoopMap windows already consists of parts."""
+    if "parts" in P:
+        return P["parts"]
+    n = len(P["names"])
+    count = 1 if n <= 1.25 * size else int(np.ceil((n - overlap) / (size - overlap)))
+    out = []
+    for s in np.round(np.linspace(0, max(n - size, 0), count)).astype(int):
+        names = P["names"][s:s + size] if count > 1 else P["names"]
+        out.append({k: names if k == "names" else {m: P[k][m] for m in names} for k in ("names", "R", "t", "obs")})
+    return out
+
+
+def settle_setup(subs, edges, links, a):
+    """What settle works on: the parts of all pieces, and the ties between them. A tie is a set of spots that two parts
+    both have in 3D: from the supporting frame pairs of a usable join, or from the frames two parts of one piece share.
+    At most 400 spots per tie are kept, spread over its moments, and no tie counts more than 200 of them, so that one
+    crate seen in 500 frames does not outvote everything else. Returns the parts, the ties' join (-1: inside a piece)
+    and the ties' spots, one after the other."""
+    rng = np.random.default_rng(0)
+    parts, home, rows = [], [], []
+    for p, P in enumerate(subs):
+        new = split_parts(P, a.part, a.part_overlap)
+        home.append(range(len(parts), len(parts) + len(new)))
+        parts += [dict(x, piece=p, at={n: k for k, n in enumerate(x["names"])}) for x in new]
+
+    def inside(k, n):                              # frames between n and the nearer end of part k
+        return min(parts[k]["at"][n], len(parts[k]["names"]) - 1 - parts[k]["at"][n])
+
+    def add(i, j, edge, spots):
+        """spots: per frame pair (frame in i, frame in j, 3D in i, 3D in j, pixels in i, pixels in j, moment)"""
+        when = collections.Counter()
+        for q in spots:
+            when[q[6]] += len(q[2])
+        w = np.concatenate([np.full(len(q[2]), 1 / when[q[6]]) for q in spots])
+        keep = np.sort(rng.choice(len(w), 400, replace=False, p=w / w.sum())) if len(w) > 400 else np.arange(len(w))
+        of = np.concatenate([np.full(len(q[2]), k) for k, q in enumerate(spots)])[keep]
+        full = [np.concatenate([q[k] for q in spots])[keep] for k in (2, 3, 4, 5)]
+        pose = [np.stack([parts[z][k][spots[o][e]] for o in of]) for z, e in ((i, 0), (j, 1)) for k in ("R", "t")]
+        rows.append((i, j, edge, len(keep), full + pose))
+
+    for ks in home:                                # frames shared by two parts of one piece
+        for i in ks:
+            for j in ks:
+                spots = []
+                for n in (n for n in parts[i]["names"] if j > i and n in parts[j]["at"]):
+                    oi, oj = parts[i]["obs"][n], parts[j]["obs"][n]
+                    both = sorted(set(oi) & set(oj))
+                    if both:
+                        spots.append((n, n, np.array([oi[k][0] for k in both]), np.array([oj[k][0] for k in both]),
+                                      np.array([oi[k][1] for k in both]), np.array([oj[k][1] for k in both]), n))
+                if spots:
+                    add(i, j, -1, spots)
+    for k, e in enumerate(edges):                  # the joins
+        if not e["usable"]:
+            continue
+        by = {}
+        for q in e["who"]:
+            x, y, Xa, Xb, ua, ub = links[(e["a"], e["b"])][q]
+            i = max((z for z in home[e["a"]] if x in parts[z]["at"]), key=lambda z: inside(z, x))
+            j = max((z for z in home[e["b"]] if y in parts[z]["at"]), key=lambda z: inside(z, y))
+            by.setdefault((i, j), []).append((x, y, Xa, Xb, ua, ub, tuple(int(n.split("/t")[1][:3]) // 2 for n in (x, y))))
+        for (i, j), spots in by.items():
+            add(i, j, k, spots)
+    if not rows:
+        return parts, np.zeros(0, int), None
+    size = np.array([r[3] for r in rows])
+    tie = np.repeat(np.arange(len(rows)), size)
+    flat = {"tie": tie, "end": np.cumsum(size), "i": np.array([r[0] for r in rows]), "j": np.array([r[1] for r in rows]),
+            "w": (np.minimum(1, 200 / size))[tie]}
+    flat.update({k: np.concatenate([r[4][q] for r in rows]) for q, k in enumerate(("Xi", "Xj", "ui", "uj", "Ri", "ti", "Rj", "tj"))})
+    return parts, np.array([r[2] for r in rows]), flat
+
+
+def settle_terms(T, src, dst, X, R, t, u, jac):
+    """Spots known in part `src`, seen by the frames of part `dst`: pixel errors, and their change when `src` moves in the
+    map by a small Sim(3) (stretch, turn, shift). Moving `dst` by the same amount changes them by the opposite."""
+    s, Rm, tm = T
+    Y = s[src, None] * np.einsum("nij,nj->ni", Rm[src], X) + tm[src]                    # in the map
+    Q = np.einsum("nij,nj->ni", R, np.einsum("nji,nj->ni", Rm[dst], Y - tm[dst]) / s[dst, None]) + t    # in the camera
+    ok = Q[:, 2] > 1e-6
+    z = np.where(ok, Q[:, 2], 1.0)
+    r = np.stack([CAM[0] * Q[:, 0] / z + CAM[2], CAM[1] * Q[:, 1] / z + CAM[3]], 1) - u
+    r[~ok] = 1e4                                   # behind the camera
+    if not jac:
+        return r, None
+    B = np.einsum("nij,nkj->nik", R, Rm[dst]) / s[dst, None, None]
+    A = np.zeros((len(X), 3, 7))
+    A[:, :, 0] = Y
+    A[:, 0, 2], A[:, 0, 3], A[:, 1, 1], A[:, 1, 3], A[:, 2, 1], A[:, 2, 2] = Y[:, 2], -Y[:, 1], -Y[:, 2], Y[:, 0], Y[:, 1], -Y[:, 0]
+    A[:, 0, 4] = A[:, 1, 5] = A[:, 2, 6] = 1
+    P = np.zeros((len(X), 2, 3))
+    P[:, 0, 0], P[:, 0, 2] = CAM[0] / z, -CAM[0] * Q[:, 0] / z ** 2
+    P[:, 1, 1], P[:, 1, 2] = CAM[1] / z, -CAM[1] * Q[:, 1] / z ** 2
+    J = P @ B @ A
+    J[~ok] = 0
+    return r, J
+
+
+def settle(subs, setup, root, T, banned=frozenset(), thin=1):
+    """All joins together. The merge makes one join after the other and never looks back: each join is as good as its own
+    links, and small errors add up from join to join. Here every map is laid out again: all its pieces, in parts of about
+    20 s, move a little until the links of all joins between them fit as well as possible at once, also of the joins that
+    were not needed (Levenberg-Marquardt over one Sim(3) per part, reprojection error in both parts, Cauchy loss). Ties
+    that are far off are left out, with a limit that shrinks from 320 to 20 pixels, so a look-alike place pulls nothing.
+    This is the pose-graph step of submap SLAM; which joins to trust is decided before. No ground truth.
+    Returns the pieces with their frames in map coordinates, the median pixel error of every usable join inside the maps
+    (before, after), and what it did in one sentence. `thin`: use only every so many-th spot (faster, for comparing)."""
+    parts, edge, F = setup
+    groups = {}
+    for k, x in enumerate(parts):
+        groups.setdefault(root[x["piece"]], []).append(k)
+    s = np.array([T[x["piece"]][0] for x in parts])
+    R = np.stack([T[x["piece"]][1] for x in parts])
+    t = np.stack([T[x["piece"]][2] for x in parts])
+    error = {}
+    for ks in groups.values():
+        if F is None or len(ks) < 2:
+            continue
+        here = np.isin(F["i"], ks) & np.isin(F["j"], ks) & np.array([e < 0 or e not in banned for e in edge])
+        sel = here[F["tie"]] & (np.arange(len(F["tie"])) % thin == 0)
+        if not sel.any():
+            continue
+        ties = np.where(here)[0]
+        size = np.bincount(F["tie"][sel], minlength=len(here))[ties]
+        ties, size = ties[size > 0], size[size > 0]
+        end = np.cumsum(size)
+        start = end - size
+        of = np.repeat(np.arange(len(ties)), size)
+        num = np.full(len(parts), -1)
+        num[ks] = np.arange(len(ks))
+        ti, tj = num[F["i"][ties]], num[F["j"][ties]]
+        i, j = ti[of], tj[of]
+        D = {k: F[k][sel] for k in ("w", "Xi", "Xj", "ui", "uj", "Ri", "ti", "Rj", "tj")}
+        mid = np.stack([s[k] * R[k] @ np.mean([-parts[k]["R"][n].T @ parts[k]["t"][n] for n in parts[k]["names"]], 0) + t[k]
+                        for k in ks])
+        c0, unit = mid.mean(0), max(np.linalg.norm(mid - mid.mean(0), axis=1).max(), 1e-9)
+        S = (s[ks] / unit, R[ks].copy(), (t[ks] - c0) / unit)
+
+        def errors(S, jac=False):
+            return (settle_terms(S, i, j, D["Xi"], D["Rj"], D["tj"], D["uj"], jac),
+                    settle_terms(S, j, i, D["Xj"], D["Ri"], D["ti"], D["ui"], jac))
+
+        def middle(S):                             # median pixel error of each tie
+            (r1, _), (r2, _) = errors(S)
+            e = np.stack([np.linalg.norm(r1, axis=1), np.linalg.norm(r2, axis=1)], 1)
+            return np.array([np.median(e[x:y]) for x, y in zip(start, end)])
+
+        def cost(S, w, c):
+            return sum(float((w * c * c * np.log1p((r ** 2).sum(1) / (c * c))).sum()) for r, _ in errors(S))
+
+        first = middle(S)
+        n, fixed = len(ks), int(np.argmax([len(parts[k]["names"]) for k in ks]))
+        free = np.array([x for x in range(7 * n) if x // 7 != fixed])
+        for c in (80.0, 40.0, 20.0, 10.0, 5.0):
+            w = D["w"] * (middle(S) < 4 * c)[of]
+            now, lam = cost(S, w, c), 1e-4
+            for _ in range(20):
+                H, g = np.zeros((7 * n, 7 * n)), np.zeros(7 * n)
+                (r1, J1), (r2, J2) = errors(S, True)
+                w1, w2 = w / (1 + (r1 ** 2).sum(1) / (c * c)), w / (1 + (r2 ** 2).sum(1) / (c * c))
+                K1, K2 = w1[:, None, None] * J1, w2[:, None, None] * J2
+                for m, (x, y) in enumerate(zip(start, end)):
+                    if w[x] == 0:
+                        continue
+                    M = (K1[x:y].reshape(-1, 7).T @ J1[x:y].reshape(-1, 7) + K2[x:y].reshape(-1, 7).T @ J2[x:y].reshape(-1, 7))
+                    v = K1[x:y].reshape(-1, 7).T @ r1[x:y].ravel() - K2[x:y].reshape(-1, 7).T @ r2[x:y].ravel()
+                    p, q = slice(7 * ti[m], 7 * ti[m] + 7), slice(7 * tj[m], 7 * tj[m] + 7)
+                    H[p, p] += M
+                    H[q, q] += M
+                    H[p, q] -= M
+                    H[q, p] -= M
+                    g[p] += v
+                    g[q] -= v
+                H, g = H[np.ix_(free, free)], g[free]
+                done = True
+                for _ in range(8):
+                    d = np.zeros(7 * n)
+                    d[free] = np.linalg.solve(H + np.diag(lam * np.diag(H) + 1e-9 * max(np.trace(H) / len(H), 1e-12)), -g)
+                    d = d.reshape(n, 7)
+                    es, W = np.exp(d[:, 0]), np.stack([exp_so3(v) for v in d[:, 1:4]])
+                    S2 = (es * S[0], W @ S[1], es[:, None] * np.einsum("nij,nj->ni", W, S[2]) + d[:, 4:])
+                    new = cost(S2, w, c)
+                    if new < now:
+                        done = now - new < 1e-5 * now
+                        S, now, lam = S2, new, max(lam / 5, 1e-9)
+                        break
+                    lam *= 5
+                if done:
+                    break
+        last = middle(S)
+        for e in sorted(set(edge[ties].tolist()) - {-1}):
+            mine = np.where(edge[ties] == e)[0]
+            error[e] = tuple(float(np.average(np.minimum(v[mine], 1e3), weights=size[mine])) for v in (first, last))
+        s[ks], R[ks], t[ks] = S[0] * unit, S[1], S[2] * unit + c0
+    out = [dict(P, R={}, t={}, C=None, obs={}) for P in subs]
+    where = [{} for _ in subs]
+    for k, x in enumerate(parts):
+        for n, m in x["at"].items():
+            where[x["piece"]].setdefault(n, []).append((k, 0.5 + min(m, len(x["names"]) - 1 - m)))
+    for p, P in enumerate(subs):
+        for n in P["names"]:                       # a frame of two parts: between their two places, nearer to the part
+            w = np.array([v for _, v in where[p][n]])                                 # in which it lies further inside
+            w = w / w.sum()
+            C = sum(v * (s[k] * R[k] @ (-parts[k]["R"][n].T @ parts[k]["t"][n]) + t[k]) for v, (k, _) in zip(w, where[p][n]))
+            U, _, Vt = np.linalg.svd(sum(v * R[k] @ parts[k]["R"][n].T for v, (k, _) in zip(w, where[p][n])))
+            out[p]["R"][n] = (U @ np.diag([1, 1, np.linalg.det(U @ Vt)]) @ Vt).T
+            out[p]["t"][n] = -out[p]["R"][n] @ C
+        out[p]["C"] = np.array([-out[p]["R"][n].T @ out[p]["t"][n] for n in P["names"]])
+        ks = [k for k, x in enumerate(parts) if x["piece"] == p]
+        if len(P["pts"]):                          # each point moves with the part whose cameras are nearest
+            cams = [np.array([-parts[k]["R"][n].T @ parts[k]["t"][n] for n in parts[k]["names"]]) for k in ks]
+            near = np.array(ks)[np.argmin([np.min(np.linalg.norm(P["pts"][:, None] - c[None, ::8], axis=2), 1) for c in cams], 0)]
+            out[p]["pts"] = s[near, None] * np.einsum("nij,nj->ni", R[near], P["pts"]) + t[near]
+    b, f = (np.array([v[k] for v in error.values()]) for k in (0, 1))
+    say = (f"settled {len(parts)} parts of {len(subs)} pieces: of {len(error)} usable joins inside the maps, "
+           f"{(b < FIT_PX).sum()} fitted within {FIT_PX:.0f} pixels before and {(f < FIT_PX).sum()} after "
+           f"(median error {np.median(b):.1f} and {np.median(f):.1f} pixels)") if error else "settle: nothing to do"
+    return out, error, say
+
+
+FIT_PX = 15.0                                      # a join fits a settled map if its median error is below this
+
+
+def merge_vote(subs, edges, setup, a, banned=frozenset(), thin=1):
+    """The merge, settled, and then a vote. The merge trusts the join with the most frame pairs at that moment; whether
+    it contradicts the others shows only when the map is finished. So we look at all usable joins inside the settled
+    maps: some that do not fit are normal (look-alike places), but if leaving out one join that was made lets more of
+    the evidence fit, that join was the wrong one. Evidence is counted in moments, at most 30 per join, because 60
+    pictures of one crate are one observation. Tried are only joins on the way between two pieces whose own join does
+    not fit. The idea of PCM (the largest set of joins that agree wins), judged on whole maps; no ground truth."""
+    def attempt(b):
+        got = merge_solve(subs, edges, a, b)
+        _, error, _ = settle(subs, setup, got[0]["root"], got[0]["T"], b, 4)
+        return got, b, error, sum(min(edges[k]["moments"], 30) for k, v in error.items() if v[1] < FIT_PX)
+
+    best, left_out, tried = attempt(banned), [], set()
+    for _ in range(12):
+        (g, _), _, error, score = best
+        near = {}                                  # the tree of joins
+        for jn in g["joins"]:
+            e = edges[jn["edge"]]
+            near.setdefault(e["a"], []).append((e["b"], jn))
+            near.setdefault(e["b"], []).append((e["a"], jn))
+        blame = collections.Counter()
+        for k in (k for k, v in error.items() if v[1] >= FIT_PX):
+            back, todo = {edges[k]["a"]: None}, [edges[k]["a"]]
+            for p in todo:
+                for q, jn in near.get(p, []):
+                    if q not in back:
+                        back[q] = (p, jn)
+                        todo.append(q)
+            p = edges[k]["b"]
+            while back.get(p):
+                p, jn = back[p]
+                blame[jn["edge"]] += min(edges[k]["moments"], 30)
+        wit = {jn["edge"]: jn["wit"] for jn in g["joins"]}
+        better = None
+        for k, _ in blame.most_common(8):
+            b = banned | {q for x in left_out for q in x} | set(wit[k])
+            if b in tried:
+                continue
+            tried.add(b)
+            new = attempt(b)
+            if new[3] > score + 2 and (better is None or new[3] > better[0][3]):
+                better = (new, wit[k])
+        if better is None:
+            break
+        best = better[0]
+        left_out.append(better[1])
+    out, error, say = settle(subs, setup, best[0][0]["root"], best[0][0]["T"], best[1], thin)
+    return best[0], out, error, say, left_out
+
+
+def exp_so3(w):
+    """The rotation by the vector w (radians)."""
+    a = np.linalg.norm(w)
+    K = np.array([[0, -w[2], w[1]], [w[2], 0, -w[0]], [-w[1], w[0], 0]])
+    if a < 1e-8:
+        return np.eye(3) + K
+    return np.eye(3) + np.sin(a) / a * K + (1 - np.cos(a)) / (a * a) * K @ K
+
+
+def placed(subs, root, T, truth, total):
+    """An honest score of a merge. One wrong join moves a block of frames far away; that spoils the ATE of the whole
+    map although the rest is right, and a small map can have a small ATE. So each map is laid on the ground truth by
+    its largest consistent part (RANSAC), and we count its frames within 1 m of the truth and those more than 2 m off,
+    as shares of ALL frames. Returns these two shares and the number of players for the map with the most right
+    frames, then the ATE (m) and the share of frames of the largest map."""
+    rng, rows = np.random.default_rng(0), []
+    for g in sorted(set(root)):
+        X, Y, seen = [], [], set()
+        for p in sorted((p for p in range(len(subs)) if root[p] == g), key=lambda p: -len(subs[p]["names"])):
+            for n, c, y in zip(subs[p]["names"], sim3_apply(T[p], subs[p]["C"]), truth[p]):
+                if n not in seen and np.isfinite(y).all():
+                    seen.add(n)
+                    X.append(c)
+                    Y.append(y)
+        if len(X) < 30:
+            continue
+        X, Y, best, most = np.array(X), np.array(Y), None, -1
+        for _ in range(1500):
+            k = rng.choice(len(X), 3, replace=False)
+            try:
+                S = umeyama(X[k], Y[k])
+            except np.linalg.LinAlgError:
+                continue
+            if np.isfinite(S[0]) and S[0] > 0:
+                n = int((np.linalg.norm(sim3_apply(S, X) - Y, axis=1) < 1).sum())
+                if n > most:
+                    best, most = S, n
+        for _ in range(3):
+            ok = np.linalg.norm(sim3_apply(best, X) - Y, axis=1) < 1
+            if ok.sum() >= 3:
+                best = umeyama(X[ok], Y[ok])
+        e = np.linalg.norm(sim3_apply(best, X) - Y, axis=1)
+        ate = float(np.sqrt((np.linalg.norm(sim3_apply(umeyama(X, Y), X) - Y, axis=1) ** 2).mean()))
+        rows.append(((e < 1).sum() / total, (e > 2).sum() / total, len({n.split("/")[0] for n in seen}), ate,
+                     len(X) / total))
+    if not rows:
+        return 0.0, 0.0, 0, float("nan"), 0.0
+    top, big = max(rows), max(rows, key=lambda r: r[4])
+    return top[0], top[1], top[2], big[3], big[4]
+
+
+def in_parallel(fn, items, jobs):
+    """fn of every item, in `jobs` processes that share this one's memory (Linux only; elsewhere use one)."""
+    global _job
+    if jobs < 2:
+        return [fn(x) for x in items]
+    import multiprocessing
+    _job = fn                                      # the processes inherit it, so nothing has to be sent to them
+    with multiprocessing.get_context("fork").Pool(jobs) as pool:
+        return pool.map(run_job, items, chunksize=1)
+
+
+def run_job(x):
+    return _job(x)
+
+
 def cmd_merge(a):
     """Our merge. Each player's clip is mapped alone first: solo maps are reliable, but a clip often breaks into a few
     pieces. Two pieces are tied by the frame pairs between them (verified matches, or one frame registered in both):
@@ -1055,12 +1613,27 @@ def cmd_merge(a):
     about the vertical. A join between two groups of pieces is therefore made only when two different piece pairs
     agree on it (a loop of two witnesses), or when one piece pair alone is strong: at least --strong_links supporting
     pairs from --strong_moments different moments. The best-supported join is made first, then the next one is
-    looked for. Each final group is one map, scored like eval. With ground truth, <name>_edges.csv lists every
-    candidate join with its true error (for the report only; the merge never looks at it)."""
+    looked for. --no_jump adds a check that needs no ground truth (from the team's cut-and-rejoin experiment): after a
+    join no player may jump. Two pieces of one player that follow each other within --gap seconds must be one possible
+    step apart; if the step is too fast at the seam and also 0.5 s inside both pieces, the join is refused, however
+    many frame pairs support it. That experiment also took a smooth walk as a second witness and undid joins
+    (--smooth_witness --undo); over repeated merges, refusing alone was the more reliable rule. --chain first puts the
+    overlapping windows of each player together, --cut first splits pieces that are broken inside. --settle adjusts all
+    joins of each map together at the end (settle), --vote then leaves out a join that most others contradict (merge_vote).
+    Each final group is one map, scored like eval and by the share of frames placed right (placed). --repeats merges
+    again and again, each time without a random --drop of the usable joins: a result that depends on luck shows there.
+    With ground truth, <name>_edges.csv lists every candidate join with its true error (for the report only; the merge
+    never looks at it)."""
     seqs = parse_seqs(a.seqs, a.frames)
     info = {n: (t, c) for n, t, c in read_frames(a.frames, set(seqs))}
     gts = {s: load_gt(a.gt, a.match, s) for s in seqs}
     subs = merge_pieces(a.models, a.prefix, seqs, info, a.min_piece)
+    if a.chain:
+        n, subs = len(subs), chain_pieces(subs, a)
+        print(f"{n} pieces: those of one player that share frames put together, {len(subs)} are left")
+    if a.cut:
+        n, subs = len(subs), cut_pieces(subs, a.speed_limit, a.min_piece)
+        print(f"{n} pieces cut where the player would have to jump: {len(subs)} pieces")
     print(f"{len(subs)} pieces with at least {a.min_piece} frames from {len(seqs)} clips "
           f"({len({n for x in subs for n in x['names']})} of {len(info)} frames)")
     links = merge_links(a.db, subs, a.min_inliers)
@@ -1076,7 +1649,7 @@ def cmd_merge(a):
         S, support, points = got
         moments = {(round(info[L[k][0]][0] / 2), round(info[L[k][1]][0] / 2)) for k in support}
         e = {"a": pa, "b": pb, "S": S, "links": len(L), "support": len(support), "moments": len(moments),
-             "points": points, "joined": ""}
+             "points": points, "joined": "", "who": support}
         e["usable"] = e["support"] >= a.min_links and e["moments"] >= a.min_moments
         e["strong"] = e["support"] >= a.strong_links and e["moments"] >= a.strong_moments
         edges.append(e)
@@ -1085,82 +1658,111 @@ def cmd_merge(a):
         x = subs[p]
         return f"{x['seq']} {x['time'].min():.0f}-{x['time'].max():.0f} s ({len(x['names'])} frames)"
 
-    root = list(range(len(subs)))
-    to_root = [(1.0, np.eye(3), np.zeros(3)) for _ in subs]   # piece coordinates -> its group's coordinates
-
-    def find(p):
-        while root[p] != p:
-            p = root[p]
-        return p
-
-    def group_cams(g):
-        return np.concatenate([sim3_apply(to_root[p], subs[p]["C"]) for p in range(len(subs)) if find(p) == g])
-
-    def moves(e, g_from):
-        """The Sim(3) from group g_from's coordinates to the other group's that edge e implies."""
-        if find(e["b"]) == g_from:     # piece b's coordinates = S(piece a's)
-            return sim3_compose(to_root[e["a"]], sim3_compose(sim3_inverse(e["S"]), sim3_inverse(to_root[e["b"]])))
-        return sim3_compose(to_root[e["b"]], sim3_compose(e["S"], sim3_inverse(to_root[e["a"]])))
-
-    def agree(M1, M2, cams):
-        d1, d2 = sim3_apply(M1, cams), sim3_apply(M2, cams)
-        spread = np.linalg.norm(d1 - d1.mean(0), axis=1).mean() + 1e-9
-        return sim3_angle(M1, M2) < a.agree_deg and np.linalg.norm(d1 - d2, axis=1).mean() < a.agree_frac * spread
-
-    log, step = [], 0
-    while True:
-        by_pair = {}
-        for e in edges:
-            if not e["usable"]:
-                continue
-            ga, gb = find(e["a"]), find(e["b"])
-            if ga != gb:
-                by_pair.setdefault((min(ga, gb), max(ga, gb)), []).append(e)
-        best = None
-        for (g_to, g_from), es in by_pair.items():
-            cams = group_cams(g_from)
-            Ms = [moves(e, g_from) for e in es]
-            for i, e in enumerate(es):
-                wit = [es[j] for j in range(len(es)) if j == i or agree(Ms[i], Ms[j], cams)]
-                score = sum(w["support"] for w in wit)
-                ok = len(wit) >= 2 or e["strong"]
-                cand = (ok, score, g_to, g_from, e, Ms[i], wit)
-                if best is None or (ok, score) > (best[0], best[1]):
-                    best = cand
-        if best is None or not best[0]:
-            break
-        _, score, g_to, g_from, e, M, wit = best
-        step += 1
-        for p in range(len(subs)):
-            if find(p) == g_from:
-                to_root[p] = sim3_compose(M, to_root[p])
-        root[g_from] = g_to
-        for w in wit:
-            w["joined"] = f"join {step}" if w is e else f"witness {step}"
-        how = "strong alone" if len(wit) == 1 else f"{len(wit)} piece pairs agree"
+    t0, left_out = time.time(), []
+    still, setup = [(1.0, np.eye(3), np.zeros(3))] * len(subs), settle_setup(subs, edges, links, a) if a.settle else None
+    if a.vote:
+        (got, undone), settled, error, say, left_out = merge_vote(subs, edges, setup, a)
+    else:
+        got, undone = merge_solve(subs, edges, a)
+        if a.settle:
+            settled, error, say = settle(subs, setup, got["root"], got["T"])
+    root, to_root = got["root"], got["T"]
+    for step, jn in enumerate(got["joins"], 1):
+        for k in jn["wit"]:
+            edges[k]["joined"] = f"join {step}" if k == jn["edge"] else f"witness {step}"
+    log = []
+    for ks in left_out:
+        for k in ks:
+            edges[k]["joined"] = "outvoted"
+        log.append("  outvoted (more of the other joins fit without it): " + "; ".join(
+            f"{label(edges[k]['a'])} + {label(edges[k]['b'])}: {edges[k]['support']} frame pairs, {edges[k]['moments']} moments" for k in ks))
+    for step, jn in enumerate(got["joins"], 1):
+        how = "strong alone" if len(jn["wit"]) == 1 else f"{len(jn['wit'])} piece pairs agree"
+        if len(jn["wit"]) == 1 and not edges[jn["edge"]]["strong"]:
+            how = "one piece pair"
+        if jn["smooth"]:
+            how += f", {jn['smooth']} player{'s walk' if jn['smooth'] > 1 else ' walks'} on smoothly"
         log.append(f"  join {step} ({how}): " + "; ".join(
-            f"{label(w['a'])} + {label(w['b'])}: {w['support']} of {w['links']} frame pairs, {w['moments']} moments"
-            for w in wit))
-    left = sorted((e for e in edges if e["usable"] and find(e["a"]) != find(e["b"])), key=lambda e: -e["support"])
+            f"{label(edges[k]['a'])} + {label(edges[k]['b'])}: {edges[k]['support']} of {edges[k]['links']} frame pairs, "
+            f"{edges[k]['moments']} moments" for k in jn["wit"]))
+    if a.no_jump:
+        for ks in undone:
+            log.append("  undone (more players walk on smoothly without it): " + "; ".join(
+                f"{label(edges[k]['a'])} + {label(edges[k]['b'])}: {edges[k]['support']} frame pairs" for k in ks))
+        for k, seams in sorted(got["refused"].items(), key=lambda x: -edges[x[0]]["support"]):
+            e = edges[k]
+            if e["joined"]:
+                continue
+            e["joined"] = "refused"
+            log.append(f"  refused {label(e['a'])} + {label(e['b'])}: {e['support']} of {e['links']} frame pairs, "
+                       f"{e['moments']} moments; it makes " + ", ".join(
+                           f"{subs[p]['seq']} jump at {subs[q]['time'][0]:.1f} s ({r[0]:.1f}x and {r[1]:.1f}x the "
+                           f"fastest possible step)" for p, q, r in seams))
+        follow = merge_follow(subs, a.gap)
+        seen = [seam_verdict(merge_seam(subs[p], subs[q], to_root[p], to_root[q], a.inside, a.speed_limit))
+                for p, q in follow if root[p] == root[q]]
+        log.append(f"  no-jump check: {len(follow)} places where a player's next piece follows within {a.gap:g} s, "
+                   f"{len(seen)} of them inside one map: {seen.count(1)} smooth, {seen.count(0)} unclear, "
+                   f"{seen.count(-1)} jumps; {time.time() - t0:.0f} s")
+    truth = []
+    for x in subs:
+        P, _, ok = gt_at(gts[x["seq"]], x["time"])
+        truth.append(np.where(ok[:, None], P * UNIT_M, np.nan))
+    final, Tf = subs, to_root                      # the pieces as the map holds them, and their Sim(3) into the map
+    if a.settle:
+        Tf = still
+        first = placed(subs, root, to_root, truth, len(info))
+        log.append(f"  {say}. Before it: {100 * first[0]:.0f} % of all frames within 1 m of the truth, "
+                   f"{100 * first[1]:.0f} % more than 2 m off, ATE of the largest map {first[3]:.2f} m")
+        final = settled
+    right, wrong, players, _, _ = placed(final, root, Tf, truth, len(info))
+    log.append(f"  placed: {100 * right:.0f} % of all frames within 1 m of the truth and {100 * wrong:.0f} % more than 2 m "
+               f"off, in the map with the most right frames ({players} players), laid on the truth by its largest "
+               f"consistent part")
+    if a.repeats:
+        usable = [k for k, e in enumerate(edges) if e["usable"]]
+
+        def once(r):
+            rng = np.random.default_rng(1000 + r)
+            off = frozenset(k for k in usable if rng.random() < a.drop)
+            if a.vote:
+                (g, _), x = merge_vote(subs, edges, setup, a, off, 4)[:2]
+            else:
+                g, _ = merge_solve(subs, edges, a, off)
+                x = settle(subs, setup, g["root"], g["T"], off, 4)[0] if a.settle else subs
+            return placed(x, g["root"], still if a.settle else g["T"], truth, len(info))
+        runs = in_parallel(once, range(a.repeats), a.jobs)
+        with open(f"{a.out}/{a.name}_repeats.csv", "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["repeat", "right", "wrong", "players", "ate_m_largest_map", "largest_map"])
+            w.writerows([r] + [f"{v:.4f}" for v in x] for r, x in enumerate(runs))
+        q = np.percentile(np.array(runs), [10, 50, 90], axis=0)
+        log.append(f"  {a.repeats} repeats, each without a random {100 * a.drop:.0f} % of the usable joins "
+                   f"(10/50/90 % values): right {'/'.join(f'{100 * v:.0f}' for v in q[:, 0])} %, "
+                   f"wrong {'/'.join(f'{100 * v:.0f}' for v in q[:, 1])} %, "
+                   f"ATE of the largest map {'/'.join(f'{v:.1f}' for v in q[:, 3])} m, "
+                   f"under 3 m in {100 * np.mean([x[3] < 3 for x in runs]):.0f} % of the repeats")
+    left = sorted((e for e in edges if e["usable"] and root[e["a"]] != root[e["b"]] and not e["joined"]),
+                  key=lambda e: -e["support"])
     for e in left[:a.list_rejected]:
         log.append(f"  not joined {label(e['a'])} + {label(e['b'])}: {e['support']} of {e['links']} frame pairs, "
                    f"{e['moments']} moments, no second piece pair agrees")
 
     results, saved = [], []
-    for r in sorted({find(p) for p in range(len(subs))}):
-        members = sorted((p for p in range(len(subs)) if find(p) == r), key=lambda p: -len(subs[p]["names"]))
+    for r in sorted(set(root)):
+        members = sorted((p for p in range(len(subs)) if root[p] == r), key=lambda p: -len(subs[p]["names"]))
         names, seen, C, Rl, pts, col = [], set(), [], [], [], []
         for p in members:
-            S = to_root[p]
-            for n in subs[p]["names"]:
+            S, x = Tf[p], final[p]
+            for n in x["names"]:
                 if n in seen:                      # a frame in two pieces counts once
                     continue
                 seen.add(n)
                 names.append(n)
-                C.append(sim3_apply(S, (-subs[p]["R"][n].T @ subs[p]["t"][n])[None])[0])
-                Rl.append(S[1] @ subs[p]["R"][n].T)
-            pts.append(sim3_apply(S, subs[p]["pts"]) if len(subs[p]["pts"]) else subs[p]["pts"])
-            col.append(subs[p]["col"])
+                C.append(sim3_apply(S, (-x["R"][n].T @ x["t"][n])[None])[0])
+                Rl.append(S[1] @ x["R"][n].T)
+            pts.append(sim3_apply(S, x["pts"]) if len(x["pts"]) else x["pts"])
+            col.append(x["col"])
         if len(names) < 3:
             continue
         saved.append((names, C, Rl))
@@ -1173,7 +1775,7 @@ def cmd_merge(a):
         # every map the merge made, in its own coordinates, for refine: world-to-camera rotation and translation
         with open(a.save_poses, "w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["group", "name"] + [f"r{i}{j}" for i in range(3) for j in range(3)] + ["tx", "ty", "tz"])
+            w.writerow(["group", "name"] + POSE_COLS)
             for g, (names, C, Rl) in enumerate(saved):
                 for n, c, rl in zip(names, C, Rl):
                     Rcw = np.asarray(rl).T
@@ -1223,14 +1825,118 @@ def cmd_merge(a):
         f.write(txt + "\n")
 
 
+POSE_COLS = [f"r{i}{j}" for i in range(3) for j in range(3)] + ["tx", "ty", "tz"]
+
+
+def row_pose(row):
+    """World-to-camera rotation (made orthonormal again after the text round trip) and translation of a pose row."""
+    U, _, Vt = np.linalg.svd(np.array([float(row[k]) for k in POSE_COLS[:9]]).reshape(3, 3))
+    return U @ Vt, np.array([float(row[k]) for k in POSE_COLS[9:]])
+
+
+def refine_near(mapper, rec, ba, tri, a):
+    """COLMAP's iterative global refinement (adjust all, complete the tracks, drop bad points), with every camera held
+    near its given position by a prior of --prior times the median distance to the points. Without it, a frame with
+    hardly any points flies away and a stretch tied to the rest by few points slides: on simulated LoopMap windows
+    (0.07 m off), 18 of 94 ended more than 1 m off. The hold has to be as loose as the given positions are wrong: 0.01
+    for one player's map, 0.1 for a merged map (final_run), where 0.01 made the paths wavy in a made-up test."""
+    import pycolmap
+    X = {k: p.xyz for k, p in rec.points3D.items()}
+    depth, priors = [], []
+    for i in rec.reg_image_ids():
+        im = rec.images[i]
+        q = [X[im.points2D[k].point3D_id] for k in im.get_observation_point2D_idxs()]
+        if q:
+            depth += list((im.cam_from_world() * np.array(q))[:, 2])
+    sigma = a.prior * float(np.median(depth))
+    for i in rec.reg_image_ids():
+        im, pp = rec.images[i], pycolmap.PosePrior()
+        pp.pose_prior_id, pp.corr_data_id, pp.position = i, im.data_id, im.projection_center()
+        pp.position_covariance = np.eye(3) * sigma ** 2
+        pp.coordinate_system = pycolmap.PosePriorCoordinateSystem.CARTESIAN
+        priors.append(pp)
+    mapper.complete_and_merge_tracks(tri)
+    mapper.retriangulate(tri)
+    for _ in range(a.refinements):
+        n = rec.compute_num_observations()
+        mapper.observation_manager.filter_observations_with_negative_depth()
+        config = pycolmap.BundleAdjustmentConfig()
+        for i in rec.reg_image_ids():
+            config.add_image(i)
+        pycolmap.create_pose_prior_bundle_adjuster(ba, pycolmap.PosePriorBundleAdjustmentOptions(), config, priors,
+                                                   rec).solve()
+        changed = mapper.complete_and_merge_tracks(tri) + mapper.filter_points(pycolmap.IncrementalMapperOptions())
+        if changed < 0.0005 * n:
+            break
+
+
+def map_from_poses(db, rows, a):
+    """A map of the frames in `rows` (name, r00..r22, tx, ty, tz: world to camera, any scale). Every verified match
+    between them is triangulated with these poses, then bundle adjustment moves all frames and points together, the
+    camera fixed, with a robust loss, and drops points with large errors (COLMAP's iterative global refinement;
+    --refinements 0 keeps the poses, --prior holds them near the given ones: refine_near). Returns the reconstruction,
+    the number of points before the adjustment, and the rows left out: frames without any verified match left in the
+    database."""
+    import pycolmap
+    o = pycolmap.DatabaseCacheOptions()
+    o.min_num_matches = a.min_matches
+    o.image_names = {r["name"] for r in rows}
+    cache = pycolmap.DatabaseCache.create(db, o)
+    rec = pycolmap.Reconstruction()
+    rec.load(cache)
+    missing = []
+    for r in rows:
+        im = rec.find_image_with_name(r["name"])
+        if im is None:                 # no verified pair left for this frame (e.g. filter --loop_min switched off its
+            missing.append(r)          # only pairs), so the cache did not load it
+            continue
+        R, t = row_pose(r)
+        rec.frame(im.frame_id).rig_from_world = pycolmap.Rigid3d(pycolmap.Rotation3d(R), t)
+        rec.register_frame(im.frame_id)
+    mapper = pycolmap.IncrementalMapper(cache)
+    mapper.begin_reconstruction(rec)
+    tri = pycolmap.IncrementalTriangulatorOptions()
+    for image_id in list(rec.reg_image_ids()):
+        mapper.triangulate_image(tri, image_id)
+    n_before = rec.num_points3D()
+    if a.refinements > 0 and n_before > 0:
+        ba = pycolmap.BundleAdjustmentOptions()
+        ba.refine_focal_length = False
+        ba.refine_principal_point = False
+        ba.refine_extra_params = False
+        ba.ceres.loss_function_type = pycolmap.LossFunctionType.CAUCHY
+        ba.ceres.loss_function_scale = a.loss_px
+        ba.ceres.solver_options.max_num_iterations = a.ba_iters
+        ba.ceres.solver_options.num_threads = a.threads
+        if a.prior > 0:
+            refine_near(mapper, rec, ba, tri, a)
+        else:
+            mapper.iterative_global_refinement(a.refinements, 0.0005, pycolmap.IncrementalMapperOptions(), ba, tri,
+                                               normalize_reconstruction=False)
+    mapper.end_reconstruction(False)
+    return rec, n_before, missing
+
+
+def poses_left(rows, names, C):
+    """The frames of `rows` that map_from_poses could not use, for lack of matches: they keep their given pose, moved
+    along by the Sim(3) that best maps the other frames' given centres to the refined ones. Returns their names,
+    world-to-camera rotations and translations."""
+    given = {r["name"]: row_pose(r) for r in rows}
+    left = [n for n in given if n not in set(names)]
+    S = (1.0, np.eye(3), np.zeros(3))
+    if left and len(names) >= 3:
+        S = umeyama(np.array([-given[n][0].T @ given[n][1] for n in names]), C)
+    R = [given[n][0] @ S[1].T for n in left]
+    t = [-r @ sim3_apply(S, (-given[n][0].T @ given[n][1])[None])[0] for n, r in zip(left, R)]
+    return left, R, t
+
+
 def cmd_refine(a):
     """Ours, refined. The merge moves each piece as one rigid block, so a piece that bends a little stays bent, and
     the players are tied only where two pieces were joined. Here each merged map of several players (merge
-    --save_poses) is refined as a whole: every verified match in the database is triangulated with the merged poses,
-    then bundle adjustment moves all frames and points of all players together, the camera fixed, with a robust loss,
-    and drops points with large errors (COLMAP's iterative global refinement). A match between two look-alike places
-    does not fit the merged poses, so it is not triangulated. Each player's views shared with the others can then
-    straighten that player's own path. The ground truth is used only to score the result."""
+    --save_poses) is refined as a whole (map_from_poses): all players' frames and points in one bundle adjustment. A
+    match between two look-alike places does not fit the merged poses, so it is not triangulated. Each player's views
+    shared with the others can then straighten that player's own path. The ground truth only scores the result."""
     import pycolmap
     seqs = parse_seqs(a.seqs, a.frames)
     info = {n: (t, c) for n, t, c in read_frames(a.frames, set(seqs))}
@@ -1239,50 +1945,22 @@ def cmd_refine(a):
     for row in csv.DictReader(open(a.poses)):
         if row["name"] in info:
             groups.setdefault(int(row["group"]), []).append(row)
-    db = pycolmap.Database.open(a.db)
-    results = []
+    db = patiently(pycolmap.Database.open, a.db)
+    results, saved = [], []
     for g, rows in sorted(groups.items()):
         players = {seq_of(r["name"]) for r in rows}
         if len(players) < a.min_players:
             continue
         t0 = time.time()
-        o = pycolmap.DatabaseCacheOptions()
-        o.min_num_matches = a.min_matches
-        o.image_names = {r["name"] for r in rows}
-        cache = pycolmap.DatabaseCache.create(db, o)
-        rec = pycolmap.Reconstruction()
-        rec.load(cache)
-        missing = 0
-        for r in rows:
-            im = rec.find_image_with_name(r["name"])
-            if im is None:              # no verified pair left for this frame (e.g. filter --loop_min switched off
-                missing += 1            # its only pairs), so the cache did not load it: it cannot be refined
-                continue
-            Rcw = np.array([float(r[f"r{i}{j}"]) for i in range(3) for j in range(3)]).reshape(3, 3)
-            U, _, Vt = np.linalg.svd(Rcw)                  # re-orthonormalise after the text round trip
-            frame = rec.frame(im.frame_id)
-            frame.rig_from_world = pycolmap.Rigid3d(pycolmap.Rotation3d(U @ Vt),
-                                                    np.array([float(r[k]) for k in ("tx", "ty", "tz")]))
-            rec.register_frame(im.frame_id)
-        if missing:
-            print(f"group {g}: {missing} of {len(rows)} frames have no verified pair left in the database, not refined")
-        mapper = pycolmap.IncrementalMapper(cache)
-        mapper.begin_reconstruction(rec)
-        tri = pycolmap.IncrementalTriangulatorOptions()
-        for image_id in list(rec.reg_image_ids()):
-            mapper.triangulate_image(tri, image_id)
-        n_before = rec.num_points3D()
-        mo = pycolmap.IncrementalMapperOptions()
-        ba = pycolmap.BundleAdjustmentOptions()
-        ba.refine_focal_length = False
-        ba.refine_principal_point = False
-        ba.refine_extra_params = False
-        ba.ceres.loss_function_type = pycolmap.LossFunctionType.CAUCHY
-        ba.ceres.loss_function_scale = a.loss_px
-        ba.ceres.solver_options.max_num_iterations = a.ba_iters
-        mapper.iterative_global_refinement(a.refinements, 0.0005, mo, ba, tri, normalize_reconstruction=False)
-        mapper.end_reconstruction(False)
+        rec, n_before, missing = map_from_poses(db, rows, a)
         names, C, R = model_poses(rec, info)
+        if missing:
+            print(f"group {g}: {len(missing)} of {len(rows)} frames have no verified pair left in the database: they "
+                  f"keep their merged pose, moved along with the rest")
+            left, Rl, tl = poses_left(rows, names, C)
+            names = names + left
+            C = np.concatenate([C] + [(-r.T @ t)[None] for r, t in zip(Rl, tl)])
+            R = np.concatenate([R] + [r.T[None] for r in Rl])
         print(f"group {g}: {len(rows)} frames of {len(players)} players, {n_before} points triangulated, "
               f"{rec.num_points3D()} after refinement, {len(names)} frames kept, {(time.time() - t0) / 60:.1f} min")
         if len(names) < 3:
@@ -1294,8 +1972,130 @@ def cmd_refine(a):
             pts = np.array([p.xyz for p in rec.points3D.values()]).reshape(-1, 3)
             col = np.array([p.color for p in rec.points3D.values()]).reshape(-1, 3)
             results.append((ev, pts, col))
+        saved.append((g, names, C, R))
     db.close()
+    if a.save_poses:                               # the refined maps in the same form as merge --save_poses
+        with open(a.save_poses, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["group", "name"] + POSE_COLS)
+            for g, names, C, R in saved:
+                for n, c, r in zip(names, C, R):
+                    w.writerow([g, n] + [f"{v:.9f}" for v in r.T.ravel()] + [f"{v:.6f}" for v in -r.T @ c])
     write_report(a, seqs, info, gts, results)
+
+
+# ------------------------------------------------------------------------------------------------------------ posed
+def cmd_posed(a):
+    """Another method's camera poses as solo maps that merge can read, for example LoopMap's (loopmap_windows.py).
+    <poses>/<clip>/<k>.csv holds one window of one player's frames: name, r00..r22, tx, ty, tz (world to camera, any
+    origin and scale). Our SIFT matches between the window's frames are triangulated with these poses and refined
+    (map_from_poses), so each window becomes one piece, <models>/<prefix><clip>/<k>/, tied to the others by the same
+    matches as our own solo maps. The refinement matters for the joins: small errors of single poses blur the points
+    (with simulated errors of 0.25 degrees, two players merged to 3.7 m without it and to 0.24 m with it). --prior
+    keeps every camera near its given position meanwhile, since frames and stretches with few matches would drift off.
+    A frame without matches keeps its given pose, moved along with the window (extra.csv). Each window is scored as
+    given and as saved."""
+    import pycolmap
+    seqs = parse_seqs(a.seqs, a.frames)
+    info = {n: (t, c) for n, t, c in read_frames(a.frames, set(seqs))}
+    gts = {s: load_gt(a.gt, a.match, s) for s in seqs}
+    db = patiently(pycolmap.Database.open, a.db)
+    table = []
+    for s in seqs:
+        root = f"{a.models}/{a.prefix}{s}"
+        files = sorted(glob.glob(f"{a.poses}/{s}/*.csv"), key=lambda f: int(os.path.basename(f)[:-4]))
+        if not files:
+            print(f"{s}: no poses in {a.poses}/{s}")
+            continue
+        shutil.rmtree(root, ignore_errors=True)
+        for f in files:
+            rows = [r for r in csv.DictReader(open(f)) if r["name"] in info]
+            if len(rows) < 3:
+                print(f"{s} window {os.path.basename(f)[:-4]}: only {len(rows)} of its frames are ours, skipped")
+                continue
+            given = {r["name"]: row_pose(r) for r in rows}
+            centre = {n: -R.T @ t for n, (R, t) in given.items()}
+            rec, n_before, missing = map_from_poses(db, rows, a)
+            names, C, R = model_poses(rec, info)
+            out = f"{root}/{int(os.path.basename(f)[:-4])}"
+            os.makedirs(out)
+            rec.write(out)
+            left, Rl, tl = poses_left(rows, names, C)
+            extra = [[n] + [f"{v:.9f}" for v in r.ravel()] + [f"{v:.9f}" for v in t] for n, r, t in zip(left, Rl, tl)]
+            if extra:
+                with open(f"{out}/extra.csv", "w", newline="") as fh:
+                    w = csv.writer(fh)
+                    w.writerow(["name"] + POSE_COLS)
+                    w.writerows(extra)
+            ev0 = evaluate_model(list(given), np.array([centre[n] for n in given]),
+                                 np.array([given[n][0].T for n in given]), info, gts, 1)
+            ev1 = evaluate_model(names, C, R, info, gts, 1) if len(names) >= 3 else None
+            ts = [info[r["name"]][0] for r in rows]
+            table.append((s, int(os.path.basename(f)[:-4]), min(ts), max(ts), len(rows), len(left), rec.num_points3D(),
+                          ev0["ate"] * UNIT_M if ev0 else float("nan"), ev1["ate"] * UNIT_M if ev1 else float("nan"),
+                          float(np.median(ev0["rot"])) if ev0 else float("nan"),
+                          float(np.median(ev1["rot"])) if ev1 else float("nan")))
+            r = table[-1]
+            print(f"{s} window {r[1]}: {r[2]:.1f}-{r[3]:.1f} s, {r[4]} frames ({r[5]} without matches), {r[6]} points, "
+                  f"ATE {r[7]:.3f} m as given, {r[8]:.3f} m as saved, rotation {r[9]:.2f} and {r[10]:.2f} deg")
+    db.close()
+    os.makedirs(a.out, exist_ok=True)
+    with open(f"{a.out}/{a.name}.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["clip", "window", "t0", "t1", "frames", "without_matches", "points", "ate_given_m", "ate_saved_m",
+                    "rot_given_deg", "rot_saved_deg"])
+        w.writerows([list(r[:2]) + [f"{v:.4f}" if isinstance(v, float) else v for v in r[2:]] for r in table])
+    if table:
+        g, r = np.array([x[7] for x in table]), np.array([x[8] for x in table])
+        line = (f"== {a.name}: {len(table)} windows of {len({x[0] for x in table})} clips, median ATE {np.nanmedian(g):.3f} m "
+                f"as given, {np.nanmedian(r):.3f} m as saved; over 1 m: {int((g > 1).sum())} as given, "
+                f"{int((r > 1).sum())} as saved")
+        print(line)
+        with open(f"{a.out}/{a.name}.txt", "w") as f:
+            f.write(line + "\n")
+
+
+def cmd_eval_poses(a):
+    """Another method's camera poses of whole maps, scored exactly like merge's: for example LoopMap on all players of
+    a round at once (loopmap_windows.py plan --whole round), to compare with our merge. Each CSV (name, r00..r22, tx,
+    ty, tz: world to camera, any origin and scale) is one map. --save_poses writes them for refine."""
+    seqs = parse_seqs(a.seqs, a.frames)
+    info = {n: (t, c) for n, t, c in read_frames(a.frames, set(seqs))}
+    gts = {s: load_gt(a.gt, a.match, s) for s in seqs}
+    results, subs, truth, saved = [], [], [], []
+    for k, f in enumerate(a.poses):
+        rows = [r for r in csv.DictReader(open(f)) if r["name"] in info]
+        pose = {r["name"]: row_pose(r) for r in rows}
+        names = sorted(pose, key=lambda n: (seq_of(n), info[n][0]))
+        if len(names) < 3:
+            print(f"{f}: only {len(names)} of its frames are ours, skipped")
+            continue
+        C = np.array([-pose[n][0].T @ pose[n][1] for n in names])
+        ev = evaluate_model(names, C, np.array([pose[n][0].T for n in names]), info, gts, a.min_frames)
+        if ev:
+            ev["dir"], ev["points"] = f, 0
+            results.append((ev, np.zeros((0, 3)), np.zeros((0, 3))))
+        subs.append({"names": names, "C": C})
+        truth.append(np.full((len(names), 3), np.nan))
+        for s in {seq_of(n) for n in names}:
+            sel = [i for i, n in enumerate(names) if seq_of(n) == s]
+            P, _, ok = gt_at(gts[s], np.array([info[names[i]][0] for i in sel]))
+            truth[-1][sel] = np.where(ok[:, None], P * UNIT_M, np.nan)
+        saved += [[k, r["name"]] + [r[c] for c in POSE_COLS] for r in rows]
+    write_report(a, seqs, info, gts, results)
+    right, wrong, players, _, _ = placed(subs, list(range(len(subs))), [(1.0, np.eye(3), np.zeros(3))] * len(subs),
+                                         truth, len(info))
+    line = (f"  placed: {100 * right:.0f} % of all frames within 1 m of the truth and {100 * wrong:.0f} % more than 2 m "
+            f"off, in the map with the most right frames ({players} players), laid on the truth by its largest "
+            f"consistent part")
+    print(line)
+    with open(f"{a.out}/{a.name}.txt", "a") as f:
+        f.write(line + "\n")
+    if a.save_poses:
+        with open(a.save_poses, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["group", "name"] + POSE_COLS)
+            w.writerows(saved)
 
 
 # ----------------------------------------------------------------------------------------------------------- concat
@@ -1529,6 +2329,7 @@ def main():
     p.add_argument("frames"), p.add_argument("db"), p.add_argument("pairs")
     p.add_argument("--max_features", type=int, default=4096)
     p.add_argument("--threads", type=int, default=-1)
+    p.add_argument("--drop_descriptors", action="store_true", help="delete them after matching: the database shrinks to a third")
     p = sub.add_parser("learned")
     p.add_argument("frames"), p.add_argument("db"), p.add_argument("pairs"), p.add_argument("cache")
     p.add_argument("--feature", choices=["aliked", "superpoint"], default="aliked")
@@ -1581,6 +2382,29 @@ def main():
     p.add_argument("--list_models", type=int, default=6)
     p.add_argument("--list_rejected", type=int, default=8)
     p.add_argument("--save_poses", help="CSV of every merged map's poses, for refine")
+    p.add_argument("--no_jump", action="store_true", help="refuse joins that make a player jump (no ground truth used)")
+    p.add_argument("--smooth_witness", action="store_true",
+                   help="with --no_jump: a player who walks on smoothly counts as a join's second witness")
+    p.add_argument("--undo", action="store_true", help="with --no_jump: undo a join if more players then walk on smoothly")
+    p.add_argument("--gap", type=float, default=5.0, help="--no_jump looks at a player's pieces at most this far apart (s)")
+    p.add_argument("--inside", type=int, default=2, help="... also this many frames inside both pieces")
+    p.add_argument("--speed_limit", type=float, default=2.0, help="... against this times the 90th-percentile speed")
+    p.add_argument("--chain", action="store_true", help="first put one player's pieces that share frames together")
+    p.add_argument("--cut", action="store_true", help="first split pieces where the player moves faster than --speed_limit")
+    p.add_argument("--settle", action="store_true", help="then adjust all joins together (one Sim(3) per part of a piece)")
+    p.add_argument("--vote", action="store_true", help="with --settle: leave out a join if more of the others fit without it")
+    p.add_argument("--part", type=int, default=80, help="--settle: at most this many frames per part (20 s)")
+    p.add_argument("--part_overlap", type=int, default=16, help="... and this many shared by neighbouring parts")
+    p.add_argument("--repeats", type=int, default=0, help="also merge this many times without a random share of the joins")
+    p.add_argument("--drop", type=float, default=0.1, help="... this share")
+    p.add_argument("--jobs", type=int, default=1, help="... this many at a time (Linux)")
+    p = sub.add_parser("eval_poses")
+    p.add_argument("frames"), p.add_argument("gt"), p.add_argument("out"), p.add_argument("name"), p.add_argument("seqs")
+    p.add_argument("poses", nargs="+", help="one CSV per map: name, r00..r22, tx, ty, tz")
+    p.add_argument("--match", default="m01")
+    p.add_argument("--min_frames", type=int, default=10)
+    p.add_argument("--list_models", type=int, default=6)
+    p.add_argument("--save_poses", help="CSV of these poses for refine")
     p = sub.add_parser("refine")
     p.add_argument("frames"), p.add_argument("gt"), p.add_argument("db"), p.add_argument("poses")
     p.add_argument("out"), p.add_argument("name"), p.add_argument("seqs")
@@ -1590,8 +2414,25 @@ def main():
     p.add_argument("--refinements", type=int, default=3)
     p.add_argument("--ba_iters", type=int, default=50)
     p.add_argument("--loss_px", type=float, default=2.0, help="scale of the robust (Cauchy) loss, in pixels")
+    p.add_argument("--prior", type=float, default=0.0,
+                   help="hold each camera near its merged position: a prior of this times the median distance to the "
+                        "points (0: no prior)")
+    p.add_argument("--save_poses", help="CSV of the refined maps' poses, for final_map.py")
+    p.add_argument("--threads", type=int, default=-1)
     p.add_argument("--min_frames", type=int, default=10)
     p.add_argument("--list_models", type=int, default=6)
+    p = sub.add_parser("posed")
+    p.add_argument("frames"), p.add_argument("gt"), p.add_argument("db"), p.add_argument("poses")
+    p.add_argument("models"), p.add_argument("out"), p.add_argument("name"), p.add_argument("seqs")
+    p.add_argument("--prefix", default="solo_loopmap_", help="writes <models>/<prefix><clip>/<k>/, for merge --prefix")
+    p.add_argument("--match", default="m01")
+    p.add_argument("--min_matches", type=int, default=15)
+    p.add_argument("--refinements", type=int, default=2, help="rounds of bundle adjustment per window; 0 keeps the poses")
+    p.add_argument("--ba_iters", type=int, default=50)
+    p.add_argument("--loss_px", type=float, default=2.0)
+    p.add_argument("--prior", type=float, default=0.01,
+                   help="hold each camera near its given position: a prior of this times the median distance to the points")
+    p.add_argument("--threads", type=int, default=-1)
     p = sub.add_parser("concat")
     p.add_argument("frames"), p.add_argument("out"), p.add_argument("seqs")
     p.add_argument("--fps", type=float, default=15)
