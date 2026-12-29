@@ -1,6 +1,6 @@
 # 40 repeats of the merge, 25 December
 
-Each row is one merge of the sequential SIFT solo maps of the fourth run, without a random tenth of the possible joins and without refinement. `r07` is round 8 and `r03` is round 4.
+Each row is one merge of sequential SIFT solo maps, without a random tenth of the possible joins and without refinement. The solo maps were made again on 25 December from the same clips with the fourth run's settings, so they differ a little from the fourth run's own files. `r07` is round 8 and `r03` is round 4.
 
 - `merge_*.csv`: the merge as in the fourth run
 - `merge_no_jump_*.csv`: the same with the check that no player may jump
