@@ -1,6 +1,6 @@
 # When can we trust a join? The no-jump check, 40 repeats and the relative error (24–29 December)
 
-The fourth run ([results_night4.md](results_night4.md)) left one question open. Its best map (both rounds, 1.86 m) was made from the same pieces that failed when each round was merged alone (22.5 m on round 8, 19.0 m on round 4). This page shows why, what helps, and how sure we can be. The windows, the seams and the counts of wrong joins come from the fourth run's own files. For the 40 repeats, and for the numbers on cutting and on longer pieces next to them, the frames, matches and solo maps were made again on 25 December, from the same clips with the same settings, so those pieces differ a little from the fourth run's. The final run ([final_run/](../final_run/README.md)) builds on it.
+The fourth run ([results_night4.md](results_night4.md)) left one question open. Its best map (both rounds, 1.86 m) was made from the same pieces that failed when each round was merged alone (22.5 m on round 8, 19.0 m on round 4). This page shows why, what helps, and how sure we can be. The windows, the seams and the counts of wrong joins come from the fourth run's own files. For the 40 repeats, and for the numbers on cutting and on longer pieces next to them, the frames, matches and solo maps were made again on 25 December, from the same clips with the same settings, so those pieces differ a little from the fourth run's. The final run ([results_final.md](results_final.md)) builds on it.
 
 A **piece** is an unbroken part of one player's map. A **join** lays one piece onto another, with one Sim(3).
 
@@ -56,7 +56,7 @@ We repeated each merge 40 times, each time without a random tenth of the possibl
 | Both rounds in one map | neighbours only | no check | 8.1 / 10.3 / 13.0 m | 0 % |
 | Both rounds in one map | neighbours only | no-jump check | 5.0 / 24.6 / 24.7 m | 8 % |
 
-"Neighbours only" are solo maps from matches at most about 2 s apart, "all matches" are solo maps with night 3's settings. Both kinds were made again for the repeats. The files of the first two rows of round 4 and of round 8 are in [`results/repeats_2026-12-25/`](../results/repeats_2026-12-25). The files of the other rows were lost with a temporary folder, only this summary is left. The final run makes all rows again except the longer rule.
+"Neighbours only" are solo maps from matches at most about 2 s apart, "all matches" are solo maps with night 3's settings. Both kinds were made again for the repeats. The files of the first two rows of round 4 and of round 8 are in [`results/repeats_2026-12-25/`](../results/repeats_2026-12-25). The files of the other rows were lost with a temporary folder, only this summary is left. The final run made these variants again, with new solo maps ([results_final.md](results_final.md#the-same-merge-with-colmaps-pieces)).
 
 - **Round 8 is the fair test.** The check was designed on three clips of round 4.
 - **1.86 m for both rounds was a lucky run.** For both rounds together the check is not enough.
@@ -75,28 +75,33 @@ All joins of 12 merges of the fourth run against the ground truth:
 
 ## SLAM against global methods, on the same windows
 
-The LoopMap part cut the ten clips of round 4 into 37 windows of at most 20 s. The same windows for our runs (`map_checks.py loopmap`; files in [`checks/loopmap_windows.txt`](../results/night4_2026-12-20/checks/loopmap_windows.txt)):
+The LoopMap part cut the ten clips of round 4 into 37 windows of at most 20 s. The same windows for our runs (`map_checks.py loopmap`; files in [`checks/loopmap_windows.txt`](../results/night4_2026-12-20/checks/loopmap_windows.txt), for the final run in [`eval/loopmap_windows.txt`](../results/final_2026-12-29/eval/loopmap_windows.txt)):
 
 | Method | What it sees | Frames placed | Median ATE | 1 s error | Windows over 1 m |
 |---|---|---:|---:|---:|---:|
 | LoopMap | one window | 100 % | 0.074 m | 0.089 m | **0 of 37** |
 | COLMAP | one window | 87.5 % | 0.089 m | 0.107 m | 11 of 37 |
-| Ours, both rounds, refined | whole clips, 20 players | 92.0 % | **0.064 m** | 0.082 m | 1 of 37 |
+| Ours, both rounds, refined (fourth run) | whole clips, 20 players | 92.0 % | **0.064 m** | 0.082 m | 1 of 37 |
+| **Ours, final run, round 4** (29 December) | whole clips, 10 players | 99.0 % | 0.086 m | 0.089 m | **0 of 37** |
+| **Ours, final run, both rounds** (29 December) | whole clips, 20 players | 99.0 % | **0.064 m** | 0.083 m | **0 of 37** |
+| LoopMap, final run (29 December) | all ten clips of the round at once | 99.6 % | 0.086 m | 0.105 m | 6 of 37 |
 | DPV-SLAM, three runs | one clip | 100 % | 0.688–1.181 m | 0.724–1.002 m | 17–20 of 37 |
 | ORB-SLAM3 | the round's clips in a row | 11.2 % | 0.174 m | 0.241 m | 0 of 6 |
 
-The errors are over the frames each method places, so ours and COLMAP leave out some hard ones. LoopMap never breaks, which is why the final run uses it for the solo maps.
+The errors are over the frames each method places, so ours and COLMAP leave out some hard ones. LoopMap never breaks, which is why the final run used it for the solo maps.
 
-## What follows for the final run
+## What this meant for the final run
 
-1. **LoopMap maps each player's whole clip.** One long piece per player means nine joins per round instead of 30 to 40, and more frame pairs for each join. These maps are cut where a player would have to jump: without a cut there is no seam at which the check could see a jump. Because cutting did not help on round 8, the run also tries cutting and refusing one at a time.
+These were the plans of 29 December, before the run. What they brought is in [results_final.md](results_final.md).
+
+1. **LoopMap maps each player's whole clip.** One long piece per player means nine joins per round instead of 30 to 40, and more frame pairs for each join. These maps are cut where a player would have to jump: without a cut there is no seam at which the check could see a jump. Because cutting did not help on round 8, the run also tried cutting and refusing one at a time.
 2. **All joins are adjusted together** (`merge --settle`). Until now the joins were made one after the other, so small errors added up. Every piece is cut into parts of about 20 s, each part gets its own Sim(3), and all links are used at once. This is pose graph optimization, as in [VGGT-Long](https://arxiv.org/abs/2507.16443).
 3. **The joins vote** (`merge --vote`). If clearly more of the other links fit without a join, it is taken out. The idea is close to [PCM](https://par.nsf.gov/biblio/10354834) (pairwise consistency maximization) from multi-robot SLAM. It also sees wrong joins that make nobody jump.
 4. **The last refinement holds every camera only loosely** (`refine --prior 0.1`). After the merge a player can still be a metre or two off. With a tight hold (0.01) the matches pull the path to the right place and the hold pulls it back, so it becomes wavy. Without any hold, frames with few matches fly away.
 
 ### Tests with made-up data
 
-The new steps have not seen the real clips yet. These tests show that the programs work and which settings make sense, not how good the real maps will be.
+These tests were made before the final run. They showed that the programs work and which settings make sense, not how good the real maps would be. For the real clips see [results_final.md](results_final.md).
 
 **The merge alone:** pieces cut from the true paths, bent a little, with made-up links and wrong joins. Adjusting all joins together brought the ATE from 2.64 m to 0.79 m on round 4 and from 2.79 m to 0.99 m on round 8. In five cases with several wrong joins each, the vote brought it from 23–30 m to 0.4–0.5 m four times, and from 30 m to 21 m once.
 
@@ -117,4 +122,4 @@ The new steps have not seen the real clips yet. These tests show that the progra
 - Adjusting all joins together helped where the maps are tied in many places, as with both rounds. For a single round it changed little.
 - The refinement brought the most, if the hold was loose.
 
-The final run makes the merge with and without each step, 40 times each, so it shows what they bring on the real clips.
+The final run made the merge with and without each step, 40 times each. On the real clips, adjusting all joins together brought the most ([results_final.md](results_final.md#what-each-step-brings)).

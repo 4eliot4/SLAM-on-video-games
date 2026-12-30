@@ -1,0 +1,1 @@
+NVIDIA RTX A6000, 44 of 45 GB free; 8 processor cores, 42 GB of memory

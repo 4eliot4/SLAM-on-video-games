@@ -1,0 +1,9 @@
+== solo_sift_r07_T_devil110: 1 clips, 431 frames, 7 models
+  main model: 1 of 1 players merged (at least 10 frames each), 265 of 431 frames registered (61 %; clean frames 42 %, other frames 92 %), ATE 53.0 units = 1.35 m, 32922 points
+    r07_T_devil110: 265 of 431 frames, 10.0-80.2 s, ATE 53.0 units (0.69 % of 7735), median 7.0, alone 53.0, rotation 0.6 deg
+  other model: 51 frames, players r07_T_devil110 51, ATE 2.4
+  other model: 29 frames, players r07_T_devil110 29, ATE 3.3
+  other model: 27 frames, players r07_T_devil110 27, ATE 3.1
+  other model: 17 frames, players r07_T_devil110 17, ATE 2.9
+  other model: 16 frames, players r07_T_devil110 16, ATE 3.3
+  ... and 1 smaller models

@@ -1,8 +1,8 @@
 # Fourth overnight run, 20 December 2026: fixes for the merge, and both rounds in one map
 
-The fourth run tested fixes for what night 3 found ([results_night3.md](results_night3.md)). It used night 3's frames, match databases and solo maps, so no features were computed again. The clips are the same 20: rounds 4 and 8 of match m01, ten players each (`r03` and `r07` in file and run names).
+The fourth run tested fixes for what night 3 found ([results_night3.md](results_night3.md)). It used night 3's frames, match databases and solo maps, so no features were computed again. The clips are the same 20: rounds 4 and 8 of match m01, ten players each (`r03` and `r07` in file and run names). The final run of 29 December has better maps: [results_final.md](results_final.md).
 
-**The best map so far holds both rounds.** It uses new sequential solo maps, each player mapped from frame pairs at most 2.1 s apart, and one bundle adjustment. All 20 players of both rounds are in one map with an ATE of 1.86 m, and 90 % of the frames are placed. Its median error per player is 0.29 % of the path, against 4.40–4.70 % for DPV-SLAM's three runs. It is lower than DPV-SLAM's median run on 19 of 20 clips.
+**The best map of this run holds both rounds.** It uses new sequential solo maps, each player mapped from frame pairs at most 2.1 s apart, and one bundle adjustment. All 20 players of both rounds are in one map with an ATE of 1.86 m, and 90 % of the frames are placed. Its median error per player is 0.29 % of the path, against 4.40–4.70 % for DPV-SLAM's three runs. It is lower than DPV-SLAM's median run on 19 of 20 clips.
 
 **The same pieces merged one round at a time fail:** 22.5 m on round 8 and 19.0 m on round 4. In each round, one join turned a player by 180° between two places that look alike. Both of its pieces were accurate, and the join was accepted on strong support alone. Over all 12 merges, joins between two accurate pieces were wrong 6 times in 257. Those confirmed by a second pair of pieces turned a piece by 6.4° at most.
 
@@ -57,7 +57,7 @@ The numbers are read as in night 3 ([How to read the numbers](results_night3.md)
 
 *True paths (lines) and the cameras of the main map (dots), after the map's alignment, in game units. Top: ours with the sequential SIFT pieces, on both rounds (refined) and on round 8 alone. Bottom: all players in one incremental SfM with SIFT and the strict filter, on rounds 8 and 4.*
 
-- **Both rounds in one map is the best map so far.** Every player is within 0.11–1.13 % of their path, all in one alignment. The round-4 players that night 3's merge misplaced are now right: ESCO goes from 7.76 to 0.34 %, ALL GANJA MAN from 1.81 to 0.57 %. The worst are logga- in round 4 (1.13 %) and berty in round 8 (1.11 %).
+- **Both rounds in one map is the best map up to this run.** Every player is within 0.11–1.13 % of their path, all in one alignment. The round-4 players that night 3's merge misplaced are now right: ESCO goes from 7.76 to 0.34 %, ALL GANJA MAN from 1.81 to 0.57 %. The worst are logga- in round 4 (1.13 %) and berty in round 8 (1.11 %).
 - **One round at a time, the same pieces fail,** each because of one wrong join (see [The joins](#the-joins)).
   - In round 8, DEVIL 110 at 84–97 s and f0rz1k at 2–46 s share 111 verified frame pairs from 29 moments, and the join turns f0rz1k by 180°. Night 3's analysis had found this candidate; night 3's merge did not need it.
   - In round 4, ESCO at 23–30 s joins DEVIL 110 at 98–111 s on 36 frame pairs from 5 moments, turned by 180°. That main map then holds 8 of the 10 players and 37 % of the frames.
@@ -147,7 +147,7 @@ From `checks/folds_seq.txt` and the solo maps in `REPORT.txt`:
   - `merge_seqsift_r07` join 28: 111 of 113 frame pairs, 29 moments;
   - `merge_seqsift_r03` join 31: 36 of 38 frame pairs, 5 moments.
 
-  The other four are small. Each joins a piece of Уругвай's own round-4 path (15–28 frames) to his 93-frame piece. They turn it by 1.6–3.3°, but shift it by 1.4–1.9 times the small piece's size. In the map of both rounds those stretches are about 0.8 m off at the median.
+  The other four are small. Each joins a piece of Уругвай's own round-4 path (15–28 frames) to the same player's 93-frame piece. They turn it by 1.6–3.3°, but shift it by 1.4–1.9 times the small piece's size. In the map of both rounds those stretches are about 0.8 m off at the median.
 - **Witnessed joins between accurate pieces stay close:** they turned a piece by 6.4° at most. Strong joins alone between accurate pieces reached 180°.
 - **A join with a distorted piece is wrong about half the time,** whatever the rule (52 of 96 witnessed, 36 of 61 strong alone). No join rule can repair a piece that is wrong in itself.
 - **So support alone is not enough, and a witness is a better guard.** The sequential pieces are smaller, so a merge needs more joins, and each join is a new chance to match two look-alike places. Next, every strong join needs a consistency check: no player may jump, and joins around a cycle must agree, as in PCM for multi-robot SLAM.
@@ -164,7 +164,7 @@ Each cell gives the map's ATE and its frames placed, per round. The per-player c
 | Naive: 3 from 2 | 9.91 m, 88 % | 9.58 m, 95 % | 1.33 (90) | 22.49 m, 87 % | 26.50 m, 93 % | 10.39 (88) |
 
 - **Witnesses only joins nothing.** A witness confirms a join, so the first join of every map needs strong support on its own.
-- **The looser rule costs nothing on night 3's pieces.** It gives the same round-8 map. On round 4 it places more frames (84 → 94 %; Уругвай from 33 to 97 % of his clip), with a slightly lower error (6.57 → 6.22 m). It is a candidate for the final rule.
+- **The looser rule costs nothing on night 3's pieces.** It gives the same round-8 map. On round 4 it places more frames (84 → 94 %; Уругвай from 33 to 97 % of the clip), with a slightly lower error (6.57 → 6.22 m). It is a candidate for the final rule.
 - **The naive rule breaks round 8** (0.80 → 9.91 m), as night 3 found with ALIKED.
 - **No rule saves the sequential pieces one round at a time.** The 180° joins have strong support, so every rule that accepts strong support makes them.
 

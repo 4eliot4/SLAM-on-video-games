@@ -1,0 +1,4 @@
+clip,window,t0,t1,frames,without_matches,points,ate_given_m,ate_saved_m,rot_given_deg,rot_saved_deg
+r07_CT_esco,0,2.2500,22.0000,80,0,13529,0.2035,0.1454,0.7389,0.3906
+r07_CT_esco,1,15.2500,35.0000,80,0,9249,0.0401,0.0396,1.4423,1.4973
+r07_CT_esco,2,28.5000,48.2500,80,0,14051,0.0630,0.0592,0.4787,0.6481

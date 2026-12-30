@@ -1,0 +1,5 @@
+clip,window,t0,t1,frames,without_matches,points,ate_given_m,ate_saved_m,rot_given_deg,rot_saved_deg
+r03_CT_uvuvwevwe,0,19.2500,39.0000,80,0,13776,0.1900,0.1891,0.4796,0.4709
+r03_CT_uvuvwevwe,1,33.0000,52.7500,80,1,6583,1.0326,1.0183,5.9829,5.2155
+r03_CT_uvuvwevwe,2,47.0000,66.7500,80,3,9173,0.1373,0.1200,1.1916,1.1925
+r03_CT_uvuvwevwe,3,60.7500,80.5000,80,0,11939,0.0622,0.0638,0.8809,0.8537

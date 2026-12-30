@@ -1,0 +1,3 @@
+== solo_loopclip_r07_T_devil110: 1 clips, 431 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 429 of 431 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 46.9 units = 1.19 m, 54919 points
+    r07_T_devil110: 429 of 431 frames, 2.2-109.8 s, ATE 46.9 units (0.33 % of 14389), median 22.2, alone 46.9, rotation 1.5 deg

@@ -2,14 +2,16 @@
 
 This is the last run for the report. It makes one map of all ten players for round 8 and one for round 4, scores both maps against the replay, and draws the 3D maps and pictures. After that it makes one map of both rounds together and the comparisons that show what each part of the method changes.
 
+**We ran it on 29 December 2026.** The maps are 0.16 m (round 8) and 0.25 m (round 4) off: [docs/results_final.md](../docs/results_final.md). This page shows how to make them again.
+
 It works by itself on a Linux machine with an NVIDIA GPU. You set it up with one command, start it with one command, and copy the results back.
 
-**Not run on such a machine yet (29 December 2026).** The whole chain was tested only with made-up pictures and a stand-in for LoopMap. That is why it first tries every program for a few minutes on 20 seconds of three players. If something does not fit, it stops there and says so.
+It first tries every program for a few minutes on 20 seconds of three players. If something does not fit on your machine, it stops there and says so.
 
 ## What it needs
 
-- **An NVIDIA GPU with 24 GB.** With 48 GB (for example an A40), LoopMap can also take all ten players of a round at once, which is one of the comparisons. With less than 20 GB free, LoopMap runs in its slower low-memory mode.
-- **Processor and memory:** 8 cores or more and 32 GB or more. Most of the time goes into steps that use only the processor, so more cores make it faster.
+- **An NVIDIA GPU with 24 GB.** We used an RTX A6000 with 48 GB. The final maps need 16.9 GiB of it. Only one comparison, LoopMap on all ten players of a round at once, needs 38 GiB. With less than 20 GB free, LoopMap runs in its slower low-memory mode.
+- **Processor and memory:** 8 cores or more and 32 GB or more. Most of the time goes into steps that use only the processor, so more cores make it faster. For LoopMap on all ten players at once, 42 GB were not enough: that step was stopped twice, and the run went on without it (see [below](#if-something-goes-wrong)).
 - **Disk:** about 25 GB.
 - **`loopmap_frames.tar`** (371 MB): our 5,508 pictures. They are too big for GitHub, so they are on the team's shared drive.
 - **LoopMap's weights**, `model.safetensors` (4.3 GB). If they are in `/workspace/vamr/weights/loopmap/`, the setup finds them.
@@ -59,12 +61,13 @@ Check: there is a line `the short test worked; now the whole run`. If there is a
 /workspace/final_run/maps_and_depth.tar
 ```
 
-**How long it takes:** the first results after about 2 to 4 hours and everything after a night. This is an estimate from the times of our earlier runs on a laptop.
+**How long it takes:** with 8 cores and an RTX A6000, the two maps were ready after 77 minutes, the first results with their pictures after 88 minutes, and everything after 6 hours and 51 minutes.
 
 ## If something goes wrong
 
 - **The run or the machine stopped:** run `setup.sh`, then `start.sh`. Both continue where they were.
 - **One step failed:** the run tries it once more and then goes on with the others. `logs/<step>.log` shows why. To do only that step again: `bash /workspace/final_run/start.sh <step>`.
+- **`loop_rounds` was killed:** the computer's memory was full. The final maps do not need this step. In our run it then worked in a version that keeps only the cameras; that version is not in the repository yet.
 - **It should use less of the machine:** `CORES=8 GPU=1 bash /workspace/final_run/start.sh` limits the processor cores and chooses the GPU.
 - **It should stop:** `pkill -f /workspace/final_run/code/`
 

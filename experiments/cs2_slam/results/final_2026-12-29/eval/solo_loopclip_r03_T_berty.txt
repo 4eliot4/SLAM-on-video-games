@@ -1,0 +1,3 @@
+== solo_loopclip_r03_T_berty: 1 clips, 297 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 297 of 297 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 4.6 units = 0.12 m, 67696 points
+    r03_T_berty: 297 of 297 frames, 19.2-93.2 s, ATE 4.6 units (0.05 % of 8702), median 2.5, alone 4.6, rotation 0.2 deg

@@ -1,0 +1,810 @@
+29 Dec 12:36 start: NVIDIA RTX A6000, 44 of 45 GB free; 8 processor cores, 42 GB of memory
+29 Dec 12:38 ok test_loop, 1.6 min (1 of 1)
+29 Dec 12:38       r07_T_devil110 window 0: 80 frames, ok, 24 s, 4.8 GiB of GPU memory
+29 Dec 12:38       r07_T_logga window 0: 80 frames, ok, 24 s, 4.8 GiB of GPU memory
+29 Dec 12:38       done: 3 windows, 0 failed
+29 Dec 12:38 ok test_retrieval, 0.2 min (1 of 13)
+29 Dec 12:38       96%|█████████▋| 319M/330M [00:01<00:00, 167MB/s]
+29 Dec 12:38       100%|██████████| 330M/330M [00:02<00:00, 169MB/s]
+29 Dec 12:38       Wrote retr.npz: 240 descriptors from dinov2_vitb14 on cuda in 5 s
+29 Dec 12:38 ok test_pairs, 0.0 min (2 of 13)
+29 Dec 12:38       Wrote pairs.txt: 3978 pairs of 240 frames in 3 clips: 1371 neighbours in time, 1979 with other players of the same round, 0 with the other round, 628 with the same player later or earlier
+29 Dec 12:39 ok test_sift, 0.7 min (3 of 13)
+29 Dec 12:39       SIFT: 240 frames, 700503 keypoints, 3978 pairs matched, 3978 verified; features 21 s, matching 21 s
+29 Dec 12:39 ok test_filter, 0.0 min (4 of 13)
+29 Dec 12:39       /workspace/final_run/fast/test.db: 102 weak long-range pairs switched off (0 were off before); verified pairs kept: 1179 near in time, 57 same player later or earlier (>= 80 matches), 56 two players (>= 30)
+29 Dec 12:39 ok test_posed, 0.2 min (5 of 13)
+29 Dec 12:39       r07_T_devil110 window 0: 2.2-22.0 s, 80 frames (0 without matches), 7123 points, ATE 0.462 m as given, 0.423 m as saved, rotation 2.44 and 1.07 deg
+29 Dec 12:39       r07_T_logga window 0: 2.2-22.0 s, 80 frames (0 without matches), 15607 points, ATE 0.080 m as given, 0.078 m as saved, rotation 0.37 and 0.30 deg
+29 Dec 12:39       == posed: 3 windows of 3 clips, median ATE 0.462 m as given, 0.423 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 12:39 ok test_map, 0.1 min (6 of 13)
+29 Dec 12:39       I20261229 12:39:33.298231 128947051593856 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 12:39       I20261229 12:39:33.298408 128947051593856 timer.cc:90] Elapsed time: 0.091 [minutes]
+29 Dec 12:39       incremental mapping of 80 frames from 1 clips: 2 models [63, 15], 0.1 min
+29 Dec 12:39 ok test_merge, 0.1 min (7 of 13)
+29 Dec 12:39       2 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 61/61/61 %, wrong 0/0/0 %, ATE of the largest map 0.5/0.5/0.5 m, under 3 m in 100 % of the repeats
+29 Dec 12:39       == final: 3 clips, 240 frames, 2 models
+29 Dec 12:39       main model: 2 of 3 players merged (at least 10 frames each), 160 of 240 frames registered (67 %; clean frames 66 %, other frames 68 %), ATE 19.8 units = 0.50 m, 23704 points
+29 Dec 12:40 ok test_refine, 0.4 min (8 of 13)
+29 Dec 12:40       == refined: 3 clips, 240 frames, 2 models
+29 Dec 12:40       main model: 2 of 3 players merged (at least 10 frames each), 160 of 240 frames registered (67 %; clean frames 66 %, other frames 68 %), ATE 16.0 units = 0.41 m, 24694 points
+29 Dec 12:40 ok test_fuse, 0.2 min (9 of 13)
+29 Dec 12:40       3D map: 239277 points from 130 frames of 2 clips (37 taken out because more frames look through them than see them), 5 cm apart; map ATE 0.41 m; the size of a player's own map differs along the clip by 0.1 % (median) -> figures/map.npz, fig
+29 Dec 12:40 ok test_steps, 0.0 min (10 of 13)
+29 Dec 12:40       drew figures/steps.png: Joined 0.50 m; Refined 0.41 m
+29 Dec 12:40 ok test_viewer, 0.1 min (11 of 13)
+29 Dec 12:40       viewer with 178945 points and 2 paths, 2 MB -> figures/map.html
+29 Dec 12:40 ok test_movie, 0.1 min (12 of 13)
+29 Dec 12:40       movie of 20 s at 4 x speed -> figures/map.mp4
+29 Dec 12:41 ok test_draw, 1.5 min (13 of 13)
+29 Dec 12:41       drew figures/map_above.jpg, _above_truth.jpg, _above_empty.jpg and 4 3D views; ATE 0.41 m, 160 of 240 frames
+29 Dec 12:41 the short test worked; now the whole run
+29 Dec 12:42 ok retrieval, 1.1 min (1 of 226)
+29 Dec 12:42       /workspace/final_run/cache/torch/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+29 Dec 12:42       warnings.warn("xFormers is not available (Block)")
+29 Dec 12:42       Wrote retr.npz: 5508 descriptors from dinov2_vitb14 on cuda in 60 s
+29 Dec 12:42 ok pairs, 0.0 min (2 of 226)
+29 Dec 12:42       Wrote pairs.txt: 116503 pairs of 5508 frames in 20 clips: 32588 neighbours in time, 45640 with other players of the same round, 24067 with the other round, 14208 with the same player later or earlier
+29 Dec 13:08 ok sift, 25.8 min (3 of 226)
+29 Dec 13:08       SIFT: 5508 frames, 17558059 keypoints, 116503 pairs matched, 116503 verified; features 601 s, matching 932 s
+29 Dec 13:08 ok filter, 0.0 min (4 of 226)
+29 Dec 13:08       fast/sift.db: 8353 weak long-range pairs switched off (0 were off before); verified pairs kept: 28237 near in time, 5501 same player later or earlier (>= 80 matches), 29340 two players (>= 30)
+29 Dec 13:08 ok seq_db, 0.1 min (5 of 226)
+29 Dec 13:08       fast/seq.db: 13854 weak long-range pairs switched off (8353 were off before); verified pairs kept: 28237 near in time, 0 same player later or earlier (>= 1000000000 matches), 29340 two players (>= 30)
+29 Dec 13:10 ok model_seqsift_r07_T_devil110, 1.8 min (6 of 226)
+29 Dec 13:10       I20261229 13:10:37.731709 125753597980800 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 13:10       I20261229 13:10:37.732917 125753597980800 timer.cc:90] Elapsed time: 1.828 [minutes]
+29 Dec 13:10       incremental mapping of 431 frames from 1 clips: 10 models [155, 51, 47, 31, 29, 27, 27, 25] ..., 1.8 min
+29 Dec 13:10 ok model_sift_r07_T_devil110, 2.3 min (7 of 226)
+29 Dec 13:10       I20261229 13:10:58.351176 136308102811776 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 13:10       I20261229 13:10:58.351830 136308102811776 timer.cc:90] Elapsed time: 2.229 [minutes]
+29 Dec 13:10       incremental mapping of 431 frames from 1 clips: 7 models [265, 51, 29, 27, 17, 16, 13], 2.2 min
+29 Dec 13:12 ok model_seqsift_r07_T_berty, 1.6 min (8 of 226)
+29 Dec 13:12       I20261229 13:12:10.999568 135853476454528 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 13:12       I20261229 13:12:11.000876 135853476454528 timer.cc:90] Elapsed time: 1.538 [minutes]
+29 Dec 13:12       incremental mapping of 423 frames from 1 clips: 10 models [98, 94, 87, 52, 32, 32, 27, 27] ..., 1.5 min
+29 Dec 13:12 ok model_seqsift_r07_T_f0rz1k, 1.5 min (9 of 226)
+29 Dec 13:12       I20261229 13:12:29.551484 130453596233856 incremental_pipeline.cc:826] Keeping successful reconstruction
+29 Dec 13:12       I20261229 13:12:29.618930 130453596233856 timer.cc:90] Elapsed time: 1.497 [minutes]
+29 Dec 13:12       incremental mapping of 219 frames from 1 clips: 3 models [174, 24, 22], 1.5 min
+29 Dec 13:14 ok loop_clips, 31.3 min (10 of 226)
+29 Dec 13:14       r07_T_logga window 0: 431 frames, ok, 247 s, 16.9 GiB of GPU memory
+29 Dec 13:14       r07_T_urugvay window 0: 431 frames, ok, 70 s, 16.9 GiB of GPU memory
+29 Dec 13:14       done: 20 windows, 0 failed
+29 Dec 13:14 ok model_seqsift_r07_T_logga, 2.7 min (11 of 226)
+29 Dec 13:14       I20261229 13:14:55.310281 129554826268800 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 13:14       I20261229 13:14:55.311029 129554826268800 timer.cc:90] Elapsed time: 2.714 [minutes]
+29 Dec 13:14       incremental mapping of 431 frames from 1 clips: 6 models [136, 105, 61, 48, 42, 40], 2.7 min
+29 Dec 13:15 ok posed_loopclip_r07_T_devil110, 0.4 min (12 of 226)
+29 Dec 13:15       r07_T_devil110 window 0: 2.2-109.8 s, 431 frames (2 without matches), 54919 points, ATE 1.195 m as given, 1.192 m as saved, rotation 1.36 and 1.48 deg
+29 Dec 13:15       == posed_loopclip_r07_T_devil110: 1 windows of 1 clips, median ATE 1.195 m as given, 1.192 m as saved; over 1 m: 1 as given, 1 as saved
+29 Dec 13:15 ok model_seqsift_r07_T_urugvay, 3.1 min (13 of 226)
+29 Dec 13:15       I20261229 13:15:37.456997 130700836315264 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 13:15       I20261229 13:15:37.457726 130700836315264 timer.cc:90] Elapsed time: 3.107 [minutes]
+29 Dec 13:15       incremental mapping of 431 frames from 1 clips: 6 models [211, 124, 28, 21, 15, 15], 3.1 min
+29 Dec 13:15 ok posed_loopclip_r07_T_berty, 0.6 min (14 of 226)
+29 Dec 13:15       r07_T_berty window 0: 2.2-109.8 s, 423 frames (0 without matches), 51756 points, ATE 0.362 m as given, 0.336 m as saved, rotation 0.74 and 0.42 deg
+29 Dec 13:15       == posed_loopclip_r07_T_berty: 1 windows of 1 clips, median ATE 0.362 m as given, 0.336 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:16 ok posed_loopclip_r07_T_f0rz1k, 0.9 min (15 of 226)
+29 Dec 13:16       r07_T_f0rz1k window 0: 2.2-56.8 s, 219 frames (0 without matches), 35517 points, ATE 0.115 m as given, 0.107 m as saved, rotation 0.17 and 0.12 deg
+29 Dec 13:16       == posed_loopclip_r07_T_f0rz1k: 1 windows of 1 clips, median ATE 0.115 m as given, 0.107 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:16 ok posed_loopclip_r07_T_logga, 0.9 min (16 of 226)
+29 Dec 13:16       r07_T_logga window 0: 2.2-109.8 s, 431 frames (0 without matches), 57575 points, ATE 0.261 m as given, 0.242 m as saved, rotation 0.52 and 0.39 deg
+29 Dec 13:16       == posed_loopclip_r07_T_logga: 1 windows of 1 clips, median ATE 0.261 m as given, 0.242 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:16 ok posed_loopclip_r07_CT_allganja, 0.1 min (17 of 226)
+29 Dec 13:16       r07_CT_allganja window 0: 2.2-42.8 s, 76 frames (0 without matches), 8836 points, ATE 0.086 m as given, 0.084 m as saved, rotation 0.33 and 0.36 deg
+29 Dec 13:16       == posed_loopclip_r07_CT_allganja: 1 windows of 1 clips, median ATE 0.086 m as given, 0.084 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:17 ok posed_loopclip_r07_CT_esco, 0.5 min (18 of 226)
+29 Dec 13:17       r07_CT_esco window 0: 2.2-48.2 s, 185 frames (0 without matches), 27995 points, ATE 0.073 m as given, 0.070 m as saved, rotation 0.34 and 0.20 deg
+29 Dec 13:17       == posed_loopclip_r07_CT_esco: 1 windows of 1 clips, median ATE 0.073 m as given, 0.070 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:17 ok posed_loopclip_r07_T_urugvay, 0.8 min (19 of 226)
+29 Dec 13:17       r07_T_urugvay window 0: 2.2-109.8 s, 431 frames (0 without matches), 73438 points, ATE 0.248 m as given, 0.241 m as saved, rotation 0.34 and 0.28 deg
+29 Dec 13:17       == posed_loopclip_r07_T_urugvay: 1 windows of 1 clips, median ATE 0.248 m as given, 0.241 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:17 ok posed_loopclip_r07_CT_escq, 0.1 min (20 of 226)
+29 Dec 13:17       r07_CT_escq window 0: 2.2-54.2 s, 132 frames (0 without matches), 20727 points, ATE 0.484 m as given, 0.365 m as saved, rotation 1.72 and 1.04 deg
+29 Dec 13:17       == posed_loopclip_r07_CT_escq: 1 windows of 1 clips, median ATE 0.484 m as given, 0.365 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:18 ok posed_loopclip_r07_CT_vovchik, 0.8 min (21 of 226)
+29 Dec 13:18       r07_CT_vovchik window 0: 2.2-37.8 s, 143 frames (0 without matches), 15499 points, ATE 0.092 m as given, 0.087 m as saved, rotation 0.29 and 0.29 deg
+29 Dec 13:18       == posed_loopclip_r07_CT_vovchik: 1 windows of 1 clips, median ATE 0.092 m as given, 0.087 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:18 ok posed_loopclip_r07_CT_uvuvwevwe, 1.0 min (22 of 226)
+29 Dec 13:18       r07_CT_uvuvwevwe window 0: 2.2-109.5 s, 430 frames (0 without matches), 87351 points, ATE 0.136 m as given, 0.123 m as saved, rotation 0.31 and 0.28 deg
+29 Dec 13:18       == posed_loopclip_r07_CT_uvuvwevwe: 1 windows of 1 clips, median ATE 0.136 m as given, 0.123 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:19 ok posed_loopclip_r03_T_devil110, 0.7 min (23 of 226)
+29 Dec 13:19       r03_T_devil110 window 0: 19.2-111.0 s, 368 frames (0 without matches), 76416 points, ATE 0.257 m as given, 0.249 m as saved, rotation 0.33 and 0.28 deg
+29 Dec 13:19       == posed_loopclip_r03_T_devil110: 1 windows of 1 clips, median ATE 0.257 m as given, 0.249 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:19 ok posed_loopclip_r03_T_f0rz1k, 0.1 min (24 of 226)
+29 Dec 13:19       r03_T_f0rz1k window 0: 19.2-30.2 s, 45 frames (0 without matches), 5807 points, ATE 0.107 m as given, 0.102 m as saved, rotation 0.38 and 0.37 deg
+29 Dec 13:19       == posed_loopclip_r03_T_f0rz1k: 1 windows of 1 clips, median ATE 0.107 m as given, 0.102 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:19 ok posed_loopclip_r03_T_berty, 0.9 min (25 of 226)
+29 Dec 13:19       r03_T_berty window 0: 19.2-93.2 s, 297 frames (0 without matches), 67696 points, ATE 0.121 m as given, 0.116 m as saved, rotation 0.19 and 0.18 deg
+29 Dec 13:19       == posed_loopclip_r03_T_berty: 1 windows of 1 clips, median ATE 0.121 m as given, 0.116 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:19 ok posed_loopclip_r03_T_logga, 0.5 min (26 of 226)
+29 Dec 13:19       r03_T_logga window 0: 19.2-111.0 s, 368 frames (18 without matches), 67108 points, ATE 0.917 m as given, 0.479 m as saved, rotation 0.89 and 0.57 deg
+29 Dec 13:19       == posed_loopclip_r03_T_logga: 1 windows of 1 clips, median ATE 0.917 m as given, 0.479 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:19 ok posed_loopclip_r03_T_urugvay, 0.4 min (27 of 226)
+29 Dec 13:19       r03_T_urugvay window 0: 19.2-111.0 s, 368 frames (9 without matches), 49205 points, ATE 0.424 m as given, 0.287 m as saved, rotation 0.76 and 0.70 deg
+29 Dec 13:19       == posed_loopclip_r03_T_urugvay: 1 windows of 1 clips, median ATE 0.424 m as given, 0.287 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:19 ok posed_loopclip_r03_CT_allganja, 0.3 min (28 of 226)
+29 Dec 13:19       r03_CT_allganja window 0: 19.2-45.5 s, 106 frames (0 without matches), 20428 points, ATE 0.712 m as given, 0.689 m as saved, rotation 3.46 and 2.43 deg
+29 Dec 13:19       == posed_loopclip_r03_CT_allganja: 1 windows of 1 clips, median ATE 0.712 m as given, 0.689 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:20 ok posed_loopclip_r03_CT_uvuvwevwe, 0.2 min (29 of 226)
+29 Dec 13:20       r03_CT_uvuvwevwe window 0: 19.2-80.5 s, 246 frames (4 without matches), 31342 points, ATE 0.182 m as given, 0.173 m as saved, rotation 0.40 and 0.62 deg
+29 Dec 13:20       == posed_loopclip_r03_CT_uvuvwevwe: 1 windows of 1 clips, median ATE 0.182 m as given, 0.173 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:20 ok posed_loopclip_r03_CT_escq, 0.6 min (30 of 226)
+29 Dec 13:20       r03_CT_escq window 0: 19.2-56.0 s, 148 frames (1 without matches), 27019 points, ATE 0.121 m as given, 0.116 m as saved, rotation 0.34 and 0.28 deg
+29 Dec 13:20       == posed_loopclip_r03_CT_escq: 1 windows of 1 clips, median ATE 0.121 m as given, 0.116 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:20 ok solo_loopclip_r07_T_devil110, 0.0 min (31 of 226)
+29 Dec 13:20       == solo_loopclip_r07_T_devil110: 1 clips, 431 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 429 of 431 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 46.9 units = 1.19 m, 54919 points
+29 Dec 13:20 ok solo_loopclip_r07_T_berty, 0.0 min (32 of 226)
+29 Dec 13:20       == solo_loopclip_r07_T_berty: 1 clips, 423 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 423 of 423 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 13.2 units = 0.34 m, 51756 points
+29 Dec 13:20 ok posed_loopclip_r03_CT_esco, 1.2 min (33 of 226)
+29 Dec 13:20       r03_CT_esco window 0: 19.2-93.5 s, 298 frames (0 without matches), 50354 points, ATE 0.072 m as given, 0.066 m as saved, rotation 0.16 and 0.14 deg
+29 Dec 13:20       == posed_loopclip_r03_CT_esco: 1 windows of 1 clips, median ATE 0.072 m as given, 0.066 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:20 ok solo_loopclip_r07_T_f0rz1k, 0.0 min (34 of 226)
+29 Dec 13:20       == solo_loopclip_r07_T_f0rz1k: 1 clips, 219 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 219 of 219 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 4.2 units = 0.11 m, 35517 points
+29 Dec 13:20 ok solo_loopclip_r07_CT_allganja, 0.0 min (35 of 226)
+29 Dec 13:20       == solo_loopclip_r07_CT_allganja: 1 clips, 76 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 76 of 76 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 3.3 units = 0.08 m, 8836 points
+29 Dec 13:20 ok solo_loopclip_r07_CT_esco, 0.0 min (36 of 226)
+29 Dec 13:20       == solo_loopclip_r07_CT_esco: 1 clips, 185 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 185 of 185 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 2.8 units = 0.07 m, 27995 points
+29 Dec 13:20 ok solo_loopclip_r07_T_logga, 0.0 min (37 of 226)
+29 Dec 13:20       == solo_loopclip_r07_T_logga: 1 clips, 431 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 431 of 431 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 9.5 units = 0.24 m, 57575 points
+29 Dec 13:20 ok solo_loopclip_r07_T_urugvay, 0.0 min (38 of 226)
+29 Dec 13:20       == solo_loopclip_r07_T_urugvay: 1 clips, 431 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 431 of 431 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 9.5 units = 0.24 m, 73438 points
+29 Dec 13:20 ok solo_loopclip_r07_CT_escq, 0.0 min (39 of 226)
+29 Dec 13:20       == solo_loopclip_r07_CT_escq: 1 clips, 132 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 132 of 132 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 14.4 units = 0.37 m, 20727 points
+29 Dec 13:20 ok solo_loopclip_r07_CT_vovchik, 0.0 min (40 of 226)
+29 Dec 13:20       == solo_loopclip_r07_CT_vovchik: 1 clips, 143 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 143 of 143 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 3.4 units = 0.09 m, 15499 points
+29 Dec 13:20 ok solo_loopclip_r07_CT_uvuvwevwe, 0.0 min (41 of 226)
+29 Dec 13:20       == solo_loopclip_r07_CT_uvuvwevwe: 1 clips, 430 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 430 of 430 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 4.8 units = 0.12 m, 87351 points
+29 Dec 13:20 ok solo_loopclip_r03_T_devil110, 0.0 min (42 of 226)
+29 Dec 13:20       == solo_loopclip_r03_T_devil110: 1 clips, 368 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 368 of 368 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 9.8 units = 0.25 m, 76416 points
+29 Dec 13:20 ok solo_loopclip_r03_T_f0rz1k, 0.0 min (43 of 226)
+29 Dec 13:20       == solo_loopclip_r03_T_f0rz1k: 1 clips, 45 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 45 of 45 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 4.0 units = 0.10 m, 5807 points
+29 Dec 13:20 ok solo_loopclip_r03_T_berty, 0.0 min (44 of 226)
+29 Dec 13:20       == solo_loopclip_r03_T_berty: 1 clips, 297 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 297 of 297 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 4.6 units = 0.12 m, 67696 points
+29 Dec 13:20 ok solo_loopclip_r03_T_logga, 0.0 min (45 of 226)
+29 Dec 13:20       == solo_loopclip_r03_T_logga: 1 clips, 368 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 350 of 368 frames registered (95 %; clean frames 100 %, other frames 85 %), ATE 18.9 units = 0.48 m, 67108 points
+29 Dec 13:20 ok solo_loopclip_r03_T_urugvay, 0.0 min (46 of 226)
+29 Dec 13:20       == solo_loopclip_r03_T_urugvay: 1 clips, 368 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 359 of 368 frames registered (98 %; clean frames 100 %, other frames 95 %), ATE 11.3 units = 0.29 m, 49205 points
+29 Dec 13:20 ok solo_loopclip_r03_CT_allganja, 0.0 min (47 of 226)
+29 Dec 13:20       == solo_loopclip_r03_CT_allganja: 1 clips, 106 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 106 of 106 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 27.1 units = 0.69 m, 20428 points
+29 Dec 13:20 ok solo_loopclip_r03_CT_esco, 0.0 min (48 of 226)
+29 Dec 13:20       == solo_loopclip_r03_CT_esco: 1 clips, 298 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 298 of 298 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 2.6 units = 0.07 m, 50354 points
+29 Dec 13:20 ok solo_loopclip_r03_CT_uvuvwevwe, 0.0 min (49 of 226)
+29 Dec 13:20       == solo_loopclip_r03_CT_uvuvwevwe: 1 clips, 246 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 242 of 246 frames registered (98 %; clean frames 100 %, other frames 98 %), ATE 6.8 units = 0.17 m, 31342 points
+29 Dec 13:20 ok solo_loopclip_r03_CT_escq, 0.0 min (50 of 226)
+29 Dec 13:20       == solo_loopclip_r03_CT_escq: 1 clips, 148 frames, 1 models
+29 Dec 13:20       main model: 1 of 1 players merged (at least 10 frames each), 147 of 148 frames registered (99 %; clean frames 100 %, other frames 99 %), ATE 4.6 units = 0.12 m, 27019 points
+29 Dec 13:21 ok posed_loopclip_r03_CT_vovchik, 1.2 min (51 of 226)
+29 Dec 13:21       r03_CT_vovchik window 0: 19.2-109.8 s, 363 frames (0 without matches), 57586 points, ATE 0.179 m as given, 0.171 m as saved, rotation 0.28 and 0.25 deg
+29 Dec 13:21       == posed_loopclip_r03_CT_vovchik: 1 windows of 1 clips, median ATE 0.179 m as given, 0.171 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 13:21 ok solo_loopclip_r03_CT_vovchik, 0.0 min (52 of 226)
+29 Dec 13:21       == solo_loopclip_r03_CT_vovchik: 1 clips, 363 frames, 1 models
+29 Dec 13:21       main model: 1 of 1 players merged (at least 10 frames each), 363 of 363 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 6.8 units = 0.17 m, 57586 points
+29 Dec 13:23 ok v1_loopclip_r07, 2.2 min (53 of 226)
+29 Dec 13:23       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 61/70/87 %, wrong 4/7/21 %, ATE of the largest map 0.9/1.1/1.2 m, under 3 m in 100 % of the repeats
+29 Dec 13:23       == v1_loopclip_r07: 10 clips, 2901 frames, 1 models
+29 Dec 13:23       main model: 10 of 10 players merged (at least 10 frames each), 2901 of 2901 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 41.7 units = 1.06 m, 433613 points
+29 Dec 13:23 ok final_r07, 2.7 min (54 of 226)
+29 Dec 13:23       placed: 100 % of all frames within 1 m of the truth and 0 % more than 2 m off, in the map with the most right frames (10 players), laid on the truth by its largest consistent part
+29 Dec 13:23       == final_r07: 10 clips, 2901 frames, 1 models
+29 Dec 13:23       main model: 10 of 10 players merged (at least 10 frames each), 2896 of 2901 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 10.3 units = 0.26 m, 433603 points
+29 Dec 13:24 ok final_r03, 2.5 min (55 of 226)
+29 Dec 13:24       placed: 95 % of all frames within 1 m of the truth and 1 % more than 2 m off, in the map with the most right frames (10 players), laid on the truth by its largest consistent part
+29 Dec 13:24       == final_r03: 10 clips, 2607 frames, 2 models
+29 Dec 13:24       main model: 10 of 10 players merged (at least 10 frames each), 2591 of 2607 frames registered (99 %; clean frames 100 %, other frames 98 %), ATE 18.3 units = 0.46 m, 452961 points
+29 Dec 13:25 ok v2_loopclip_r07, 2.3 min (56 of 226)
+29 Dec 13:25       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 78/87/90 %, wrong 0/2/5 %, ATE of the largest map 0.7/0.8/0.9 m, under 3 m in 100 % of the repeats
+29 Dec 13:25       == v2_loopclip_r07: 10 clips, 2901 frames, 1 models
+29 Dec 13:25       main model: 10 of 10 players merged (at least 10 frames each), 2896 of 2901 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 29.5 units = 0.75 m, 433603 points
+29 Dec 13:31 ok final_all, 9.4 min (57 of 226)
+29 Dec 13:31       placed: 100 % of all frames within 1 m of the truth and 0 % more than 2 m off, in the map with the most right frames (20 players), laid on the truth by its largest consistent part
+29 Dec 13:31       == final_all: 20 clips, 5508 frames, 2 models
+29 Dec 13:31       main model: 20 of 20 players merged (at least 10 frames each), 5487 of 5508 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 9.5 units = 0.24 m, 886564 points
+29 Dec 13:48 ok refined_r03, 17.6 min (58 of 226)
+29 Dec 13:48       == refined_r03: 10 clips, 2607 frames, 1 models
+29 Dec 13:48       main model: 10 of 10 players merged (at least 10 frames each), 2591 of 2607 frames registered (99 %; clean frames 100 %, other frames 98 %), ATE 9.9 units = 0.25 m, 458052 points
+29 Dec 13:50 ok fuse_map_r03, 1.1 min (59 of 226)
+29 Dec 13:50       3D map: 3533713 points from 1676 frames of 10 clips (15859 taken out because more frames look through them than see them), 5 cm apart; map ATE 0.25 m; the size of a player's own map differs along the clip by 0.4 % (median) -> figures/map_r0
+29 Dec 13:50 ok viewer_map_r03, 0.1 min (60 of 226)
+29 Dec 13:50       viewer with 1200000 points and 10 paths, 16 MB -> figures/map_r03.html
+29 Dec 13:52 ok movie_map_r03, 1.9 min (61 of 226)
+29 Dec 13:52       movie of 92 s at 2 x speed -> figures/map_r03.mp4
+29 Dec 13:53 ok refined_r07, 27.7 min (62 of 226)
+29 Dec 13:53       == refined_r07: 10 clips, 2901 frames, 1 models
+29 Dec 13:53       main model: 10 of 10 players merged (at least 10 frames each), 2896 of 2901 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 6.5 units = 0.17 m, 437369 points
+29 Dec 13:54 ok fuse_map_r07, 1.6 min (63 of 226)
+29 Dec 13:54       3D map: 4775194 points from 2230 frames of 10 clips (17688 taken out because more frames look through them than see them), 5 cm apart; map ATE 0.17 m; the size of a player's own map differs along the clip by 0.5 % (median) -> figures/map_r0
+29 Dec 13:54 ok viewer_map_r07, 0.2 min (64 of 226)
+29 Dec 13:54       viewer with 1200000 points and 10 paths, 16 MB -> figures/map_r07.html
+29 Dec 13:58 ok draw_map_r03, 8.7 min (65 of 226)
+29 Dec 13:58       drew figures/map_r03_above.jpg, _above_truth.jpg, _above_empty.jpg and 4 3D views; ATE 0.25 m, 2591 of 2607 frames
+29 Dec 13:58 ok draw_map_r03_dark, 8.8 min (66 of 226)
+29 Dec 13:58       drew figures/map_r03_dark_above.jpg, _above_truth.jpg, _above_empty.jpg and 4 3D views; ATE 0.25 m, 2591 of 2607 frames
+29 Dec 14:00 ok movie_map_r07, 1.5 min (67 of 226)
+29 Dec 14:00       movie of 108 s at 2 x speed -> figures/map_r07.mp4
+29 Dec 14:04 ok draw_map_r07_dark, 9.5 min (68 of 226)
+29 Dec 14:04       drew figures/map_r07_dark_above.jpg, _above_truth.jpg, _above_empty.jpg and 4 3D views; ATE 0.17 m, 2896 of 2901 frames
+29 Dec 14:04 ok draw_map_r07, 9.8 min (69 of 226)
+29 Dec 14:04       drew figures/map_r07_above.jpg, _above_truth.jpg, _above_empty.jpg and 4 3D views; ATE 0.17 m, 2896 of 2901 frames
+29 Dec 14:04 RESULTS OF THE TWO ROUNDS READY: /workspace/final_run/results_main.tar.gz
+29 Dec 14:04 ok pack_main, 0.3 min (70 of 226)
+29 Dec 14:04       packed results_main.tar.gz: 336 files, 140 MB
+29 Dec 14:04       packed maps_and_depth.tar: 42 files, 312 MB
+29 Dec 14:08 ok v3_loopclip_r07, 3.4 min (71 of 226)
+29 Dec 14:08       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 99/100/100 %, wrong 0/0/0 %, ATE of the largest map 0.3/0.3/0.3 m, under 3 m in 100 % of the repeats
+29 Dec 14:08       == v3_loopclip_r07: 10 clips, 2901 frames, 1 models
+29 Dec 14:08       main model: 10 of 10 players merged (at least 10 frames each), 2896 of 2901 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 10.3 units = 0.26 m, 433603 points
+29 Dec 14:14 ok v4_loopclip_r07, 5.9 min (72 of 226)
+29 Dec 14:14       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 99/100/100 %, wrong 0/0/0 %, ATE of the largest map 0.3/0.3/0.3 m, under 3 m in 100 % of the repeats
+29 Dec 14:14       == v4_loopclip_r07: 10 clips, 2901 frames, 1 models
+29 Dec 14:14       main model: 10 of 10 players merged (at least 10 frames each), 2896 of 2901 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 10.3 units = 0.26 m, 433603 points
+29 Dec 14:16 ok v5_loopclip_r07, 2.4 min (73 of 226)
+29 Dec 14:16       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 78/87/90 %, wrong 0/2/5 %, ATE of the largest map 0.7/0.8/0.9 m, under 3 m in 100 % of the repeats
+29 Dec 14:16       == v5_loopclip_r07: 10 clips, 2901 frames, 1 models
+29 Dec 14:16       main model: 10 of 10 players merged (at least 10 frames each), 2896 of 2901 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 29.5 units = 0.75 m, 433603 points
+29 Dec 14:16 ok steps_r07, 0.1 min (74 of 226)
+29 Dec 14:16       drew figures/steps_r07.png: Joined without checks 1.06 m; No player may jump 0.75 m; All joins together, vote 0.26 m; Refined 0.17 m
+29 Dec 14:18 ok v1_loopclip_r03, 2.1 min (75 of 226)
+29 Dec 14:18       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 62/73/87 %, wrong 2/5/21 %, ATE of the largest map 0.8/1.0/1.2 m, under 3 m in 100 % of the repeats
+29 Dec 14:18       == v1_loopclip_r03: 10 clips, 2607 frames, 1 models
+29 Dec 14:18       main model: 10 of 10 players merged (at least 10 frames each), 2607 of 2607 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 38.2 units = 0.97 m, 452961 points
+29 Dec 14:20 ok v2_loopclip_r03, 2.2 min (76 of 226)
+29 Dec 14:20       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 66/79/84 %, wrong 8/9/24 %, ATE of the largest map 1.0/1.1/1.3 m, under 3 m in 100 % of the repeats
+29 Dec 14:20       == v2_loopclip_r03: 10 clips, 2607 frames, 2 models
+29 Dec 14:20       main model: 10 of 10 players merged (at least 10 frames each), 2591 of 2607 frames registered (99 %; clean frames 100 %, other frames 98 %), ATE 42.7 units = 1.08 m, 452961 points
+29 Dec 14:23 ok v3_loopclip_r03, 2.7 min (77 of 226)
+29 Dec 14:23       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 89/93/95 %, wrong 0/1/9 %, ATE of the largest map 0.4/0.5/1.3 m, under 3 m in 100 % of the repeats
+29 Dec 14:23       == v3_loopclip_r03: 10 clips, 2607 frames, 2 models
+29 Dec 14:23       main model: 10 of 10 players merged (at least 10 frames each), 2591 of 2607 frames registered (99 %; clean frames 100 %, other frames 98 %), ATE 18.3 units = 0.46 m, 452961 points
+29 Dec 14:29 ok v4_loopclip_r03, 5.6 min (78 of 226)
+29 Dec 14:29       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 89/93/95 %, wrong 0/1/9 %, ATE of the largest map 0.4/0.5/1.3 m, under 3 m in 100 % of the repeats
+29 Dec 14:29       == v4_loopclip_r03: 10 clips, 2607 frames, 2 models
+29 Dec 14:29       main model: 10 of 10 players merged (at least 10 frames each), 2591 of 2607 frames registered (99 %; clean frames 100 %, other frames 98 %), ATE 18.3 units = 0.46 m, 452961 points
+29 Dec 14:31 ok v5_loopclip_r03, 2.2 min (79 of 226)
+29 Dec 14:31       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 66/79/84 %, wrong 8/9/24 %, ATE of the largest map 1.0/1.1/1.3 m, under 3 m in 100 % of the repeats
+29 Dec 14:31       == v5_loopclip_r03: 10 clips, 2607 frames, 2 models
+29 Dec 14:31       main model: 10 of 10 players merged (at least 10 frames each), 2591 of 2607 frames registered (99 %; clean frames 100 %, other frames 98 %), ATE 42.7 units = 1.08 m, 452961 points
+29 Dec 14:31 ok steps_r03, 0.1 min (80 of 226)
+29 Dec 14:31       drew figures/steps_r03.png: Joined without checks 0.97 m; No player may jump 1.08 m; All joins together, vote 0.46 m; Refined 0.25 m
+29 Dec 14:38 ok v1_loopclip_all, 6.7 min (81 of 226)
+29 Dec 14:38       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 54/61/72 %, wrong 8/10/20 %, ATE of the largest map 1.0/1.2/1.4 m, under 3 m in 100 % of the repeats
+29 Dec 14:38       == v1_loopclip_all: 20 clips, 5508 frames, 1 models
+29 Dec 14:38       main model: 20 of 20 players merged (at least 10 frames each), 5508 of 5508 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 45.8 units = 1.16 m, 886574 points
+29 Dec 14:45 ok v2_loopclip_all, 7.4 min (82 of 226)
+29 Dec 14:45       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 65/71/81 %, wrong 3/7/13 %, ATE of the largest map 0.8/1.0/1.1 m, under 3 m in 100 % of the repeats
+29 Dec 14:45       == v2_loopclip_all: 20 clips, 5508 frames, 2 models
+29 Dec 14:45       main model: 20 of 20 players merged (at least 10 frames each), 5487 of 5508 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 41.0 units = 1.04 m, 886564 points
+29 Dec 14:55 ok v3_loopclip_all, 10.0 min (83 of 226)
+29 Dec 14:55       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 99/99/100 %, wrong 0/0/0 %, ATE of the largest map 0.2/0.2/0.3 m, under 3 m in 100 % of the repeats
+29 Dec 14:55       == v3_loopclip_all: 20 clips, 5508 frames, 2 models
+29 Dec 14:55       main model: 20 of 20 players merged (at least 10 frames each), 5487 of 5508 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 9.5 units = 0.24 m, 886564 points
+29 Dec 15:15 ok refined_all, 74.8 min (84 of 226)
+29 Dec 15:15       == refined_all: 20 clips, 5508 frames, 1 models
+29 Dec 15:15       main model: 20 of 20 players merged (at least 10 frames each), 5487 of 5508 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 6.8 units = 0.17 m, 883780 points
+29 Dec 15:18 ok fuse_map_all, 3.1 min (85 of 226)
+29 Dec 15:18       3D map: 7961329 points from 3906 frames of 20 clips (42227 taken out because more frames look through them than see them), 5 cm apart; map ATE 0.17 m; the size of a player's own map differs along the clip by 0.4 % (median) -> figures/map_al
+29 Dec 15:18 ok viewer_map_all, 0.3 min (86 of 226)
+29 Dec 15:18       viewer with 1200000 points and 20 paths, 16 MB -> figures/map_all.html
+29 Dec 15:24 ok v4_loopclip_all, 28.8 min (87 of 226)
+29 Dec 15:24       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 99/99/100 %, wrong 0/0/0 %, ATE of the largest map 0.2/0.2/0.3 m, under 3 m in 100 % of the repeats
+29 Dec 15:24       == v4_loopclip_all: 20 clips, 5508 frames, 2 models
+29 Dec 15:24       main model: 20 of 20 players merged (at least 10 frames each), 5487 of 5508 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 9.5 units = 0.24 m, 886564 points
+29 Dec 15:26 ok movie_map_all, 2.3 min (88 of 226)
+29 Dec 15:26       movie of 109 s at 2 x speed -> figures/map_all.mp4
+29 Dec 15:26 ok steps_all, 0.1 min (89 of 226)
+29 Dec 15:26       drew figures/steps_all.png: Joined without checks 1.16 m; No player may jump 1.04 m; All joins together, vote 0.24 m; Refined 0.17 m
+29 Dec 15:27 ok draw_map_all, 9.7 min (90 of 226)
+29 Dec 15:27       drew figures/map_all_above.jpg, _above_truth.jpg, _above_empty.jpg and 4 3D views; ATE 0.17 m, 5487 of 5508 frames
+29 Dec 15:27 ok draw_map_all_dark, 9.7 min (91 of 226)
+29 Dec 15:27       drew figures/map_all_dark_above.jpg, _above_truth.jpg, _above_empty.jpg and 4 3D views; ATE 0.17 m, 5487 of 5508 frames
+29 Dec 15:28 ok fuse_before_r03, 1.1 min (92 of 226)
+29 Dec 15:28       3D map: 3362485 points from 1676 frames of 10 clips (90121 taken out because more frames look through them than see them), 5 cm apart; map ATE 0.97 m; the size of a player's own map differs along the clip by 0.1 % (median) -> figures/before
+29 Dec 15:29 ok fuse_before_r07, 1.6 min (93 of 226)
+29 Dec 15:29       3D map: 4277144 points from 2230 frames of 10 clips (299650 taken out because more frames look through them than see them), 5 cm apart; map ATE 1.06 m; the size of a player's own map differs along the clip by 0.1 % (median) -> figures/befor
+29 Dec 15:33 ok v5_loopclip_all, 7.0 min (94 of 226)
+29 Dec 15:33       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 65/71/81 %, wrong 3/7/13 %, ATE of the largest map 0.8/1.0/1.1 m, under 3 m in 100 % of the repeats
+29 Dec 15:33       == v5_loopclip_all: 20 clips, 5508 frames, 2 models
+29 Dec 15:33       main model: 20 of 20 players merged (at least 10 frames each), 5487 of 5508 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 41.0 units = 1.04 m, 886564 points
+29 Dec 15:33 ok model_seqsift_r07_CT_allganja, 0.1 min (95 of 226)
+29 Dec 15:33       I20261229 15:33:53.306043 139149824303232 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 15:33       I20261229 15:33:53.306342 139149824303232 timer.cc:90] Elapsed time: 0.098 [minutes]
+29 Dec 15:33       incremental mapping of 76 frames from 1 clips: 3 models [30, 23, 10], 0.1 min
+29 Dec 15:35 ok model_seqsift_r07_CT_esco, 1.3 min (96 of 226)
+29 Dec 15:35       I20261229 15:35:10.559693 129315161370752 incremental_pipeline.cc:826] Keeping successful reconstruction
+29 Dec 15:35       I20261229 15:35:10.825556 129315161370752 timer.cc:90] Elapsed time: 1.271 [minutes]
+29 Dec 15:35       incremental mapping of 185 frames from 1 clips: 2 models [145, 41], 1.3 min
+29 Dec 15:37 ok draw_before_r03, 8.8 min (97 of 226)
+29 Dec 15:37       drew figures/before_r03_above.jpg, _above_truth.jpg, _above_empty.jpg and 4 3D views; ATE 0.97 m, 2607 of 2607 frames
+29 Dec 15:39 ok draw_before_r07, 9.7 min (98 of 226)
+29 Dec 15:39       drew figures/before_r07_above.jpg, _above_truth.jpg, _above_empty.jpg and 4 3D views; ATE 1.06 m, 2901 of 2901 frames
+29 Dec 15:39 ok model_seqsift_r07_CT_escq, 0.6 min (99 of 226)
+29 Dec 15:39       I20261229 15:39:33.894808 131084673712256 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 15:39       I20261229 15:39:33.895064 131084673712256 timer.cc:90] Elapsed time: 0.529 [minutes]
+29 Dec 15:39       incremental mapping of 132 frames from 1 clips: 4 models [42, 22, 21, 15], 0.5 min
+29 Dec 15:39 ok model_seqsift_r07_CT_uvuvwevwe, 4.5 min (100 of 226)
+29 Dec 15:39       I20261229 15:39:41.915682 130738572804224 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 15:39       I20261229 15:39:41.916500 130738572804224 timer.cc:90] Elapsed time: 4.493 [minutes]
+29 Dec 15:39       incremental mapping of 430 frames from 1 clips: 10 models [117, 98, 84, 43, 21, 20, 19, 17] ..., 4.5 min
+29 Dec 15:42 ok model_seqsift_r03_T_devil110, 2.6 min (101 of 226)
+29 Dec 15:42       I20261229 15:42:16.895219 124213280612480 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 15:42       I20261229 15:42:16.895897 124213280612480 timer.cc:90] Elapsed time: 2.566 [minutes]
+29 Dec 15:42       incremental mapping of 368 frames from 1 clips: 6 models [150, 50, 44, 36, 31, 31], 2.6 min
+29 Dec 15:43 ok model_seqsift_r07_CT_vovchik, 3.7 min (102 of 226)
+29 Dec 15:43       I20261229 15:43:16.786063 136853401452672 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 15:43       I20261229 15:43:16.786402 136853401452672 timer.cc:90] Elapsed time: 3.691 [minutes]
+29 Dec 15:43       incremental mapping of 143 frames from 1 clips: 2 models [94, 39], 3.7 min
+29 Dec 15:43 ok model_seqsift_r03_T_f0rz1k, 0.1 min (103 of 226)
+29 Dec 15:43       I20261229 15:43:21.431300 130194798801024 incremental_pipeline.cc:826] Keeping successful reconstruction
+29 Dec 15:43       I20261229 15:43:21.501239 130194798801024 timer.cc:90] Elapsed time: 0.059 [minutes]
+29 Dec 15:43       incremental mapping of 45 frames from 1 clips: 1 models [45], 0.1 min
+29 Dec 15:45 ok model_seqsift_r03_T_logga, 1.7 min (104 of 226)
+29 Dec 15:45       I20261229 15:45:04.218055 127447666229376 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 15:45       I20261229 15:45:04.218616 127447666229376 timer.cc:90] Elapsed time: 1.694 [minutes]
+29 Dec 15:45       incremental mapping of 368 frames from 1 clips: 4 models [146, 101, 48, 36], 1.7 min
+29 Dec 15:45 ok model_seqsift_r03_T_urugvay, 0.8 min (105 of 226)
+29 Dec 15:45       I20261229 15:45:51.189177 130998215757952 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 15:45       I20261229 15:45:51.189689 130998215757952 timer.cc:90] Elapsed time: 0.767 [minutes]
+29 Dec 15:45       incremental mapping of 368 frames from 1 clips: 12 models [93, 66, 37, 28, 28, 27, 24, 22] ..., 0.8 min
+29 Dec 15:45 ok model_seqsift_r03_T_berty, 3.7 min (106 of 226)
+29 Dec 15:45       W20261229 15:45:57.606168 134127124013184 incremental_pipeline.cc:821] Discarding reconstruction due to insufficient size
+29 Dec 15:45       I20261229 15:45:57.609031 134127124013184 timer.cc:90] Elapsed time: 3.659 [minutes]
+29 Dec 15:45       incremental mapping of 297 frames from 1 clips: 2 models [233, 55], 3.7 min
+29 Dec 15:46 ok model_seqsift_r03_CT_allganja, 0.5 min (107 of 226)
+29 Dec 15:46       I20261229 15:46:21.512142 134437607604352 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 15:46       I20261229 15:46:21.512452 134437607604352 timer.cc:90] Elapsed time: 0.490 [minutes]
+29 Dec 15:46       incremental mapping of 106 frames from 1 clips: 2 models [73, 20], 0.5 min
+29 Dec 15:46 ok model_seqsift_r03_CT_uvuvwevwe, 0.6 min (108 of 226)
+29 Dec 15:46       I20261229 15:46:59.309131 138102026481792 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 15:46       I20261229 15:46:59.309427 138102026481792 timer.cc:90] Elapsed time: 0.609 [minutes]
+29 Dec 15:46       incremental mapping of 246 frames from 1 clips: 8 models [73, 30, 27, 26, 23, 13, 12, 10], 0.6 min
+29 Dec 15:47 ok model_seqsift_r03_CT_escq, 0.8 min (109 of 226)
+29 Dec 15:47       I20261229 15:47:48.190907 125990408470656 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 15:47       I20261229 15:47:48.191182 125990408470656 timer.cc:90] Elapsed time: 0.799 [minutes]
+29 Dec 15:47       incremental mapping of 148 frames from 1 clips: 2 models [114, 30], 0.8 min
+29 Dec 15:51 ok model_seqsift_r03_CT_esco, 5.1 min (110 of 226)
+29 Dec 15:51       I20261229 15:51:03.403085 136429959499904 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 15:51       I20261229 15:51:03.403600 136429959499904 timer.cc:90] Elapsed time: 5.077 [minutes]
+29 Dec 15:51       incremental mapping of 298 frames from 1 clips: 4 models [140, 107, 31, 17], 5.1 min
+29 Dec 15:51 ok solo_seqsift_r07_T_devil110, 0.0 min (111 of 226)
+29 Dec 15:51       == solo_seqsift_r07_T_devil110: 1 clips, 431 frames, 10 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 155 of 431 frames registered (36 %; clean frames 23 %, other frames 56 %), ATE 64.4 units = 1.63 m, 25349 points
+29 Dec 15:51 ok solo_seqsift_r07_T_berty, 0.0 min (112 of 226)
+29 Dec 15:51       == solo_seqsift_r07_T_berty: 1 clips, 423 frames, 10 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 98 of 423 frames registered (23 %; clean frames 8 %, other frames 76 %), ATE 5.4 units = 0.14 m, 8795 points
+29 Dec 15:51 ok solo_seqsift_r07_T_f0rz1k, 0.0 min (113 of 226)
+29 Dec 15:51       == solo_seqsift_r07_T_f0rz1k: 1 clips, 219 frames, 3 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 174 of 219 frames registered (79 %; clean frames 80 %, other frames 0 %), ATE 3.6 units = 0.09 m, 28791 points
+29 Dec 15:51 ok solo_seqsift_r07_CT_allganja, 0.0 min (114 of 226)
+29 Dec 15:51       == solo_seqsift_r07_CT_allganja: 1 clips, 76 frames, 3 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 30 of 76 frames registered (39 %; clean frames 48 %, other frames 0 %), ATE 3.4 units = 0.09 m, 3371 points
+29 Dec 15:51 ok solo_seqsift_r07_T_logga, 0.0 min (115 of 226)
+29 Dec 15:51       == solo_seqsift_r07_T_logga: 1 clips, 431 frames, 6 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 136 of 431 frames registered (32 %; clean frames 15 %, other frames 86 %), ATE 3.2 units = 0.08 m, 18851 points
+29 Dec 15:51 ok solo_seqsift_r07_T_urugvay, 0.0 min (116 of 226)
+29 Dec 15:51       == solo_seqsift_r07_T_urugvay: 1 clips, 431 frames, 6 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 211 of 431 frames registered (49 %; clean frames 48 %, other frames 100 %), ATE 3.8 units = 0.10 m, 50571 points
+29 Dec 15:51 ok solo_seqsift_r07_CT_esco, 0.0 min (117 of 226)
+29 Dec 15:51       == solo_seqsift_r07_CT_esco: 1 clips, 185 frames, 2 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 145 of 185 frames registered (78 %; clean frames 56 %, other frames 100 %), ATE 44.2 units = 1.12 m, 22239 points
+29 Dec 15:51 ok solo_seqsift_r07_CT_escq, 0.0 min (118 of 226)
+29 Dec 15:51       == solo_seqsift_r07_CT_escq: 1 clips, 132 frames, 4 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 42 of 132 frames registered (32 %; clean frames 37 %, other frames 16 %), ATE 52.9 units = 1.34 m, 5596 points
+29 Dec 15:51 ok solo_seqsift_r07_CT_uvuvwevwe, 0.0 min (119 of 226)
+29 Dec 15:51       == solo_seqsift_r07_CT_uvuvwevwe: 1 clips, 430 frames, 10 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 117 of 430 frames registered (27 %; clean frames 22 %, other frames 55 %), ATE 3.9 units = 0.10 m, 23137 points
+29 Dec 15:51 ok solo_seqsift_r07_CT_vovchik, 0.0 min (120 of 226)
+29 Dec 15:51       == solo_seqsift_r07_CT_vovchik: 1 clips, 143 frames, 2 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 94 of 143 frames registered (66 %; clean frames 11 %, other frames 92 %), ATE 0.9 units = 0.02 m, 8357 points
+29 Dec 15:51 ok solo_seqsift_r03_T_devil110, 0.0 min (121 of 226)
+29 Dec 15:51       == solo_seqsift_r03_T_devil110: 1 clips, 368 frames, 6 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 150 of 368 frames registered (41 %; clean frames 48 %, other frames 24 %), ATE 5.5 units = 0.14 m, 43617 points
+29 Dec 15:51 ok solo_seqsift_r03_T_berty, 0.0 min (122 of 226)
+29 Dec 15:51       == solo_seqsift_r03_T_berty: 1 clips, 297 frames, 2 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 233 of 297 frames registered (78 %; clean frames 90 %, other frames 55 %), ATE 3.1 units = 0.08 m, 66040 points
+29 Dec 15:51 ok solo_seqsift_r03_T_f0rz1k, 0.0 min (123 of 226)
+29 Dec 15:51       == solo_seqsift_r03_T_f0rz1k: 1 clips, 45 frames, 1 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 45 of 45 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 3.3 units = 0.08 m, 5723 points
+29 Dec 15:51 ok solo_seqsift_r03_T_logga, 0.0 min (124 of 226)
+29 Dec 15:51       == solo_seqsift_r03_T_logga: 1 clips, 368 frames, 4 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 146 of 368 frames registered (40 %; clean frames 46 %, other frames 26 %), ATE 3.8 units = 0.10 m, 26837 points
+29 Dec 15:51 ok solo_seqsift_r03_T_urugvay, 0.0 min (125 of 226)
+29 Dec 15:51       == solo_seqsift_r03_T_urugvay: 1 clips, 368 frames, 12 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 93 of 368 frames registered (25 %; clean frames 36 %, other frames 15 %), ATE 10.0 units = 0.25 m, 11867 points
+29 Dec 15:51 ok solo_seqsift_r03_CT_allganja, 0.0 min (126 of 226)
+29 Dec 15:51       == solo_seqsift_r03_CT_allganja: 1 clips, 106 frames, 2 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 73 of 106 frames registered (69 %; clean frames 53 %, other frames 100 %), ATE 5.0 units = 0.13 m, 18395 points
+29 Dec 15:51 ok solo_seqsift_r03_CT_uvuvwevwe, 0.0 min (127 of 226)
+29 Dec 15:51       == solo_seqsift_r03_CT_uvuvwevwe: 1 clips, 246 frames, 8 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 73 of 246 frames registered (30 %; clean frames 18 %, other frames 35 %), ATE 2.5 units = 0.06 m, 10978 points
+29 Dec 15:51 ok solo_seqsift_r03_CT_escq, 0.0 min (128 of 226)
+29 Dec 15:51       == solo_seqsift_r03_CT_escq: 1 clips, 148 frames, 2 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 114 of 148 frames registered (77 %; clean frames 100 %, other frames 67 %), ATE 3.7 units = 0.09 m, 23735 points
+29 Dec 15:51 ok solo_seqsift_r03_CT_esco, 0.0 min (129 of 226)
+29 Dec 15:51       == solo_seqsift_r03_CT_esco: 1 clips, 298 frames, 4 models
+29 Dec 15:51       main model: 1 of 1 players merged (at least 10 frames each), 140 of 298 frames registered (47 %; clean frames 48 %, other frames 0 %), ATE 1.8 units = 0.04 m, 15537 points
+29 Dec 15:53 ok model_seqsift_r03_CT_vovchik, 5.2 min (130 of 226)
+29 Dec 15:53       I20261229 15:53:01.833233 133379375849600 incremental_pipeline.cc:826] Keeping successful reconstruction
+29 Dec 15:53       I20261229 15:53:01.952537 133379375849600 timer.cc:90] Elapsed time: 5.209 [minutes]
+29 Dec 15:53       incremental mapping of 363 frames from 1 clips: 2 models [276, 87], 5.2 min
+29 Dec 15:53 ok solo_seqsift_r03_CT_vovchik, 0.0 min (131 of 226)
+29 Dec 15:53       == solo_seqsift_r03_CT_vovchik: 1 clips, 363 frames, 2 models
+29 Dec 15:53       main model: 1 of 1 players merged (at least 10 frames each), 276 of 363 frames registered (76 %; clean frames 68 %, other frames 100 %), ATE 2.8 units = 0.07 m, 52190 points
+29 Dec 15:58 ok v1_seqsift_r07, 5.0 min (132 of 226)
+29 Dec 15:58       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 52/63/66 %, wrong 9/14/27 %, ATE of the largest map 2.4/4.4/22.1 m, under 3 m in 50 % of the repeats
+29 Dec 15:58       == v1_seqsift_r07: 10 clips, 2901 frames, 8 models
+29 Dec 15:58       main model: 10 of 10 players merged (at least 10 frames each), 2513 of 2901 frames registered (87 %; clean frames 89 %, other frames 80 %), ATE 99.8 units = 2.54 m, 415077 points
+29 Dec 16:03 ok v2_seqsift_r07, 5.2 min (133 of 226)
+29 Dec 16:03       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 52/66/68 %, wrong 4/6/21 %, ATE of the largest map 0.9/1.1/7.9 m, under 3 m in 85 % of the repeats
+29 Dec 16:03       == v2_seqsift_r07: 10 clips, 2901 frames, 8 models
+29 Dec 16:03       main model: 10 of 10 players merged (at least 10 frames each), 2491 of 2901 frames registered (86 %; clean frames 88 %, other frames 78 %), ATE 75.0 units = 1.90 m, 415047 points
+29 Dec 16:09 ok v3_seqsift_r07, 5.9 min (134 of 226)
+29 Dec 16:09       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 54/59/65 %, wrong 6/11/16 %, ATE of the largest map 1.1/1.3/7.8 m, under 3 m in 85 % of the repeats
+29 Dec 16:09       == v3_seqsift_r07: 10 clips, 2901 frames, 8 models
+29 Dec 16:09       main model: 10 of 10 players merged (at least 10 frames each), 2491 of 2901 frames registered (86 %; clean frames 88 %, other frames 78 %), ATE 87.5 units = 2.22 m, 415047 points
+29 Dec 16:11 ok loop_windows, 37.5 min (135 of 226)
+29 Dec 16:11       r07_T_urugvay window 5: 80 frames, ok, 77 s, 4.8 GiB of GPU memory
+29 Dec 16:11       r07_T_urugvay window 6: 80 frames, ok, 23 s, 4.8 GiB of GPU memory
+29 Dec 16:11       done: 94 windows, 0 failed
+29 Dec 16:11 ok posed_loopwin_r07_T_devil110, 0.6 min (136 of 226)
+29 Dec 16:11       r07_T_devil110 window 5: 75.2-95.0 s, 80 frames (0 without matches), 16494 points, ATE 0.219 m as given, 0.193 m as saved, rotation 1.61 and 2.37 deg
+29 Dec 16:11       r07_T_devil110 window 6: 90.0-109.8 s, 80 frames (1 without matches), 12150 points, ATE 0.231 m as given, 0.222 m as saved, rotation 1.55 and 1.64 deg
+29 Dec 16:11       == posed_loopwin_r07_T_devil110: 7 windows of 1 clips, median ATE 0.219 m as given, 0.193 m as saved; over 1 m: 1 as given, 1 as saved
+29 Dec 16:12 ok posed_loopwin_r07_T_berty, 0.5 min (137 of 226)
+29 Dec 16:12       r07_T_berty window 5: 73.8-95.5 s, 80 frames (0 without matches), 12934 points, ATE 0.295 m as given, 0.253 m as saved, rotation 2.00 and 1.18 deg
+29 Dec 16:12       r07_T_berty window 6: 90.0-109.8 s, 80 frames (0 without matches), 12371 points, ATE 0.121 m as given, 0.118 m as saved, rotation 0.35 and 0.24 deg
+29 Dec 16:12       == posed_loopwin_r07_T_berty: 7 windows of 1 clips, median ATE 0.121 m as given, 0.118 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:13 ok posed_loopwin_r07_T_f0rz1k, 1.0 min (138 of 226)
+29 Dec 16:13       r07_T_f0rz1k window 2: 25.5-45.2 s, 80 frames (0 without matches), 17636 points, ATE 0.080 m as given, 0.073 m as saved, rotation 0.40 and 0.43 deg
+29 Dec 16:13       r07_T_f0rz1k window 3: 37.0-56.8 s, 80 frames (0 without matches), 17603 points, ATE 0.097 m as given, 0.088 m as saved, rotation 0.55 and 0.45 deg
+29 Dec 16:13       == posed_loopwin_r07_T_f0rz1k: 4 windows of 1 clips, median ATE 0.078 m as given, 0.075 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:14 ok posed_loopwin_r07_T_logga, 0.9 min (139 of 226)
+29 Dec 16:14       r07_T_logga window 5: 75.2-95.0 s, 80 frames (0 without matches), 12261 points, ATE 0.122 m as given, 0.118 m as saved, rotation 0.54 and 0.49 deg
+29 Dec 16:14       r07_T_logga window 6: 90.0-109.8 s, 80 frames (0 without matches), 9427 points, ATE 0.102 m as given, 0.080 m as saved, rotation 0.95 and 0.91 deg
+29 Dec 16:14       == posed_loopwin_r07_T_logga: 7 windows of 1 clips, median ATE 0.122 m as given, 0.118 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:15 ok posed_loopwin_r07_T_urugvay, 1.2 min (140 of 226)
+29 Dec 16:15       r07_T_urugvay window 5: 75.2-95.0 s, 80 frames (0 without matches), 8836 points, ATE 0.214 m as given, 0.196 m as saved, rotation 1.25 and 1.52 deg
+29 Dec 16:15       r07_T_urugvay window 6: 90.0-109.8 s, 80 frames (0 without matches), 6800 points, ATE 0.774 m as given, 0.743 m as saved, rotation 1.51 and 1.34 deg
+29 Dec 16:15       == posed_loopwin_r07_T_urugvay: 7 windows of 1 clips, median ATE 0.092 m as given, 0.089 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:15 ok posed_loopwin_r07_CT_allganja, 0.1 min (141 of 226)
+29 Dec 16:15       r07_CT_allganja window 0: 2.2-8.5 s, 26 frames (0 without matches), 2602 points, ATE 0.169 m as given, 0.119 m as saved, rotation 0.72 and 0.73 deg
+29 Dec 16:15       r07_CT_allganja window 1: 31.5-42.8 s, 46 frames (0 without matches), 4405 points, ATE 0.080 m as given, 0.080 m as saved, rotation 0.37 and 0.37 deg
+29 Dec 16:15       == posed_loopwin_r07_CT_allganja: 2 windows of 1 clips, median ATE 0.125 m as given, 0.100 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:16 ok posed_loopwin_r07_CT_esco, 0.6 min (142 of 226)
+29 Dec 16:16       r07_CT_esco window 1: 15.2-35.0 s, 80 frames (0 without matches), 9249 points, ATE 0.040 m as given, 0.040 m as saved, rotation 1.44 and 1.50 deg
+29 Dec 16:16       r07_CT_esco window 2: 28.5-48.2 s, 80 frames (0 without matches), 14051 points, ATE 0.063 m as given, 0.059 m as saved, rotation 0.48 and 0.65 deg
+29 Dec 16:16       == posed_loopwin_r07_CT_esco: 3 windows of 1 clips, median ATE 0.063 m as given, 0.059 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:17 ok posed_loopwin_r07_CT_uvuvwevwe, 1.3 min (143 of 226)
+29 Dec 16:17       r07_CT_uvuvwevwe window 5: 75.2-95.0 s, 80 frames (0 without matches), 24400 points, ATE 0.106 m as given, 0.082 m as saved, rotation 0.31 and 0.27 deg
+29 Dec 16:17       r07_CT_uvuvwevwe window 6: 89.8-109.5 s, 80 frames (0 without matches), 11272 points, ATE 0.349 m as given, 0.300 m as saved, rotation 1.95 and 0.86 deg
+29 Dec 16:17       == posed_loopwin_r07_CT_uvuvwevwe: 7 windows of 1 clips, median ATE 0.106 m as given, 0.083 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:17 ok posed_loopwin_r07_CT_escq, 0.1 min (144 of 226)
+29 Dec 16:17       r07_CT_escq window 2: 21.0-26.8 s, 24 frames (0 without matches), 4963 points, ATE 0.094 m as given, 0.088 m as saved, rotation 0.39 and 0.58 deg
+29 Dec 16:17       r07_CT_escq window 3: 31.0-43.5 s, 51 frames (0 without matches), 6360 points, ATE 0.223 m as given, 0.194 m as saved, rotation 1.34 and 0.43 deg
+29 Dec 16:17       == posed_loopwin_r07_CT_escq: 4 windows of 1 clips, median ATE 0.162 m as given, 0.093 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:18 ok posed_loopwin_r07_CT_vovchik, 0.7 min (145 of 226)
+29 Dec 16:18       r07_CT_vovchik window 0: 2.2-22.0 s, 80 frames (0 without matches), 11513 points, ATE 0.075 m as given, 0.069 m as saved, rotation 0.27 and 0.37 deg
+29 Dec 16:18       r07_CT_vovchik window 1: 18.0-37.8 s, 80 frames (0 without matches), 6454 points, ATE 0.026 m as given, 0.026 m as saved, rotation 0.46 and 0.46 deg
+29 Dec 16:18       == posed_loopwin_r07_CT_vovchik: 2 windows of 1 clips, median ATE 0.051 m as given, 0.047 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:19 ok posed_loopwin_r03_T_devil110, 0.9 min (146 of 226)
+29 Dec 16:19       r03_T_devil110 window 4: 76.8-96.5 s, 80 frames (0 without matches), 13298 points, ATE 0.080 m as given, 0.078 m as saved, rotation 0.40 and 0.58 deg
+29 Dec 16:19       r03_T_devil110 window 5: 91.2-111.0 s, 80 frames (0 without matches), 15674 points, ATE 0.095 m as given, 0.093 m as saved, rotation 0.40 and 0.42 deg
+29 Dec 16:19       == posed_loopwin_r03_T_devil110: 6 windows of 1 clips, median ATE 0.075 m as given, 0.075 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:19 ok v4_seqsift_r07, 10.6 min (147 of 226)
+29 Dec 16:19       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 54/59/68 %, wrong 5/11/15 %, ATE of the largest map 1.1/1.2/2.2 m, under 3 m in 98 % of the repeats
+29 Dec 16:19       == v4_seqsift_r07: 10 clips, 2901 frames, 8 models
+29 Dec 16:19       main model: 10 of 10 players merged (at least 10 frames each), 2491 of 2901 frames registered (86 %; clean frames 88 %, other frames 78 %), ATE 87.5 units = 2.22 m, 415047 points
+29 Dec 16:19 ok posed_loopwin_r03_T_f0rz1k, 0.1 min (148 of 226)
+29 Dec 16:19       r03_T_f0rz1k window 0: 19.2-30.2 s, 45 frames (0 without matches), 5807 points, ATE 0.107 m as given, 0.102 m as saved, rotation 0.38 and 0.37 deg
+29 Dec 16:19       == posed_loopwin_r03_T_f0rz1k: 1 windows of 1 clips, median ATE 0.107 m as given, 0.102 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:20 ok posed_loopwin_r03_T_logga, 0.6 min (149 of 226)
+29 Dec 16:20       r03_T_logga window 4: 76.8-96.5 s, 80 frames (17 without matches), 12976 points, ATE 0.803 m as given, 0.080 m as saved, rotation 0.66 and 0.61 deg
+29 Dec 16:20       r03_T_logga window 5: 91.2-111.0 s, 80 frames (0 without matches), 16912 points, ATE 0.058 m as given, 0.052 m as saved, rotation 0.43 and 0.28 deg
+29 Dec 16:20       == posed_loopwin_r03_T_logga: 6 windows of 1 clips, median ATE 0.183 m as given, 0.085 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:20 ok posed_loopwin_r03_T_berty, 1.3 min (150 of 226)
+29 Dec 16:20       r03_T_berty window 3: 60.0-79.8 s, 80 frames (0 without matches), 24525 points, ATE 0.062 m as given, 0.062 m as saved, rotation 0.46 and 0.41 deg
+29 Dec 16:20       r03_T_berty window 4: 73.5-93.2 s, 80 frames (0 without matches), 16398 points, ATE 0.069 m as given, 0.068 m as saved, rotation 0.36 and 0.26 deg
+29 Dec 16:20       == posed_loopwin_r03_T_berty: 5 windows of 1 clips, median ATE 0.062 m as given, 0.062 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:20 ok posed_loopwin_r03_CT_allganja, 0.3 min (151 of 226)
+29 Dec 16:20       r03_CT_allganja window 0: 19.2-39.0 s, 80 frames (0 without matches), 13684 points, ATE 0.689 m as given, 0.654 m as saved, rotation 2.71 and 2.56 deg
+29 Dec 16:20       r03_CT_allganja window 1: 25.8-45.5 s, 80 frames (0 without matches), 18375 points, ATE 0.123 m as given, 0.118 m as saved, rotation 0.47 and 0.28 deg
+29 Dec 16:20       == posed_loopwin_r03_CT_allganja: 2 windows of 1 clips, median ATE 0.406 m as given, 0.386 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:20 ok posed_loopwin_r03_T_urugvay, 0.5 min (152 of 226)
+29 Dec 16:20       r03_T_urugvay window 4: 76.8-96.5 s, 80 frames (8 without matches), 13826 points, ATE 0.390 m as given, 0.069 m as saved, rotation 0.98 and 1.08 deg
+29 Dec 16:20       r03_T_urugvay window 5: 91.2-111.0 s, 80 frames (0 without matches), 11582 points, ATE 0.244 m as given, 0.185 m as saved, rotation 1.79 and 0.85 deg
+29 Dec 16:20       == posed_loopwin_r03_T_urugvay: 6 windows of 1 clips, median ATE 0.102 m as given, 0.066 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:21 ok posed_loopwin_r03_CT_uvuvwevwe, 0.3 min (153 of 226)
+29 Dec 16:21       r03_CT_uvuvwevwe window 2: 47.0-66.8 s, 80 frames (3 without matches), 9173 points, ATE 0.137 m as given, 0.120 m as saved, rotation 1.19 and 1.19 deg
+29 Dec 16:21       r03_CT_uvuvwevwe window 3: 60.8-80.5 s, 80 frames (0 without matches), 11939 points, ATE 0.062 m as given, 0.064 m as saved, rotation 0.88 and 0.85 deg
+29 Dec 16:21       == posed_loopwin_r03_CT_uvuvwevwe: 4 windows of 1 clips, median ATE 0.164 m as given, 0.155 m as saved; over 1 m: 1 as given, 1 as saved
+29 Dec 16:22 ok posed_loopwin_r03_CT_esco, 1.4 min (154 of 226)
+29 Dec 16:22       r03_CT_esco window 3: 60.2-80.0 s, 80 frames (0 without matches), 22600 points, ATE 0.043 m as given, 0.042 m as saved, rotation 0.19 and 0.21 deg
+29 Dec 16:22       r03_CT_esco window 4: 73.8-93.5 s, 80 frames (0 without matches), 24088 points, ATE 0.029 m as given, 0.028 m as saved, rotation 0.14 and 0.11 deg
+29 Dec 16:22       == posed_loopwin_r03_CT_esco: 5 windows of 1 clips, median ATE 0.042 m as given, 0.042 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:22 ok posed_loopwin_r03_CT_escq, 1.1 min (155 of 226)
+29 Dec 16:22       r03_CT_escq window 1: 27.8-47.5 s, 80 frames (0 without matches), 15980 points, ATE 0.064 m as given, 0.065 m as saved, rotation 2.10 and 2.14 deg
+29 Dec 16:22       r03_CT_escq window 2: 36.2-56.0 s, 80 frames (2 without matches), 13112 points, ATE 0.632 m as given, 0.611 m as saved, rotation 5.71 and 5.01 deg
+29 Dec 16:22       == posed_loopwin_r03_CT_escq: 3 windows of 1 clips, median ATE 0.119 m as given, 0.117 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:23 ok posed_loopwin_r03_CT_vovchik, 1.4 min (156 of 226)
+29 Dec 16:23       r03_CT_vovchik window 4: 75.8-95.5 s, 80 frames (0 without matches), 16900 points, ATE 0.083 m as given, 0.082 m as saved, rotation 0.64 and 0.50 deg
+29 Dec 16:23       r03_CT_vovchik window 5: 90.0-109.8 s, 80 frames (0 without matches), 10050 points, ATE 0.391 m as given, 0.361 m as saved, rotation 1.46 and 1.17 deg
+29 Dec 16:23       == posed_loopwin_r03_CT_vovchik: 6 windows of 1 clips, median ATE 0.058 m as given, 0.056 m as saved; over 1 m: 0 as given, 0 as saved
+29 Dec 16:26 ok v1_loopwin_r07, 4.3 min (157 of 226)
+29 Dec 16:26       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 39/42/43 %, wrong 31/47/48 %, ATE of the largest map 3.0/3.7/3.9 m, under 3 m in 12 % of the repeats
+29 Dec 16:26       == v1_loopwin_r07: 10 clips, 2901 frames, 1 models
+29 Dec 16:26       main model: 10 of 10 players merged (at least 10 frames each), 2889 of 2901 frames registered (100 %; clean frames 100 %, other frames 99 %), ATE 147.6 units = 3.75 m, 585175 points
+29 Dec 16:30 ok v1_loopwin_r03, 3.5 min (158 of 226)
+29 Dec 16:30       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 57/75/86 %, wrong 8/10/39 %, ATE of the largest map 1.3/1.3/3.3 m, under 3 m in 80 % of the repeats
+29 Dec 16:30       == v1_loopwin_r03: 10 clips, 2607 frames, 1 models
+29 Dec 16:30       main model: 10 of 10 players merged (at least 10 frames each), 2607 of 2607 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 49.8 units = 1.27 m, 652043 points
+29 Dec 16:33 ok v4_loopwin_r07, 10.0 min (159 of 226)
+29 Dec 16:33       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 71/74/76 %, wrong 10/12/16 %, ATE of the largest map 1.5/1.6/1.7 m, under 3 m in 100 % of the repeats
+29 Dec 16:33       == v4_loopwin_r07: 10 clips, 2901 frames, 1 models
+29 Dec 16:33       main model: 10 of 10 players merged (at least 10 frames each), 2884 of 2901 frames registered (99 %; clean frames 100 %, other frames 99 %), ATE 59.1 units = 1.50 m, 559483 points
+29 Dec 16:37 ok v4_loopwin_r03, 7.3 min (160 of 226)
+29 Dec 16:37       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 73/76/89 %, wrong 3/9/13 %, ATE of the largest map 0.8/0.9/1.1 m, under 3 m in 100 % of the repeats
+29 Dec 16:37       == v4_loopwin_r03: 10 clips, 2607 frames, 1 models
+29 Dec 16:37       main model: 10 of 10 players merged (at least 10 frames each), 2607 of 2607 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 36.7 units = 0.93 m, 625707 points
+29 Dec 16:46 FAILED loop_rounds, 9.0 min (trying it once more)
+29 Dec 16:46       2 windows, 2 to do
+29 Dec 16:46       bash: line 1: 20780 Killed                  /workspace/final_run/fast/env/bin/python /workspace/final_run/code/loopmap_windows.py run frames rounds.csv loopmap_rounds /workspace/final_run/weights/model.safetensors
+29 Dec 16:46       2 windows, 2 to do
+29 Dec 16:55 FAILED loop_rounds, 8.8 min (161 of 226)
+29 Dec 16:55       2 windows, 2 to do
+29 Dec 16:55       bash: line 1: 20827 Killed                  /workspace/final_run/fast/env/bin/python /workspace/final_run/code/loopmap_windows.py run frames rounds.csv loopmap_rounds /workspace/final_run/weights/model.safetensors
+29 Dec 16:55       2 windows, 2 to do
+29 Dec 16:55 left out loopround_r07: loop_rounds did not work
+29 Dec 16:55 left out loopround_r03: loop_rounds did not work
+29 Dec 16:56 recovering loop_rounds (camera only, 512 px)
+29 Dec 17:00 ok v6_seqsift_r07, 5.2 min (164 of 226)
+29 Dec 17:00       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 47/63/66 %, wrong 7/12/20 %, ATE of the largest map 1.5/2.1/8.5 m, under 3 m in 80 % of the repeats
+29 Dec 17:00       == v6_seqsift_r07: 10 clips, 2901 frames, 8 models
+29 Dec 17:00       main model: 10 of 10 players merged (at least 10 frames each), 2513 of 2901 frames registered (87 %; clean frames 89 %, other frames 80 %), ATE 83.4 units = 2.12 m, 415077 points
+29 Dec 17:00 ok v5_seqsift_r07, 5.4 min (165 of 226)
+29 Dec 17:00       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 52/62/65 %, wrong 14/17/27 %, ATE of the largest map 21.8/22.2/28.1 m, under 3 m in 0 % of the repeats
+29 Dec 17:00       == v5_seqsift_r07: 10 clips, 2901 frames, 8 models
+29 Dec 17:00       main model: 10 of 10 players merged (at least 10 frames each), 2491 of 2901 frames registered (86 %; clean frames 88 %, other frames 78 %), ATE 865.8 units = 21.99 m, 415047 points
+29 Dec 17:04 ok v1_seqsift_r03, 3.7 min (166 of 226)
+29 Dec 17:04       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 29/29/29 %, wrong 0/0/0 %, ATE of the largest map 0.1/2.8/2.9 m, under 3 m in 98 % of the repeats
+29 Dec 17:04       == v1_seqsift_r03: 10 clips, 2607 frames, 9 models
+29 Dec 17:04       main model: 8 of 10 players merged (at least 10 frames each), 952 of 2607 frames registered (37 %; clean frames 45 %, other frames 21 %), ATE 110.8 units = 2.81 m, 165696 points
+29 Dec 17:08 ok v2_seqsift_r03, 4.1 min (167 of 226)
+29 Dec 17:08       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 29/29/29 %, wrong 0/0/0 %, ATE of the largest map 0.1/0.2/0.2 m, under 3 m in 100 % of the repeats
+29 Dec 17:08       == v2_seqsift_r03: 10 clips, 2607 frames, 11 models
+29 Dec 17:08       main model: 6 of 10 players merged (at least 10 frames each), 609 of 2607 frames registered (23 %; clean frames 30 %, other frames 12 %), ATE 5.1 units = 0.13 m, 123345 points
+29 Dec 17:12 ok v3_seqsift_r03, 4.0 min (168 of 226)
+29 Dec 17:12       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 29/29/29 %, wrong 0/0/0 %, ATE of the largest map 0.1/0.1/0.1 m, under 3 m in 100 % of the repeats
+29 Dec 17:12       == v3_seqsift_r03: 10 clips, 2607 frames, 11 models
+29 Dec 17:12       main model: 6 of 10 players merged (at least 10 frames each), 609 of 2607 frames registered (23 %; clean frames 30 %, other frames 12 %), ATE 5.3 units = 0.13 m, 123345 points
+29 Dec 17:18 ok v4_seqsift_r03, 5.4 min (169 of 226)
+29 Dec 17:18       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 29/29/29 %, wrong 0/0/0 %, ATE of the largest map 0.1/0.1/0.1 m, under 3 m in 100 % of the repeats
+29 Dec 17:18       == v4_seqsift_r03: 10 clips, 2607 frames, 11 models
+29 Dec 17:18       main model: 6 of 10 players merged (at least 10 frames each), 609 of 2607 frames registered (23 %; clean frames 30 %, other frames 12 %), ATE 5.3 units = 0.13 m, 123345 points
+29 Dec 17:20 ok refined_seqsift_r07, 19.9 min (170 of 226)
+29 Dec 17:20       == refined_seqsift_r07: 10 clips, 2901 frames, 2 models
+29 Dec 17:20       main model: 10 of 10 players merged (at least 10 frames each), 2491 of 2901 frames registered (86 %; clean frames 88 %, other frames 78 %), ATE 85.5 units = 2.17 m, 412373 points
+29 Dec 17:21 ok v5_seqsift_r03, 3.6 min (171 of 226)
+29 Dec 17:21       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 29/29/29 %, wrong 0/0/0 %, ATE of the largest map 0.1/0.2/0.2 m, under 3 m in 100 % of the repeats
+29 Dec 17:21       == v5_seqsift_r03: 10 clips, 2607 frames, 11 models
+29 Dec 17:21       main model: 6 of 10 players merged (at least 10 frames each), 609 of 2607 frames registered (23 %; clean frames 30 %, other frames 12 %), ATE 5.1 units = 0.13 m, 123345 points
+29 Dec 17:24 ok v6_seqsift_r03, 3.6 min (172 of 226)
+29 Dec 17:24       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 29/29/29 %, wrong 0/0/0 %, ATE of the largest map 0.1/2.8/2.9 m, under 3 m in 98 % of the repeats
+29 Dec 17:24       == v6_seqsift_r03: 10 clips, 2607 frames, 9 models
+29 Dec 17:24       main model: 8 of 10 players merged (at least 10 frames each), 952 of 2607 frames registered (37 %; clean frames 45 %, other frames 21 %), ATE 110.8 units = 2.81 m, 165696 points
+29 Dec 17:29 ok refined_seqsift_r03, 8.1 min (173 of 226)
+29 Dec 17:29       == refined_seqsift_r03: 10 clips, 2607 frames, 4 models
+29 Dec 17:29       main model: 6 of 10 players merged (at least 10 frames each), 609 of 2607 frames registered (23 %; clean frames 30 %, other frames 12 %), ATE 3.5 units = 0.09 m, 122002 points
+29 Dec 17:37 ok v1_seqsift_all, 13.2 min (174 of 226)
+29 Dec 17:37       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 56/67/72 %, wrong 12/16/21 %, ATE of the largest map 7.5/8.0/18.1 m, under 3 m in 8 % of the repeats
+29 Dec 17:37       == v1_seqsift_all: 20 clips, 5508 frames, 7 models
+29 Dec 17:37       main model: 20 of 20 players merged (at least 10 frames each), 4995 of 5508 frames registered (91 %; clean frames 93 %, other frames 84 %), ATE 311.2 units = 7.91 m, 886670 points
+29 Dec 17:43 ok v2_seqsift_all, 13.7 min (175 of 226)
+29 Dec 17:43       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 58/69/78 %, wrong 3/8/11 %, ATE of the largest map 1.5/4.7/4.9 m, under 3 m in 20 % of the repeats
+29 Dec 17:43       == v2_seqsift_all: 20 clips, 5508 frames, 9 models
+29 Dec 17:43       main model: 20 of 20 players merged (at least 10 frames each), 4789 of 5508 frames registered (87 %; clean frames 90 %, other frames 80 %), ATE 188.4 units = 4.79 m, 857473 points
+29 Dec 17:53 ok v3_seqsift_all, 15.9 min (176 of 226)
+29 Dec 17:53       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 70/74/84 %, wrong 3/8/10 %, ATE of the largest map 1.4/4.4/4.7 m, under 3 m in 32 % of the repeats
+29 Dec 17:53       == v3_seqsift_all: 20 clips, 5508 frames, 9 models
+29 Dec 17:53       main model: 20 of 20 players merged (at least 10 frames each), 4789 of 5508 frames registered (87 %; clean frames 90 %, other frames 80 %), ATE 183.9 units = 4.67 m, 857473 points
+29 Dec 18:06 ok v5_seqsift_all, 13.8 min (177 of 226)
+29 Dec 18:06       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 58/69/77 %, wrong 7/12/19 %, ATE of the largest map 4.4/8.1/18.3 m, under 3 m in 5 % of the repeats
+29 Dec 18:06       == v5_seqsift_all: 20 clips, 5508 frames, 7 models
+29 Dec 18:06       main model: 20 of 20 players merged (at least 10 frames each), 4968 of 5508 frames registered (90 %; clean frames 93 %, other frames 83 %), ATE 314.9 units = 8.00 m, 886580 points
+29 Dec 18:20 ok v6_seqsift_all, 13.7 min (178 of 226)
+29 Dec 18:20       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 56/67/72 %, wrong 6/11/13 %, ATE of the largest map 1.8/4.6/4.8 m, under 3 m in 18 % of the repeats
+29 Dec 18:20       == v6_seqsift_all: 20 clips, 5508 frames, 9 models
+29 Dec 18:20       main model: 20 of 20 players merged (at least 10 frames each), 4749 of 5508 frames registered (86 %; clean frames 88 %, other frames 81 %), ATE 182.5 units = 4.64 m, 844108 points
+29 Dec 18:23 ok model_sift_r07_T_berty, 2.4 min (179 of 226)
+29 Dec 18:23       I20261229 18:23:02.510137 129379063337088 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 18:23       I20261229 18:23:02.511296 129379063337088 timer.cc:90] Elapsed time: 2.410 [minutes]
+29 Dec 18:23       incremental mapping of 423 frames from 1 clips: 4 models [294, 109, 40, 15], 2.4 min
+29 Dec 18:25 ok model_sift_r07_T_f0rz1k, 2.1 min (180 of 226)
+29 Dec 18:25       I20261229 18:25:05.732436 134802223554688 incremental_pipeline.cc:826] Keeping successful reconstruction
+29 Dec 18:25       I20261229 18:25:05.801184 134802223554688 timer.cc:90] Elapsed time: 2.030 [minutes]
+29 Dec 18:25       incremental mapping of 219 frames from 1 clips: 2 models [197, 22], 2.0 min
+29 Dec 18:28 ok v4_seqsift_all, 45.1 min (181 of 226)
+29 Dec 18:28       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 75/83/85 %, wrong 1/3/8 %, ATE of the largest map 1.2/1.4/4.4 m, under 3 m in 70 % of the repeats
+29 Dec 18:28       == v4_seqsift_all: 20 clips, 5508 frames, 7 models
+29 Dec 18:28       main model: 20 of 20 players merged (at least 10 frames each), 4968 of 5508 frames registered (90 %; clean frames 93 %, other frames 83 %), ATE 54.1 units = 1.38 m, 886580 points
+29 Dec 18:28 ok model_sift_r07_T_logga, 3.4 min (182 of 226)
+29 Dec 18:28       I20261229 18:28:28.306926 128477911769216 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 18:28       I20261229 18:28:28.307661 128477911769216 timer.cc:90] Elapsed time: 3.353 [minutes]
+29 Dec 18:28       incremental mapping of 431 frames from 1 clips: 6 models [136, 105, 61, 52, 42, 40], 3.4 min
+29 Dec 18:28 ok model_sift_r07_CT_allganja, 0.2 min (183 of 226)
+29 Dec 18:28       I20261229 18:28:39.218847 127283804909696 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 18:28       I20261229 18:28:39.219127 127283804909696 timer.cc:90] Elapsed time: 0.161 [minutes]
+29 Dec 18:28       incremental mapping of 76 frames from 1 clips: 2 models [53, 10], 0.2 min
+29 Dec 18:30 ok model_sift_r07_CT_esco, 2.3 min (184 of 226)
+29 Dec 18:30       I20261229 18:30:54.628945 129345424580736 incremental_pipeline.cc:826] Keeping successful reconstruction
+29 Dec 18:30       I20261229 18:30:55.007965 129345424580736 timer.cc:90] Elapsed time: 2.247 [minutes]
+29 Dec 18:30       incremental mapping of 185 frames from 1 clips: 1 models [184], 2.3 min
+29 Dec 18:31 ok model_sift_r07_T_urugvay, 3.4 min (185 of 226)
+29 Dec 18:31       I20261229 18:31:50.240926 136684065616000 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 18:31       I20261229 18:31:50.241683 136684065616000 timer.cc:90] Elapsed time: 3.375 [minutes]
+29 Dec 18:31       incremental mapping of 431 frames from 1 clips: 6 models [214, 124, 28, 21, 15, 15], 3.4 min
+29 Dec 18:32 ok model_sift_r07_CT_escq, 0.5 min (186 of 226)
+29 Dec 18:32       I20261229 18:32:21.196148 130473715298432 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 18:32       I20261229 18:32:21.196363 130473715298432 timer.cc:90] Elapsed time: 0.497 [minutes]
+29 Dec 18:32       incremental mapping of 132 frames from 1 clips: 1 models [117], 0.5 min
+29 Dec 18:35 ok model_sift_r07_CT_vovchik, 3.5 min (187 of 226)
+29 Dec 18:35       I20261229 18:35:53.852358 131721357967488 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 18:35       I20261229 18:35:53.852816 131721357967488 timer.cc:90] Elapsed time: 3.522 [minutes]
+29 Dec 18:35       incremental mapping of 143 frames from 1 clips: 2 models [94, 39], 3.5 min
+29 Dec 18:36 ok model_sift_r07_CT_uvuvwevwe, 5.9 min (188 of 226)
+29 Dec 18:36       I20261229 18:36:47.437152 133978098106496 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 18:36       I20261229 18:36:47.438148 133978098106496 timer.cc:90] Elapsed time: 5.848 [minutes]
+29 Dec 18:36       incremental mapping of 430 frames from 1 clips: 7 models [201, 159, 21, 19, 17, 14, 11], 5.9 min
+29 Dec 18:38 ok model_sift_r03_T_devil110, 2.9 min (189 of 226)
+29 Dec 18:38       I20261229 18:38:50.541142 126718715363456 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 18:38       I20261229 18:38:50.542059 126718715363456 timer.cc:90] Elapsed time: 2.923 [minutes]
+29 Dec 18:38       incremental mapping of 368 frames from 1 clips: 5 models [189, 64, 50, 36, 31], 2.9 min
+29 Dec 18:38 ok model_sift_r03_T_f0rz1k, 0.1 min (190 of 226)
+29 Dec 18:38       I20261229 18:38:55.807788 130748378337408 incremental_pipeline.cc:826] Keeping successful reconstruction
+29 Dec 18:38       I20261229 18:38:55.911713 130748378337408 timer.cc:90] Elapsed time: 0.070 [minutes]
+29 Dec 18:38       incremental mapping of 45 frames from 1 clips: 1 models [45], 0.1 min
+29 Dec 18:40 ok model_sift_r03_T_logga, 1.9 min (191 of 226)
+29 Dec 18:40       I20261229 18:40:51.959292 132981458505856 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 18:40       I20261229 18:40:51.959968 132981458505856 timer.cc:90] Elapsed time: 1.910 [minutes]
+29 Dec 18:40       incremental mapping of 368 frames from 1 clips: 3 models [194, 101, 36], 1.9 min
+29 Dec 18:41 ok model_sift_r03_T_berty, 5.1 min (192 of 226)
+29 Dec 18:41       W20261229 18:41:54.451285 132515831353472 incremental_pipeline.cc:821] Discarding reconstruction due to insufficient size
+29 Dec 18:41       I20261229 18:41:54.453258 132515831353472 timer.cc:90] Elapsed time: 5.094 [minutes]
+29 Dec 18:41       incremental mapping of 297 frames from 1 clips: 2 models [233, 57], 5.1 min
+29 Dec 18:42 ok model_sift_r03_T_urugvay, 1.3 min (193 of 226)
+29 Dec 18:42       I20261229 18:42:08.130537 134109562826880 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 18:42       I20261229 18:42:08.131136 134109562826880 timer.cc:90] Elapsed time: 1.254 [minutes]
+29 Dec 18:42       incremental mapping of 368 frames from 1 clips: 3 models [235, 102, 20], 1.3 min
+29 Dec 18:42 ok model_sift_r03_CT_allganja, 0.6 min (194 of 226)
+29 Dec 18:42       I20261229 18:42:30.282465 134308998865024 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 18:42       I20261229 18:42:30.282819 134308998865024 timer.cc:90] Elapsed time: 0.581 [minutes]
+29 Dec 18:42       incremental mapping of 106 frames from 1 clips: 2 models [73, 20], 0.6 min
+29 Dec 18:43 ok model_sift_r03_CT_uvuvwevwe, 0.8 min (195 of 226)
+29 Dec 18:43       I20261229 18:43:16.754157 139053241294976 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 18:43       I20261229 18:43:16.754694 139053241294976 timer.cc:90] Elapsed time: 0.750 [minutes]
+29 Dec 18:43       incremental mapping of 246 frames from 1 clips: 6 models [73, 54, 30, 27, 26, 13], 0.8 min
+29 Dec 18:44 ok model_sift_r03_CT_escq, 1.1 min (196 of 226)
+29 Dec 18:44       I20261229 18:44:21.533505 132415948591232 incremental_pipeline.cc:800] Discarding reconstruction due to no initial pair
+29 Dec 18:44       I20261229 18:44:21.533951 132415948591232 timer.cc:90] Elapsed time: 1.055 [minutes]
+29 Dec 18:44       incremental mapping of 148 frames from 1 clips: 2 models [115, 30], 1.1 min
+29 Dec 18:44 ok solo_sift_r07_T_devil110, 0.0 min (197 of 226)
+29 Dec 18:44       == solo_sift_r07_T_devil110: 1 clips, 431 frames, 7 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 265 of 431 frames registered (61 %; clean frames 42 %, other frames 92 %), ATE 53.0 units = 1.35 m, 32922 points
+29 Dec 18:44 ok solo_sift_r07_T_berty, 0.0 min (198 of 226)
+29 Dec 18:44       == solo_sift_r07_T_berty: 1 clips, 423 frames, 4 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 294 of 423 frames registered (70 %; clean frames 61 %, other frames 100 %), ATE 39.3 units = 1.00 m, 37296 points
+29 Dec 18:44 ok solo_sift_r07_T_f0rz1k, 0.0 min (199 of 226)
+29 Dec 18:44       == solo_sift_r07_T_f0rz1k: 1 clips, 219 frames, 2 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 197 of 219 frames registered (90 %; clean frames 91 %, other frames 0 %), ATE 4.3 units = 0.11 m, 30613 points
+29 Dec 18:44 ok solo_sift_r07_T_logga, 0.0 min (200 of 226)
+29 Dec 18:44       == solo_sift_r07_T_logga: 1 clips, 431 frames, 6 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 136 of 431 frames registered (32 %; clean frames 15 %, other frames 86 %), ATE 3.3 units = 0.08 m, 16625 points
+29 Dec 18:44 ok solo_sift_r07_CT_allganja, 0.0 min (201 of 226)
+29 Dec 18:44       == solo_sift_r07_CT_allganja: 1 clips, 76 frames, 2 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 53 of 76 frames registered (70 %; clean frames 85 %, other frames 0 %), ATE 3.2 units = 0.08 m, 6969 points
+29 Dec 18:44 ok solo_sift_r07_T_urugvay, 0.0 min (202 of 226)
+29 Dec 18:44       == solo_sift_r07_T_urugvay: 1 clips, 431 frames, 6 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 214 of 431 frames registered (50 %; clean frames 49 %, other frames 100 %), ATE 4.5 units = 0.11 m, 50630 points
+29 Dec 18:44 ok solo_sift_r07_CT_esco, 0.0 min (203 of 226)
+29 Dec 18:44       == solo_sift_r07_CT_esco: 1 clips, 185 frames, 1 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 184 of 185 frames registered (99 %; clean frames 99 %, other frames 100 %), ATE 2.2 units = 0.06 m, 27371 points
+29 Dec 18:44 ok solo_sift_r07_CT_uvuvwevwe, 0.0 min (204 of 226)
+29 Dec 18:44       == solo_sift_r07_CT_uvuvwevwe: 1 clips, 430 frames, 7 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 201 of 430 frames registered (47 %; clean frames 53 %, other frames 11 %), ATE 2.4 units = 0.06 m, 46162 points
+29 Dec 18:44 ok solo_sift_r07_CT_escq, 0.0 min (205 of 226)
+29 Dec 18:44       == solo_sift_r07_CT_escq: 1 clips, 132 frames, 1 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 117 of 132 frames registered (89 %; clean frames 92 %, other frames 77 %), ATE 4.0 units = 0.10 m, 18917 points
+29 Dec 18:44 ok solo_sift_r07_CT_vovchik, 0.0 min (206 of 226)
+29 Dec 18:44       == solo_sift_r07_CT_vovchik: 1 clips, 143 frames, 2 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 94 of 143 frames registered (66 %; clean frames 11 %, other frames 92 %), ATE 0.9 units = 0.02 m, 7511 points
+29 Dec 18:44 ok solo_sift_r03_T_devil110, 0.0 min (207 of 226)
+29 Dec 18:44       == solo_sift_r03_T_devil110: 1 clips, 368 frames, 5 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 189 of 368 frames registered (51 %; clean frames 52 %, other frames 50 %), ATE 3.0 units = 0.08 m, 47381 points
+29 Dec 18:44 ok solo_sift_r03_T_berty, 0.0 min (208 of 226)
+29 Dec 18:44       == solo_sift_r03_T_berty: 1 clips, 297 frames, 2 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 233 of 297 frames registered (78 %; clean frames 90 %, other frames 55 %), ATE 3.1 units = 0.08 m, 57645 points
+29 Dec 18:44 ok solo_sift_r03_T_f0rz1k, 0.0 min (209 of 226)
+29 Dec 18:44       == solo_sift_r03_T_f0rz1k: 1 clips, 45 frames, 1 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 45 of 45 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 3.3 units = 0.08 m, 5727 points
+29 Dec 18:44 ok solo_sift_r03_T_logga, 0.0 min (210 of 226)
+29 Dec 18:44       == solo_sift_r03_T_logga: 1 clips, 368 frames, 3 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 194 of 368 frames registered (53 %; clean frames 48 %, other frames 62 %), ATE 3.7 units = 0.09 m, 37496 points
+29 Dec 18:44 ok solo_sift_r03_T_urugvay, 0.0 min (211 of 226)
+29 Dec 18:44       == solo_sift_r03_T_urugvay: 1 clips, 368 frames, 3 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 235 of 368 frames registered (64 %; clean frames 36 %, other frames 90 %), ATE 5.7 units = 0.14 m, 30059 points
+29 Dec 18:44 ok solo_sift_r03_CT_allganja, 0.0 min (212 of 226)
+29 Dec 18:44       == solo_sift_r03_CT_allganja: 1 clips, 106 frames, 2 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 73 of 106 frames registered (69 %; clean frames 53 %, other frames 100 %), ATE 5.1 units = 0.13 m, 17980 points
+29 Dec 18:44 ok solo_sift_r03_CT_uvuvwevwe, 0.0 min (213 of 226)
+29 Dec 18:44       == solo_sift_r03_CT_uvuvwevwe: 1 clips, 246 frames, 6 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 73 of 246 frames registered (30 %; clean frames 18 %, other frames 35 %), ATE 2.5 units = 0.06 m, 10681 points
+29 Dec 18:44 ok solo_sift_r03_CT_escq, 0.0 min (214 of 226)
+29 Dec 18:44       == solo_sift_r03_CT_escq: 1 clips, 148 frames, 2 models
+29 Dec 18:44       main model: 1 of 1 players merged (at least 10 frames each), 115 of 148 frames registered (78 %; clean frames 100 %, other frames 68 %), ATE 3.6 units = 0.09 m, 21901 points
+29 Dec 18:49 ok model_sift_r03_CT_esco, 7.4 min (215 of 226)
+29 Dec 18:49       I20261229 18:49:33.688105 136494438260864 incremental_pipeline.cc:826] Keeping successful reconstruction
+29 Dec 18:49       I20261229 18:49:33.734877 136494438260864 timer.cc:90] Elapsed time: 7.400 [minutes]
+29 Dec 18:49       incremental mapping of 298 frames from 1 clips: 3 models [158, 143, 17], 7.4 min
+29 Dec 18:49 ok solo_sift_r03_CT_esco, 0.0 min (216 of 226)
+29 Dec 18:49       == solo_sift_r03_CT_esco: 1 clips, 298 frames, 3 models
+29 Dec 18:49       main model: 1 of 1 players merged (at least 10 frames each), 158 of 298 frames registered (53 %; clean frames 52 %, other frames 100 %), ATE 289.4 units = 7.35 m, 39080 points
+29 Dec 18:52 ok model_sift_r03_CT_vovchik, 7.9 min (217 of 226)
+29 Dec 18:52       I20261229 18:52:17.708472 132836187160704 incremental_pipeline.cc:826] Keeping successful reconstruction
+29 Dec 18:52       I20261229 18:52:17.844082 132836187160704 timer.cc:90] Elapsed time: 7.915 [minutes]
+29 Dec 18:52       incremental mapping of 363 frames from 1 clips: 2 models [277, 88], 7.9 min
+29 Dec 18:52 ok solo_sift_r03_CT_vovchik, 0.0 min (218 of 226)
+29 Dec 18:52       == solo_sift_r03_CT_vovchik: 1 clips, 363 frames, 2 models
+29 Dec 18:52       main model: 1 of 1 players merged (at least 10 frames each), 277 of 363 frames registered (76 %; clean frames 69 %, other frames 100 %), ATE 2.7 units = 0.07 m, 45389 points
+29 Dec 18:53 ok v1_sift_r07, 4.0 min (219 of 226)
+29 Dec 18:53       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 73/75/78 %, wrong 3/5/9 %, ATE of the largest map 0.8/0.9/19.4 m, under 3 m in 85 % of the repeats
+29 Dec 18:53       == v1_sift_r07: 10 clips, 2901 frames, 7 models
+29 Dec 18:53       main model: 10 of 10 players merged (at least 10 frames each), 2561 of 2901 frames registered (88 %; clean frames 91 %, other frames 80 %), ATE 35.7 units = 0.91 m, 412233 points
+29 Dec 18:57 ok v6_sift_r07, 3.9 min (220 of 226)
+29 Dec 18:57       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 74/75/78 %, wrong 3/5/9 %, ATE of the largest map 0.8/0.9/19.4 m, under 3 m in 88 % of the repeats
+29 Dec 18:57       == v6_sift_r07: 10 clips, 2901 frames, 7 models
+29 Dec 18:57       main model: 10 of 10 players merged (at least 10 frames each), 2561 of 2901 frames registered (88 %; clean frames 91 %, other frames 80 %), ATE 35.7 units = 0.91 m, 412233 points
+29 Dec 19:00 ok v4_sift_r07, 7.9 min (221 of 226)
+29 Dec 19:00       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 78/84/84 %, wrong 0/0/6 %, ATE of the largest map 0.3/0.4/19.9 m, under 3 m in 88 % of the repeats
+29 Dec 19:00       == v4_sift_r07: 10 clips, 2901 frames, 9 models
+29 Dec 19:00       main model: 10 of 10 players merged (at least 10 frames each), 2439 of 2901 frames registered (84 %; clean frames 86 %, other frames 77 %), ATE 13.8 units = 0.35 m, 395379 points
+29 Dec 19:00 ok v1_sift_r03, 2.9 min (222 of 226)
+29 Dec 19:00       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 39/47/83 %, wrong 0/8/17 %, ATE of the largest map 6.2/8.3/20.9 m, under 3 m in 5 % of the repeats
+29 Dec 19:00       == v1_sift_r03: 10 clips, 2607 frames, 3 models
+29 Dec 19:00       main model: 10 of 10 players merged (at least 10 frames each), 2429 of 2607 frames registered (93 %; clean frames 96 %, other frames 88 %), ATE 246.4 units = 6.26 m, 444163 points
+29 Dec 19:07 ok v4_sift_r03, 6.9 min (223 of 226)
+29 Dec 19:07       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 39/51/53 %, wrong 0/16/32 %, ATE of the largest map 4.3/21.3/24.8 m, under 3 m in 8 % of the repeats
+29 Dec 19:07       == v4_sift_r03: 10 clips, 2607 frames, 6 models
+29 Dec 19:07       main model: 10 of 10 players merged (at least 10 frames each), 2162 of 2607 frames registered (83 %; clean frames 92 %, other frames 66 %), ATE 973.7 units = 24.73 m, 410162 points
+29 Dec 19:10 ok v6_sift_r03, 3.4 min (224 of 226)
+29 Dec 19:10       40 repeats, each without a random 10 % of the usable joins (10/50/90 % values): right 39/46/83 %, wrong 0/8/17 %, ATE of the largest map 6.2/8.3/20.9 m, under 3 m in 5 % of the repeats
+29 Dec 19:10       == v6_sift_r03: 10 clips, 2607 frames, 3 models
+29 Dec 19:10       main model: 10 of 10 players merged (at least 10 frames each), 2429 of 2607 frames registered (93 %; clean frames 96 %, other frames 88 %), ATE 246.4 units = 6.26 m, 444163 points
+29 Dec 19:18 ok loop_rounds (recovered)
+29 Dec 19:18 recovering loopround_r07 (camera only, 512 px)
+29 Dec 19:18 ok loopround_r07 (recovered)
+29 Dec 19:18 recovering loopround_r03 (camera only, 512 px)
+29 Dec 19:18 ok loopround_r03 (recovered)
+29 Dec 19:18 Recovered loop_rounds, loopround_r07 and loopround_r03. Original skip messages superseded.
+29 Dec 19:18 ok refined_sift_r07, 18.5 min (225 of 226)
+29 Dec 19:18       == refined_sift_r07: 10 clips, 2901 frames, 3 models
+29 Dec 19:18       main model: 10 of 10 players merged (at least 10 frames each), 2439 of 2901 frames registered (84 %; clean frames 86 %, other frames 77 %), ATE 12.7 units = 0.32 m, 393808 points
+29 Dec 19:27 ok refined_sift_r03, 16.4 min (226 of 226)
+29 Dec 19:27       == refined_sift_r03: 10 clips, 2607 frames, 1 models
+29 Dec 19:27       main model: 10 of 10 players merged (at least 10 frames each), 2162 of 2607 frames registered (83 %; clean frames 92 %, other frames 66 %), ATE 973.5 units = 24.73 m, 409613 points

@@ -1,0 +1,100 @@
+Results of the final run, 29 December 2026, 19:27
+NVIDIA RTX A6000, 44 of 45 GB free; 8 processor cores, 42 GB of memory
+
+== round 8: share of the pictures placed, ATE of the whole map; each 20 s of a player alone: median ATE, how many are over 1 m, and the error of 1 s of movement
+run                             placed      ATE  window ATE   over 1 m  1 s error
+refined_r07                      99.8%   0.16 m     0.077 m    0 of  43    0.088 m
+final_r07                        99.8%   0.26 m     0.081 m    0 of  43    0.093 m
+v1_loopclip_r07                 100.0%   1.06 m     0.081 m    1 of  43    0.093 m
+v2_loopclip_r07                  99.8%   0.75 m     0.081 m    0 of  43    0.093 m
+v3_loopclip_r07                  99.8%   0.26 m     0.081 m    0 of  43    0.093 m
+v4_loopclip_r07                  99.8%   0.26 m     0.081 m    0 of  43    0.093 m
+v5_loopclip_r07                  99.8%   0.75 m     0.081 m    0 of  43    0.093 m
+v4_loopwin_r07                   99.4%   1.50 m     0.100 m    1 of  43    0.101 m
+loopround_r07                   100.0%   0.40 m     0.084 m    1 of  43    0.102 m
+v4_seqsift_r07                   85.9%   2.22 m     0.078 m    6 of  42    0.093 m
+refined_seqsift_r07              85.9%   2.17 m     0.076 m    5 of  42    0.091 m
+v4_sift_r07                      84.1%   0.35 m     0.068 m    3 of  42    0.088 m
+refined_sift_r07                 84.1%   0.32 m     0.064 m    2 of  42    0.085 m
+* one map per clip or round: the median of their ATEs
+
+== round 4: share of the pictures placed, ATE of the whole map; each 20 s of a player alone: median ATE, how many are over 1 m, and the error of 1 s of movement
+run                             placed      ATE  window ATE   over 1 m  1 s error
+refined_r03                      99.4%   0.25 m     0.086 m    0 of  37    0.089 m
+final_r03                        99.4%   0.46 m     0.073 m    0 of  37    0.085 m
+v1_loopclip_r03                 100.0%   0.97 m     0.070 m    1 of  37    0.085 m
+v2_loopclip_r03                  99.4%   1.08 m     0.070 m    0 of  37    0.086 m
+v3_loopclip_r03                  99.4%   0.46 m     0.073 m    0 of  37    0.085 m
+v4_loopclip_r03                  99.4%   0.46 m     0.073 m    0 of  37    0.085 m
+v5_loopclip_r03                  99.4%   1.08 m     0.070 m    0 of  37    0.086 m
+v4_loopwin_r03                  100.0%   0.93 m     0.082 m    0 of  37    0.092 m
+loopround_r03                   100.0%   2.71 m     0.086 m    5 of  37    0.105 m
+v4_seqsift_r03                   23.4%   0.13 m     0.054 m    0 of  10    0.068 m
+refined_seqsift_r03              23.4%   0.08 m     0.042 m    0 of  10    0.058 m
+v4_sift_r03                      82.9%  24.73 m     0.069 m    4 of  34    0.089 m
+refined_sift_r03                 82.9%  24.73 m     0.067 m    4 of  34    0.084 m
+* one map per clip or round: the median of their ATEs
+
+== both rounds in one map: share of the pictures placed, ATE of the whole map; each 20 s of a player alone: median ATE, how many are over 1 m, and the error of 1 s of movement
+run                             placed      ATE  window ATE   over 1 m  1 s error
+refined_all                      99.6%   0.17 m     0.066 m    0 of  80    0.083 m
+final_all                        99.6%   0.24 m     0.078 m    0 of  80    0.092 m
+v1_loopclip_all                 100.0%   1.16 m     0.080 m    2 of  80    0.092 m
+v2_loopclip_all                  99.6%   1.04 m     0.080 m    0 of  80    0.092 m
+v3_loopclip_all                  99.6%   0.24 m     0.078 m    0 of  80    0.092 m
+v4_loopclip_all                  99.6%   0.24 m     0.078 m    0 of  80    0.092 m
+v5_loopclip_all                  99.6%   1.04 m     0.080 m    0 of  80    0.092 m
+v4_seqsift_all                   90.2%   1.37 m     0.073 m    4 of  79    0.090 m
+* one map per clip or round: the median of their ATEs
+
+== each player alone (LoopMap on the whole clip, our SIFT with matches close in time, our SIFT with all matches)
+run                             placed      ATE  window ATE   over 1 m  1 s error
+solo_loopclip_{clip}             99.4%  0.17 m*     0.078 m    1 of  80    0.089 m
+solo_seqsift_{clip}              46.2%  0.09 m*     0.062 m    2 of  46    0.081 m
+solo_sift_{clip}                 60.8%  0.09 m*     0.062 m    4 of  60    0.082 m
+* one map per clip or round: the median of their ATEs
+
+== repeats without a random tenth of the joins: ATE of the largest map (10, 50 and 90 % of the repeats), how often it is under 3 m, then the median share of the pictures in the largest map and within 1 m of the truth
+loopclip  round 8  joined without checks      0.86   1.06   1.21 m  100 %  100 %   70 %
+loopclip  round 8  + no player may jump       0.70   0.78   0.88 m  100 %  100 %   87 %
+loopclip  round 8  + all joins together       0.26   0.28   0.35 m  100 %  100 %  100 %
+loopclip  round 8  + vote                     0.26   0.28   0.35 m  100 %  100 %  100 %
+loopclip  round 8  maps cut, jumps allowed    0.70   0.78   0.88 m  100 %  100 %   87 %
+loopclip  round 4  joined without checks      0.83   0.97   1.24 m  100 %  100 %   73 %
+loopclip  round 4  + no player may jump       1.04   1.11   1.32 m  100 %   99 %   79 %
+loopclip  round 4  + all joins together       0.41   0.48   1.35 m  100 %   99 %   93 %
+loopclip  round 4  + vote                     0.41   0.48   1.35 m  100 %   99 %   93 %
+loopclip  round 4  maps cut, jumps allowed    1.04   1.11   1.32 m  100 %   99 %   79 %
+loopclip  both     joined without checks      1.05   1.15   1.39 m  100 %  100 %   61 %
+loopclip  both     + no player may jump       0.84   1.02   1.09 m  100 %  100 %   71 %
+loopclip  both     + all joins together       0.24   0.25   0.26 m  100 %  100 %   99 %
+loopclip  both     + vote                     0.24   0.25   0.26 m  100 %  100 %   99 %
+loopclip  both     maps cut, jumps allowed    0.84   1.02   1.09 m  100 %  100 %   71 %
+loopwin   round 8  joined without checks      2.98   3.75   3.95 m   12 %  100 %   42 %
+loopwin   round 8  + vote                     1.52   1.58   1.75 m  100 %   99 %   74 %
+loopwin   round 4  joined without checks      1.26   1.36   3.50 m   80 %  100 %   75 %
+loopwin   round 4  + vote                     0.76   0.86   1.38 m  100 %  100 %   76 %
+seqsift   round 8  joined without checks      2.38   6.08  22.19 m   50 %   85 %   63 %
+seqsift   round 8  + no player may jump       0.91   1.10   8.16 m   85 %   77 %   66 %
+seqsift   round 8  + all joins together       1.12   1.26   8.02 m   85 %   77 %   59 %
+seqsift   round 8  + vote                     1.08   1.24   2.23 m   98 %   77 %   59 %
+seqsift   round 8  maps cut, jumps allowed   21.83  22.26  28.16 m    0 %   84 %   62 %
+seqsift   round 8  no jumps, maps not cut     1.50   2.11   8.92 m   80 %   78 %   63 %
+seqsift   round 4  joined without checks      0.15   2.81   2.93 m   98 %   34 %   29 %
+seqsift   round 4  + no player may jump       0.14   0.15   0.16 m  100 %   29 %   29 %
+seqsift   round 4  + all joins together       0.11   0.11   0.12 m  100 %   29 %   29 %
+seqsift   round 4  + vote                     0.11   0.11   0.12 m  100 %   29 %   29 %
+seqsift   round 4  maps cut, jumps allowed    0.14   0.15   0.16 m  100 %   29 %   29 %
+seqsift   round 4  no jumps, maps not cut     0.15   2.81   2.93 m   98 %   34 %   29 %
+seqsift   both     joined without checks      7.85   7.97  18.17 m    8 %   90 %   67 %
+seqsift   both     + no player may jump       1.53   4.67   4.86 m   20 %   87 %   69 %
+seqsift   both     + all joins together       1.37   4.44   4.73 m   32 %   87 %   74 %
+seqsift   both     + vote                     1.28   1.37   4.48 m   70 %   89 %   83 %
+seqsift   both     maps cut, jumps allowed    4.41   8.09  18.32 m    5 %   89 %   69 %
+seqsift   both     no jumps, maps not cut     1.80   4.64   4.80 m   18 %   85 %   67 %
+sift      round 8  joined without checks      0.82   0.90  19.57 m   85 %   88 %   75 %
+sift      round 8  + vote                     0.30   0.35  19.90 m   88 %   84 %   84 %
+sift      round 8  no jumps, maps not cut     0.82   0.90  19.57 m   88 %   88 %   75 %
+sift      round 4  joined without checks      6.17   8.39  20.98 m    5 %   54 %   50 %
+sift      round 4  + vote                     4.29  22.06  24.81 m    8 %   66 %   51 %
+sift      round 4  no jumps, maps not cut     6.17   8.39  20.98 m    5 %   54 %   47 %
