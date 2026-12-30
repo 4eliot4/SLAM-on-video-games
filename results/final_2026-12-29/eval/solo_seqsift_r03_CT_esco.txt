@@ -1,0 +1,6 @@
+== solo_seqsift_r03_CT_esco: 1 clips, 298 frames, 4 models
+  main model: 1 of 1 players merged (at least 10 frames each), 140 of 298 frames registered (47 %; clean frames 48 %, other frames 0 %), ATE 1.8 units = 0.04 m, 15537 points
+    r03_CT_esco: 140 of 298 frames, 31.5-66.2 s, ATE 1.8 units (0.08 % of 2202), median 0.6, alone 1.8, rotation 0.4 deg
+  other model: 107 frames, players r03_CT_esco 107, ATE 55.7
+  other model: 31 frames, players r03_CT_esco 31, ATE 100.2
+  other model: 17 frames, players r03_CT_esco 17, ATE 1.0

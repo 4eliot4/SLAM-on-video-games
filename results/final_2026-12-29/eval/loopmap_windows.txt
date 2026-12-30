@@ -1,0 +1,8 @@
+method                    windows  placed  median ATE  1 s error  over 1 m
+loopmap                     37/37  100.0%     0.074 m    0.089 m         0
+colmap                      37/37   87.5%     0.089 m    0.107 m        11
+refined_r03                 37/37   99.0%     0.086 m    0.089 m         0
+final_r03                   37/37   99.0%     0.073 m    0.085 m         0
+refined_all                 37/37   99.0%     0.064 m    0.083 m         0
+loopround_r03               37/37   99.6%     0.086 m    0.105 m         6
+solo_loopclip_{clip}        37/37   98.4%     0.067 m    0.080 m         0

@@ -803,7 +803,7 @@ cd ~/cs2 && bash night4/run_night4.sh ba_sift_noloop_r03 table_end < /dev/null 2
 
 ## Part N: the final run
 
-The final run needs a GPU with 24 GB or more, so it does not run on the laptop. Its folder has everything except the pictures and LoopMap's weights, and its own steps: [final_run/README.md](../final_run/README.md). What it is built on is in [results_joins.md](results_joins.md).
+The final run needs a GPU with 24 GB or more, so it does not run on the laptop. Its folder has everything except the pictures and LoopMap's weights, and its own steps: [final_run/README.md](../final_run/README.md). What it is built on is in [results_joins.md](results_joins.md), and its results are in [results_final.md](results_final.md).
 
 The pictures for it (`loopmap_frames.tar`, 371 MB) are the frames of Part L. To pack them again in WSL:
 

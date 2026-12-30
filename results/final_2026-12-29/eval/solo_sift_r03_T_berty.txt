@@ -1,0 +1,4 @@
+== solo_sift_r03_T_berty: 1 clips, 297 frames, 2 models
+  main model: 1 of 1 players merged (at least 10 frames each), 233 of 297 frames registered (78 %; clean frames 90 %, other frames 55 %), ATE 3.1 units = 0.08 m, 57645 points
+    r03_T_berty: 233 of 297 frames, 19.2-77.2 s, ATE 3.1 units (0.04 % of 7294), median 2.3, alone 3.1, rotation 0.2 deg
+  other model: 57 frames, players r03_T_berty 57, ATE 3.3

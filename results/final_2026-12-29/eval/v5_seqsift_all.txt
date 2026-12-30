@@ -1,0 +1,28 @@
+== v5_seqsift_all: 20 clips, 5508 frames, 7 models
+  main model: 20 of 20 players merged (at least 10 frames each), 4968 of 5508 frames registered (90 %; clean frames 93 %, other frames 83 %), ATE 314.9 units = 8.00 m, 886580 points
+    r03_CT_allganja: 93 of 106 frames, 19.2-45.5 s, ATE 165.1 units (3.36 % of 4913), median 160.4, alone 61.3, rotation 4.1 deg
+    r03_CT_esco: 290 of 298 frames, 19.2-93.5 s, ATE 497.6 units (6.05 % of 8228), median 264.4, alone 251.3, rotation 5.6 deg
+    r03_CT_escq: 144 of 148 frames, 19.2-56.0 s, ATE 75.5 units (1.48 % of 5107), median 52.4, alone 3.8, rotation 4.1 deg
+    r03_CT_uvuvwevwe: 185 of 246 frames, 19.2-80.5 s, ATE 505.5 units (6.05 % of 8350), median 113.1, alone 261.8, rotation 3.9 deg
+    r03_CT_vovchik: 363 of 363 frames, 19.2-109.8 s, ATE 149.1 units (1.71 % of 8720), median 153.0, alone 11.8, rotation 4.1 deg
+    r03_T_berty: 288 of 297 frames, 19.2-93.2 s, ATE 718.4 units (8.26 % of 8702), median 98.6, alone 313.0, rotation 4.2 deg
+    r03_T_devil110: 342 of 368 frames, 21.2-111.0 s, ATE 404.2 units (3.56 % of 11361), median 139.5, alone 354.7, rotation 4.2 deg
+    r03_T_f0rz1k: 45 of 45 frames, 19.2-30.2 s, ATE 172.6 units (7.05 % of 2449), median 180.1, alone 3.3, rotation 4.1 deg
+    r03_T_logga: 331 of 368 frames, 19.2-111.0 s, ATE 464.2 units (3.03 % of 15336), median 140.7, alone 441.5, rotation 4.3 deg
+    r03_T_urugvay: 357 of 368 frames, 19.2-110.8 s, ATE 140.5 units (1.39 % of 10076), median 122.8, alone 27.3, rotation 5.6 deg
+    r07_CT_allganja: 63 of 76 frames, 2.2-41.8 s, ATE 132.7 units (4.18 % of 3172), median 127.3, alone 3.8, rotation 4.0 deg
+    r07_CT_esco: 184 of 185 frames, 2.2-48.2 s, ATE 86.0 units (1.47 % of 5857), median 63.3, alone 40.5, rotation 4.2 deg
+    r07_CT_escq: 100 of 132 frames, 4.2-43.5 s, ATE 127.1 units (1.92 % of 6629), median 111.0, alone 41.8, rotation 4.2 deg
+    r07_CT_uvuvwevwe: 409 of 430 frames, 2.2-109.5 s, ATE 281.1 units (2.04 % of 13793), median 165.8, alone 261.2, rotation 4.3 deg
+    r07_CT_vovchik: 39 of 143 frames, 4.0-13.5 s, ATE 125.0 units (6.65 % of 1879), median 114.3, alone 2.0, rotation 4.1 deg
+    r07_T_berty: 415 of 423 frames, 2.2-109.8 s, ATE 208.6 units (1.42 % of 14644), median 125.4, alone 181.3, rotation 5.0 deg
+    r07_T_devil110: 374 of 431 frames, 2.2-103.5 s, ATE 111.8 units (0.86 % of 12964), median 102.7, alone 27.5, rotation 4.4 deg
+    r07_T_f0rz1k: 218 of 219 frames, 2.2-56.8 s, ATE 113.0 units (2.00 % of 5653), median 113.0, alone 8.4, rotation 4.6 deg
+    r07_T_logga: 366 of 431 frames, 2.2-98.8 s, ATE 156.7 units (1.04 % of 15121), median 119.8, alone 34.8, rotation 4.1 deg
+    r07_T_urugvay: 362 of 431 frames, 2.2-109.8 s, ATE 134.4 units (0.92 % of 14578), median 103.7, alone 16.1, rotation 4.1 deg
+  other model: 53 frames, players r07_T_logga 38, r07_T_urugvay 15, ATE 2.2
+  other model: 94 frames, players r07_CT_vovchik 94, ATE 0.9
+  other model: 27 frames, players r03_CT_uvuvwevwe 27, ATE 1.3
+  other model: 21 frames, players r07_T_urugvay 21, ATE 4.4
+  other model: 17 frames, players r07_T_devil110 17, ATE 5.3
+  ... and 1 smaller models
