@@ -1,0 +1,24 @@
+{
+  "frames": 540,
+  "duration_s": 18.0,
+  "tracking_ok_frames": 438,
+  "tracking_ok_percent": 81.11,
+  "state_counts": {
+    "0": 1,
+    "1": 9,
+    "2": 438,
+    "3": 91,
+    "4": 1
+  },
+  "map_ids_observed": [
+    0,
+    1
+  ],
+  "longest_contiguous_tracking_s": 9.167,
+  "median_track_call_ms": 11.8,
+  "source_start_s_approx": 156.0,
+  "ground_truth_available": false,
+  "accuracy_measured": false,
+  "trajectory_units": "arbitrary monocular scale; independent maps cannot be combined directly",
+  "tracking_ok_definition": "upstream state == 2; indicates tracker status, not ground-truth accuracy"
+}

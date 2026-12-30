@@ -1,0 +1,8 @@
+== solo_sift_r07_T_urugvay: 1 clips, 431 frames, 6 models
+  main model: 1 of 1 players merged (at least 10 frames each), 214 of 431 frames registered (50 %; clean frames 49 %, other frames 100 %), ATE 3.6 units = 0.09 m, 50100 points
+    r07_T_urugvay: 214 of 431 frames, 2.2-107.5 s, ATE 3.6 units (0.03 % of 13994), median 3.0, alone 3.6, rotation 0.1 deg
+  other model: 124 frames, players r07_T_urugvay 124, ATE 1.9
+  other model: 28 frames, players r07_T_urugvay 28, ATE 4.7
+  other model: 21 frames, players r07_T_urugvay 21, ATE 4.4
+  other model: 15 frames, players r07_T_urugvay 15, ATE 20.3
+  other model: 15 frames, players r07_T_urugvay 15, ATE 1.9

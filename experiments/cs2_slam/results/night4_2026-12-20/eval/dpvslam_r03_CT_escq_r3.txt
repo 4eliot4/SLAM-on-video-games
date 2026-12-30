@@ -1,0 +1,3 @@
+== dpvslam_r03_CT_escq_r3: 1 clips, 555 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 555 of 555 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 226.2 units = 5.75 m, 0 points
+    r03_CT_escq: 555 of 555 frames, 19.1-56.0 s, ATE 226.2 units (4.42 % of 5124), median 147.5, alone 226.2, rotation 56.8 deg

@@ -1,0 +1,19 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=zyeUfeHmA3Q",
+  "requested_source_start_s": 132,
+  "download_requested_duration_s": 60,
+  "analysis_duration_s": 30.0,
+  "analysis_frames": 900,
+  "fps": 30,
+  "resolution": [
+    960,
+    540
+  ],
+  "camera_parameters": "assumed pinhole, centered principal point, square pixels, zero distortion; not calibrated",
+  "hfov_degrees_candidates": [
+    90,
+    103
+  ],
+  "ground_truth": null,
+  "upstream_commit": "4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4"
+}

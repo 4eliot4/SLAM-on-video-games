@@ -1,0 +1,269 @@
+clipC2_dpvo, 42 to 61.9 s: ATE 0.06 % of path (rmse 2.3 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_dpvslam, 42 to 61.9 s: ATE 0.07 % of path (rmse 2.6 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_mast3r_nocalib, 42 to 61.9 s: fewer than 3 poses, skipped
+clipC2_orbslam3, 42 to 61.9 s: fewer than 3 poses, skipped
+clipC2_orbslam3big, 42 to 61.9 s: ATE 0.12 % of path (rmse 4.2 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_vggtslam, 42 to 61.9 s: ATE 2.09 % of path (rmse 76.3 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_vipe, 42 to 61.9 s: ATE 0.18 % of path (rmse 6.6 of 3656 units; poses from 42.0 to 61.9 s)
+clipC_dpvo, 42 to 61.9 s: ATE 4.96 % of path (rmse 181.5 of 3656 units; poses from 42.0 to 61.9 s)
+clipC_dpvslam, 42 to 61.9 s: ATE 4.54 % of path (rmse 165.8 of 3656 units; poses from 42.0 to 61.9 s)
+clipC_orbslam3, 42 to 61.9 s: fewer than 3 poses, skipped
+clipC_orbslam3big, 42 to 61.9 s: fewer than 3 poses, skipped
+clipC_vggtslam, 42 to 61.9 s: ATE 1.58 % of path (rmse 54.4 of 3444 units; poses from 42.7 to 61.8 s)
+clipD2_dpvo, 11.9 to 26.7 s: ATE 0.10 % of path (rmse 1.1 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2_dpvslam, 11.9 to 26.7 s: ATE 0.11 % of path (rmse 1.2 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2_mast3r_nocalib, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD2_orbslam3, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD2_orbslam3big, 11.9 to 26.7 s: ATE 0.09 % of path (rmse 1.0 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2_vggtslam, 11.9 to 26.7 s: ATE 4.18 % of path (rmse 41.6 of 995 units; poses from 12.3 to 26.3 s)
+clipD_dpvo, 11.9 to 26.7 s: ATE 15.51 % of path (rmse 166.3 of 1072 units; poses from 11.9 to 26.7 s)
+clipD_dpvslam, 11.9 to 26.7 s: ATE 10.73 % of path (rmse 115.0 of 1072 units; poses from 11.9 to 26.7 s)
+clipD_mast3r_nocalib, 11.9 to 26.7 s: ATE 15.95 % of path (rmse 164.9 of 1034 units; poses from 12.3 to 26.7 s)
+clipD_orbslam3, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD_orbslam3big, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD_vggtslam, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD_dpvo distinct positions in the first 450 frames: 432
+clipD2_dpvo distinct positions in the first 450 frames: 436
+clip1_dpvo: Tracked 100 % | ATE 6.10 % of path (rmse 706.4 of 11573 units) | Speed 10.5 fps (1666 frames in 159 s) | Peak GPU 2.1 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clip1_dpvor2: Tracked 100 % | ATE 3.94 % of path (rmse 455.9 of 11573 units) | Speed 10.7 fps (1666 frames in 156 s) | Peak GPU 2.1 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clip1_dpvor3: Tracked 100 % | ATE 4.65 % of path (rmse 537.9 of 11573 units) | Speed 10.7 fps (1666 frames in 156 s) | Peak GPU 2.1 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clip1_dpvslam: Tracked 100 % | ATE 4.35 % of path (rmse 503.4 of 11573 units) | Speed 9.7 fps (1666 frames in 172 s) | Peak GPU 2.7 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clip1_dpvslamr2: Tracked 100 % | ATE 3.70 % of path (rmse 428.7 of 11573 units) | Speed 9.3 fps (1666 frames in 179 s) | Peak GPU 3.2 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clip1_dpvslamr3: Tracked 100 % | ATE 5.47 % of path (rmse 633.5 of 11573 units) | Speed 9.9 fps (1666 frames in 169 s) | Peak GPU 2.8 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clip1_mast3r_calib: Tracked 25 % | ATE 2.55 % of path (rmse 24.9 of 974 units) | Speed 5.3 fps (1666 frames in 312 s) | Peak GPU 7.1 GB
+  21 poses from 0.0 to 27.4 s (the clip is 111.0 s)
+  no pose from 0.0 to 4.4 s, while the player moved 0 units and turned 37 degrees
+  no pose from 5.4 to 12.5 s, while the player moved 0 units and turned 16 degrees
+  no pose from 12.5 to 19.3 s, while the player moved 31 units and turned 22 degrees
+  no pose from 21.3 to 25.8 s, while the player moved 198 units and turned 76 degrees
+  no pose from 27.4 to 111.0 s, while the player moved 10604 units and turned 3395 degrees
+clip1_mast3r_nocalib: Tracked 62 % | ATE 2.64 % of path (rmse 183.6 of 6954 units) | Speed 3.2 fps (1666 frames in 522 s) | Peak GPU 7.8 GB
+  100 poses from 0.0 to 69.1 s (the clip is 111.0 s)
+  no pose from 0.0 to 4.4 s, while the player moved 0 units and turned 37 degrees
+  no pose from 5.4 to 12.5 s, while the player moved 0 units and turned 18 degrees
+  no pose from 12.5 to 19.3 s, while the player moved 31 units and turned 21 degrees
+  no pose from 21.3 to 25.8 s, while the player moved 198 units and turned 76 degrees
+  no pose from 32.9 to 35.9 s, while the player moved 320 units and turned 25 degrees
+  no pose from 35.9 to 38.1 s, while the player moved 213 units and turned 20 degrees
+  no pose from 54.3 to 56.6 s, while the player moved 266 units and turned 20 degrees
+  no pose from 62.1 to 65.4 s, while the player moved 288 units and turned 71 degrees
+  no pose from 69.1 to 111.0 s, while the player moved 4627 units and turned 2237 degrees
+clip1_orbslam3: Tracked 3 % | ATE 0.41 % of path (rmse 1.6 of 400 units) | Speed 65.5 fps (1666 frames in 25 s) | Peak GPU: no log
+  29 poses from 107.4 to 111.0 s (the clip is 111.0 s)
+  no pose from 0.0 to 107.4 s, while the player moved 11172 units and turned 3884 degrees
+clip1_orbslam3big: Tracked 31 % | ATE 0.10 % of path (rmse 4.7 of 4607 units) | Speed 65.5 fps (1666 frames in 25 s) | Peak GPU: no log
+  141 poses from 31.1 to 65.3 s (the clip is 111.0 s)
+  no pose from 0.0 to 31.1 s, while the player moved 1930 units and turned 770 degrees
+  no pose from 65.3 to 111.0 s, while the player moved 5039 units and turned 2625 degrees
+clip1_orbslam3r2: Tracked 3 % | ATE 0.40 % of path (rmse 1.6 of 396 units) | Speed 63.0 fps (1666 frames in 26 s) | Peak GPU: no log
+  31 poses from 107.5 to 111.0 s (the clip is 111.0 s)
+  no pose from 0.0 to 107.5 s, while the player moved 11175 units and turned 3884 degrees
+clip1_orbslam3r2big: Tracked 17 % | ATE 0.20 % of path (rmse 5.3 of 2637 units) | Speed 63.0 fps (1666 frames in 26 s) | Peak GPU: no log
+  81 poses from 44.3 to 63.4 s (the clip is 111.0 s)
+  no pose from 0.0 to 44.3 s, while the player moved 3762 units and turned 962 degrees
+  no pose from 63.4 to 111.0 s, while the player moved 5177 units and turned 2642 degrees
+clip1_orbslam3r3: Tracked 5 % | ATE 1.08 % of path (rmse 6.4 of 587 units) | Speed 63.1 fps (1666 frames in 26 s) | Peak GPU: no log
+  28 poses from 105.1 to 111.0 s (the clip is 111.0 s)
+  no pose from 0.0 to 105.1 s, while the player moved 10986 units and turned 3855 degrees
+clip1_orbslam3r3big: Tracked 29 % | ATE 0.09 % of path (rmse 4.0 of 4468 units) | Speed 63.1 fps (1666 frames in 26 s) | Peak GPU: no log
+  140 poses from 31.1 to 63.4 s (the clip is 111.0 s)
+  no pose from 0.0 to 31.1 s, while the player moved 1930 units and turned 770 degrees
+  no pose from 63.4 to 111.0 s, while the player moved 5177 units and turned 2642 degrees
+clip1_vggtslam: Tracked 100 % | ATE 2.60 % of path (rmse 300.4 of 11573 units) | Speed 1.1 fps (1666 frames in 1510 s) | Peak GPU 5.3 GB
+  266 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+  no pose from 0.0 to 4.4 s, while the player moved 0 units and turned 37 degrees
+  no pose from 5.3 to 12.5 s, while the player moved 0 units and turned 21 degrees
+  no pose from 12.5 to 19.3 s, while the player moved 17 units and turned 11 degrees
+  no pose from 21.6 to 25.3 s, while the player moved 143 units and turned 17 degrees
+  no pose from 32.9 to 35.3 s, while the player moved 211 units and turned 13 degrees
+  no pose from 47.7 to 50.1 s, while the player moved 157 units and turned 8 degrees
+  no pose from 51.7 to 54.1 s, while the player moved 210 units and turned 23 degrees
+  no pose from 55.3 to 57.5 s, while the player moved 320 units and turned 11 degrees
+  no pose from 62.6 to 65.3 s, while the player moved 216 units and turned 19 degrees
+  no pose from 87.3 to 89.7 s, while the player moved 165 units and turned 13 degrees
+  no pose from 98.8 to 100.9 s, while the player moved 0 units and turned 40 degrees
+clip1_vggtslamr2: Tracked 100 % | ATE 2.60 % of path (rmse 300.4 of 11573 units) | Speed 14.0 fps (1666 frames in 119 s) | Peak GPU 5.3 GB
+  266 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+  no pose from 0.0 to 4.4 s, while the player moved 0 units and turned 37 degrees
+  no pose from 5.3 to 12.5 s, while the player moved 0 units and turned 21 degrees
+  no pose from 12.5 to 19.3 s, while the player moved 17 units and turned 11 degrees
+  no pose from 21.6 to 25.3 s, while the player moved 143 units and turned 17 degrees
+  no pose from 32.9 to 35.3 s, while the player moved 211 units and turned 13 degrees
+  no pose from 47.7 to 50.1 s, while the player moved 157 units and turned 8 degrees
+  no pose from 51.7 to 54.1 s, while the player moved 210 units and turned 23 degrees
+  no pose from 55.3 to 57.5 s, while the player moved 320 units and turned 11 degrees
+  no pose from 62.6 to 65.3 s, while the player moved 216 units and turned 19 degrees
+  no pose from 87.3 to 89.7 s, while the player moved 165 units and turned 13 degrees
+  no pose from 98.8 to 100.9 s, while the player moved 0 units and turned 40 degrees
+clip1_vipe: Tracked 100 % | ATE 5.74 % of path (rmse 664.4 of 11573 units) | Speed 0.1 fps (1666 frames in 17229 s) | Peak GPU 7.8 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clip1f30_dpvo: Tracked 100 % | ATE 7.36 % of path (rmse 852.6 of 11582 units) | Speed 11.1 fps (3332 frames in 299 s) | Peak GPU 2.1 GB
+  3332 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clip1f30_dpvslam: Tracked 100 % | ATE 9.35 % of path (rmse 1082.8 of 11582 units) | Speed 8.9 fps (3332 frames in 376 s) | Peak GPU 3.6 GB
+  3332 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clip1f30_orbslam3: Tracked 6 % | ATE 0.79 % of path (rmse 4.8 of 601 units) | Speed 66.8 fps (3332 frames in 50 s) | Peak GPU: no log
+  52 poses from 104.7 to 111.0 s (the clip is 111.0 s)
+  no pose from 0.0 to 104.7 s, while the player moved 10979 units and turned 3840 degrees
+clip1f30_orbslam3big: Tracked 24 % | ATE 0.17 % of path (rmse 5.8 of 3524 units) | Speed 66.8 fps (3332 frames in 50 s) | Peak GPU: no log
+  115 poses from 33.3 to 60.1 s (the clip is 111.0 s)
+  no pose from 0.0 to 33.3 s, while the player moved 2437 units and turned 838 degrees
+  no pose from 60.1 to 111.0 s, while the player moved 5617 units and turned 2783 degrees
+clipA_dpvo: Tracked 100 % | ATE 4.40 % of path (rmse 509.1 of 11573 units) | Speed 10.7 fps (1666 frames in 155 s) | Peak GPU 2.1 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clipA_dpvslam: Tracked 100 % | ATE 5.77 % of path (rmse 667.6 of 11573 units) | Speed 9.3 fps (1666 frames in 179 s) | Peak GPU 3.2 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clipA_mast3r_nocalib: Tracked 95 % | ATE 4.57 % of path (rmse 501.9 of 10995 units) | Speed 0.6 fps (1666 frames in 2966 s) | Peak GPU 7.8 GB
+  151 poses from 0.0 to 105.5 s (the clip is 111.0 s)
+  no pose from 0.0 to 4.4 s, while the player moved 0 units and turned 37 degrees
+  no pose from 5.7 to 12.5 s, while the player moved 0 units and turned 16 degrees
+  no pose from 12.5 to 18.4 s, while the player moved 0 units and turned 4 degrees
+  no pose from 21.2 to 78.1 s, while the player moved 7377 units and turned 1871 degrees
+  no pose from 102.5 to 104.8 s, while the player moved 420 units and turned 106 degrees
+  no pose from 105.5 to 111.0 s, while the player moved 587 units and turned 61 degrees
+clipA_orbslam3: Tracked 3 % | ATE 0.43 % of path (rmse 1.7 of 400 units) | Speed 65.3 fps (1666 frames in 26 s) | Peak GPU: no log
+  29 poses from 107.4 to 111.0 s (the clip is 111.0 s)
+  no pose from 0.0 to 107.4 s, while the player moved 11172 units and turned 3884 degrees
+clipA_orbslam3big: Tracked 9 % | ATE 0.33 % of path (rmse 4.6 of 1372 units) | Speed 65.3 fps (1666 frames in 26 s) | Peak GPU: no log
+  61 poses from 31.1 to 40.6 s (the clip is 111.0 s)
+  no pose from 0.0 to 31.1 s, while the player moved 1915 units and turned 770 degrees
+  no pose from 40.6 to 111.0 s, while the player moved 8290 units and turned 3009 degrees
+clipA_vggtslam: Tracked 100 % | ATE 2.46 % of path (rmse 284.3 of 11573 units) | Speed 17.7 fps (1666 frames in 94 s) | Peak GPU 5.3 GB
+  121 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+  no pose from 0.0 to 4.4 s, while the player moved 0 units and turned 37 degrees
+  no pose from 5.3 to 19.3 s, while the player moved 17 units and turned 32 degrees
+  no pose from 21.7 to 25.3 s, while the player moved 134 units and turned 14 degrees
+  no pose from 32.8 to 39.3 s, while the player moved 745 units and turned 55 degrees
+  no pose from 44.5 to 47.3 s, while the player moved 546 units and turned 43 degrees
+  no pose from 47.3 to 56.6 s, while the player moved 901 units and turned 81 degrees
+  no pose from 56.6 to 59.2 s, while the player moved 523 units and turned 37 degrees
+  no pose from 62.1 to 65.4 s, while the player moved 288 units and turned 71 degrees
+  no pose from 65.5 to 71.1 s, while the player moved 721 units and turned 615 degrees
+  no pose from 87.3 to 90.0 s, while the player moved 191 units and turned 55 degrees
+  no pose from 90.2 to 92.7 s, while the player moved 509 units and turned 61 degrees
+  no pose from 98.8 to 100.9 s, while the player moved 0 units and turned 40 degrees
+clipB_dpvo: Tracked 100 % | ATE 5.92 % of path (rmse 685.5 of 11573 units) | Speed 10.7 fps (1666 frames in 155 s) | Peak GPU 2.1 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clipB_dpvslam: Tracked 100 % | ATE 4.76 % of path (rmse 551.0 of 11573 units) | Speed 9.9 fps (1666 frames in 169 s) | Peak GPU 3.3 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clipB_mast3r_nocalib: Tracked 27 % | ATE 15.19 % of path (rmse 248.6 of 1637 units) | Speed 5.1 fps (1666 frames in 329 s) | Peak GPU 7.6 GB
+  44 poses from 0.0 to 29.9 s (the clip is 111.0 s)
+  no pose from 0.0 to 4.4 s, while the player moved 0 units and turned 37 degrees
+  no pose from 5.4 to 12.4 s, while the player moved 0 units and turned 12 degrees
+  no pose from 14.2 to 19.3 s, while the player moved 17 units and turned 11 degrees
+  no pose from 21.9 to 25.8 s, while the player moved 198 units and turned 61 degrees
+  no pose from 29.9 to 111.0 s, while the player moved 9939 units and turned 3197 degrees
+clipB_orbslam3: Tracked 2 % | ATE 0.49 % of path (rmse 1.5 of 305 units) | Speed 63.4 fps (1666 frames in 26 s) | Peak GPU: no log
+  29 poses from 108.6 to 111.0 s (the clip is 111.0 s)
+  no pose from 0.0 to 108.6 s, while the player moved 11266 units and turned 3887 degrees
+clipB_orbslam3big: Tracked 26 % | ATE 0.11 % of path (rmse 4.2 of 3990 units) | Speed 63.4 fps (1666 frames in 26 s) | Peak GPU: no log
+  123 poses from 31.3 to 60.1 s (the clip is 111.0 s)
+  no pose from 0.0 to 31.3 s, while the player moved 1979 units and turned 774 degrees
+  no pose from 60.1 to 111.0 s, while the player moved 5605 units and turned 2776 degrees
+clipB_vggtslam: Tracked 100 % | ATE 3.22 % of path (rmse 372.3 of 11573 units) | Speed 14.7 fps (1666 frames in 113 s) | Peak GPU 5.3 GB
+  257 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+  no pose from 0.0 to 4.4 s, while the player moved 0 units and turned 37 degrees
+  no pose from 6.2 to 12.4 s, while the player moved 0 units and turned 10 degrees
+  no pose from 12.4 to 18.1 s, while the player moved 0 units and turned 8 degrees
+  no pose from 21.6 to 25.3 s, while the player moved 134 units and turned 17 degrees
+  no pose from 33.0 to 35.3 s, while the player moved 184 units and turned 22 degrees
+  no pose from 47.9 to 54.0 s, while the player moved 518 units and turned 38 degrees
+  no pose from 55.4 to 57.6 s, while the player moved 326 units and turned 10 degrees
+  no pose from 63.3 to 65.4 s, while the player moved 151 units and turned 53 degrees
+  no pose from 98.8 to 100.9 s, while the player moved 0 units and turned 40 degrees
+clipC2_dpvo: Tracked 100 % | ATE 5.92 % of path (rmse 905.0 of 15293 units) | Speed 11.0 fps (1666 frames in 152 s) | Peak GPU 2.1 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clipC2_dpvslam: Tracked 100 % | ATE 3.00 % of path (rmse 459.4 of 15293 units) | Speed 9.5 fps (1666 frames in 176 s) | Peak GPU 3.0 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clipC2_mast3r_nocalib: Tracked 24 % | ATE 2.89 % of path (rmse 55.6 of 1928 units) | Speed 5.1 fps (1666 frames in 327 s) | Peak GPU 7.1 GB
+  29 poses from 0.0 to 27.0 s (the clip is 111.0 s)
+  no pose from 0.0 to 19.5 s, while the player moved 57 units and turned 29 degrees
+  no pose from 27.0 to 111.0 s, while the player moved 13372 units and turned 3395 degrees
+clipC2_orbslam3: Tracked 10 % | ATE 0.86 % of path (rmse 7.1 of 824 units) | Speed 67.8 fps (1666 frames in 25 s) | Peak GPU: no log
+  60 poses from 100.1 to 110.9 s (the clip is 111.0 s)
+  no pose from 0.0 to 100.1 s, while the player moved 14444 units and turned 3537 degrees
+  no pose from 102.1 to 105.3 s, while the player moved 239 units and turned 43 degrees
+clipC2_orbslam3big: Tracked 18 % | ATE 0.12 % of path (rmse 4.2 of 3656 units) | Speed 67.8 fps (1666 frames in 25 s) | Peak GPU: no log
+  132 poses from 42.0 to 61.9 s (the clip is 111.0 s)
+  no pose from 0.0 to 42.0 s, while the player moved 5339 units and turned 829 degrees
+  no pose from 61.9 to 111.0 s, while the player moved 6302 units and turned 2212 degrees
+clipC2_vggtslam: Tracked 100 % | ATE 6.31 % of path (rmse 965.0 of 15293 units) | Speed 14.6 fps (1666 frames in 114 s) | Peak GPU 5.6 GB
+  315 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+  no pose from 0.0 to 19.4 s, while the player moved 44 units and turned 29 degrees
+  no pose from 50.9 to 54.1 s, while the player moved 426 units and turned 28 degrees
+  no pose from 103.5 to 106.6 s, while the player moved 273 units and turned 14 degrees
+clipC2_vipe: Tracked 100 % | ATE 5.30 % of path (rmse 810.7 of 15293 units) | Speed 0.1 fps (1666 frames in 16109 s) | Peak GPU 7.8 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clipC_dpvo: Tracked 100 % | ATE 6.14 % of path (rmse 938.5 of 15293 units) | Speed 11.1 fps (1666 frames in 150 s) | Peak GPU 2.2 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clipC_dpvslam: Tracked 100 % | ATE 7.04 % of path (rmse 1076.8 of 15293 units) | Speed 9.5 fps (1666 frames in 175 s) | Peak GPU 2.8 GB
+  1666 poses from 0.0 to 111.0 s (the clip is 111.0 s)
+clipC_orbslam3: Tracked 28 % | ATE 9.47 % of path (rmse 336.1 of 3549 units) | Speed 64.3 fps (1666 frames in 26 s) | Peak GPU: no log
+  91 poses from 79.8 to 111.0 s (the clip is 111.0 s)
+  no pose from 0.0 to 79.8 s, while the player moved 11741 units and turned 2834 degrees
+  no pose from 82.1 to 86.2 s, while the player moved 334 units and turned 47 degrees
+clipC_orbslam3big: Tracked 28 % | ATE 9.47 % of path (rmse 336.1 of 3549 units) | Speed 64.3 fps (1666 frames in 26 s) | Peak GPU: no log
+  91 poses from 79.8 to 111.0 s (the clip is 111.0 s)
+  no pose from 0.0 to 79.8 s, while the player moved 11741 units and turned 2834 degrees
+  no pose from 82.1 to 86.2 s, while the player moved 334 units and turned 47 degrees
+clipC_vggtslam: Tracked 97 % | ATE 3.94 % of path (rmse 591.4 of 14999 units) | Speed 12.3 fps (1666 frames in 135 s) | Peak GPU 5.3 GB
+  77 poses from 0.0 to 107.3 s (the clip is 111.0 s)
+  no pose from 0.0 to 21.5 s, while the player moved 574 units and turned 65 degrees
+  no pose from 23.7 to 34.3 s, while the player moved 2293 units and turned 379 degrees
+  no pose from 44.9 to 47.7 s, while the player moved 552 units and turned 43 degrees
+  no pose from 50.3 to 54.3 s, while the player moved 606 units and turned 40 degrees
+  no pose from 56.2 to 58.3 s, while the player moved 334 units and turned 76 degrees
+  no pose from 64.9 to 67.9 s, while the player moved 715 units and turned 280 degrees
+  no pose from 70.4 to 73.3 s, while the player moved 393 units and turned 239 degrees
+  no pose from 76.6 to 78.7 s, while the player moved 120 units and turned 60 degrees
+  no pose from 81.8 to 96.7 s, while the player moved 1971 units and turned 502 degrees
+  no pose from 100.1 to 106.5 s, while the player moved 474 units and turned 52 degrees
+  no pose from 107.3 to 111.0 s, while the player moved 303 units and turned 62 degrees
+clipD2_dpvo: Tracked 100 % | ATE 8.51 % of path (rmse 622.7 of 7322 units) | Speed 9.7 fps (901 frames in 93 s) | Peak GPU 2.1 GB
+  901 poses from 0.0 to 60.0 s (the clip is 60.0 s)
+clipD2_dpvslam: Tracked 100 % | ATE 10.33 % of path (rmse 756.3 of 7322 units) | Speed 8.5 fps (901 frames in 106 s) | Peak GPU 2.7 GB
+  901 poses from 0.0 to 60.0 s (the clip is 60.0 s)
+clipD2_mast3r_nocalib: Tracked 6 % | ATE 5.16 % of path (rmse 8.8 of 171 units) | Speed 5.2 fps (901 frames in 174 s) | Peak GPU 7.0 GB
+  4 poses from 0.0 to 3.7 s (the clip is 60.0 s)
+  no pose from 0.0 to 3.6 s, while the player moved 149 units and turned 24 degrees
+  no pose from 3.7 to 60.0 s, while the player moved 7147 units and turned 2838 degrees
+clipD2_orbslam3: Tracked 4 % | ATE 0.41 % of path (rmse 1.5 of 359 units) | Speed 75.3 fps (901 frames in 12 s) | Peak GPU: no log
+  29 poses from 56.9 to 59.5 s (the clip is 60.0 s)
+  no pose from 0.0 to 56.9 s, while the player moved 6957 units and turned 2844 degrees
+clipD2_orbslam3big: Tracked 25 % | ATE 0.09 % of path (rmse 1.0 of 1072 units) | Speed 75.3 fps (901 frames in 12 s) | Peak GPU: no log
+  81 poses from 11.9 to 26.7 s (the clip is 60.0 s)
+  no pose from 0.0 to 11.9 s, while the player moved 1100 units and turned 569 degrees
+  no pose from 16.7 to 21.1 s, while the player moved 22 units and turned 28 degrees
+  no pose from 26.7 to 60.0 s, while the player moved 5147 units and turned 1992 degrees
+clipD2_vggtslam: Tracked 100 % | ATE 10.56 % of path (rmse 773.4 of 7322 units) | Speed 10.9 fps (901 frames in 83 s) | Peak GPU 5.3 GB
+  179 poses from 0.0 to 59.7 s (the clip is 60.0 s)
+  no pose from 16.5 to 20.2 s, while the player moved 11 units and turned 8 degrees
+  no pose from 36.7 to 39.1 s, while the player moved 178 units and turned 14 degrees
+  no pose from 48.2 to 50.3 s, while the player moved 0 units and turned 40 degrees
+clipD_dpvo: Tracked 100 % | ATE 12.25 % of path (rmse 897.0 of 7322 units) | Speed 19.6 fps (901 frames in 46 s) | Peak GPU 1.0 GB
+  901 poses from 0.0 to 60.0 s (the clip is 60.0 s)
+clipD_dpvslam: Tracked 100 % | ATE 9.87 % of path (rmse 722.4 of 7322 units) | Speed 8.5 fps (901 frames in 106 s) | Peak GPU 2.4 GB
+  901 poses from 0.0 to 60.0 s (the clip is 60.0 s)
+clipD_mast3r_nocalib: Tracked 53 % | ATE 9.05 % of path (rmse 357.9 of 3954 units) | Speed 1.0 fps (901 frames in 861 s) | Peak GPU 7.8 GB
+  88 poses from 0.0 to 31.9 s (the clip is 60.0 s)
+  no pose from 6.0 to 8.9 s, while the player moved 293 units and turned 91 degrees
+  no pose from 16.7 to 20.3 s, while the player moved 0 units and turned 7 degrees
+  no pose from 20.5 to 23.6 s, while the player moved 317 units and turned 83 degrees
+  no pose from 26.7 to 30.5 s, while the player moved 1526 units and turned 327 degrees
+  no pose from 31.9 to 60.0 s, while the player moved 3362 units and turned 1528 degrees
+clipD_orbslam3: Tracked 2 % | ATE 0.59 % of path (rmse 1.4 of 242 units) | Speed 76.4 fps (901 frames in 12 s) | Peak GPU: no log
+  20 poses from 58.3 to 59.8 s (the clip is 60.0 s)
+  no pose from 0.0 to 58.3 s, while the player moved 7077 units and turned 2848 degrees
+clipD_orbslam3big: Tracked 2 % | ATE 0.59 % of path (rmse 1.4 of 242 units) | Speed 76.4 fps (901 frames in 12 s) | Peak GPU: no log
+  20 poses from 58.3 to 59.8 s (the clip is 60.0 s)
+  no pose from 0.0 to 58.3 s, while the player moved 7077 units and turned 2848 degrees
+clipD_vggtslam: Tracked 100 % | ATE 1.89 % of path (rmse 138.2 of 7322 units) | Speed 11.7 fps (901 frames in 77 s) | Peak GPU 5.3 GB
+  48 poses from 0.0 to 59.9 s (the clip is 60.0 s)
+  no pose from 0.0 to 3.1 s, while the player moved 93 units and turned 23 degrees
+  no pose from 3.1 to 39.1 s, while the player moved 4624 units and turned 1829 degrees
+  no pose from 48.2 to 50.3 s, while the player moved 0 units and turned 40 degrees

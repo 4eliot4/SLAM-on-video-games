@@ -1,0 +1,59 @@
+models_plain_esco
+models_check_esco
+models_plain_esco+allganja
+  join allganja 27-46 s + esco 19-94 s (227)
+  join allganja 19-24 s + esco 19-94 s (70)
+models_check_esco+allganja
+  join allganja 27-46 s + esco 19-94 s (227)
+  join allganja 19-24 s + esco 19-94 s (70) | 1 smooth follow-on
+models_plain_esco+vovchik
+  join esco 19-94 s + vovchik 19-110 s (66)
+models_check_esco+vovchik
+  join esco 19-94 s + vovchik 19-110 s (66)
+models_plain_esco+allganja+vovchik
+  join allganja 27-46 s + esco 19-94 s (227)
+  join allganja 19-24 s + vovchik 19-110 s (75)
+  join allganja 19-24 s + esco 19-94 s (70) | esco 19-94 s + vovchik 19-110 s (66)
+models_check_esco+allganja+vovchik
+  join allganja 27-46 s + esco 19-94 s (227)
+  join allganja 19-24 s + vovchik 19-110 s (75)
+  join allganja 19-24 s + esco 19-94 s (70) | esco 19-94 s + vovchik 19-110 s (66) | 1 smooth follow-on
+cut_plain_esco
+  join esco 24-67 s + esco 67-94 s (1443)
+cut_check_esco
+  join esco 24-67 s + esco 67-94 s (1443)
+cut_plain_esco+allganja
+  join esco 24-67 s + esco 67-94 s (1443)
+  join allganja 27-46 s + esco 24-67 s (38) | allganja 27-46 s + esco 67-94 s (188)
+  join allganja 19-24 s + esco 19-22 s (66)
+cut_check_esco+allganja
+  join esco 24-67 s + esco 67-94 s (1443)
+  join allganja 27-46 s + esco 24-67 s (38) | allganja 27-46 s + esco 67-94 s (188)
+  join allganja 19-24 s + esco 19-22 s (66)
+  join esco 19-22 s + esco 24-67 s (6) | 1 smooth follow-on
+cut_plain_esco+vovchik
+  join esco 24-67 s + esco 67-94 s (1443)
+  join esco 19-22 s + vovchik 90-106 s (62)
+  join esco 67-94 s + vovchik 19-90 s (60)
+  join esco 24-67 s + vovchik 90-106 s (37)
+cut_check_esco+vovchik
+  undone: esco 67-94 s + vovchik 19-90 s
+  join esco 24-67 s + esco 67-94 s (1443)
+  join esco 19-22 s + vovchik 90-106 s (62)
+  join vovchik 19-90 s + vovchik 90-106 s (47) | 1 smooth follow-on
+  join esco 24-67 s + vovchik 90-106 s (37) | 1 smooth follow-on
+cut_plain_esco+allganja+vovchik
+  join esco 24-67 s + esco 67-94 s (1443)
+  join allganja 27-46 s + esco 24-67 s (38) | allganja 27-46 s + esco 67-94 s (188)
+  join allganja 27-46 s + vovchik 19-90 s (14) | esco 67-94 s + vovchik 19-90 s (60)
+  join allganja 19-24 s + vovchik 90-106 s (74)
+  join allganja 19-24 s + esco 19-22 s (66) | esco 19-22 s + vovchik 90-106 s (62)
+  join esco 24-67 s + vovchik 90-106 s (37)
+cut_check_esco+allganja+vovchik
+  undone: allganja 27-46 s + vovchik 19-90 s; esco 67-94 s + vovchik 19-90 s
+  join esco 24-67 s + esco 67-94 s (1443)
+  join allganja 27-46 s + esco 24-67 s (38) | allganja 27-46 s + esco 67-94 s (188)
+  join allganja 19-24 s + vovchik 90-106 s (74)
+  join allganja 19-24 s + esco 19-22 s (66) | esco 19-22 s + vovchik 90-106 s (62)
+  join vovchik 19-90 s + vovchik 90-106 s (47) | 1 smooth follow-on
+  join esco 24-67 s + vovchik 90-106 s (37) | 2 smooth follow-on

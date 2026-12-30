@@ -1,0 +1,56 @@
+clip1_dpvo, 0 to 27.4 s: ATE 7.51 % of path (rmse 73.1 of 974 units; poses from 0.0 to 27.4 s)
+clip1_dpvslam, 0 to 27.4 s: ATE 15.33 % of path (rmse 149.3 of 974 units; poses from 0.0 to 27.4 s)
+clip1_mast3r_calib, 0 to 27.4 s: ATE 2.55 % of path (rmse 24.9 of 974 units; poses from 0.0 to 27.4 s)
+clip1_mast3r_nocalib, 0 to 27.4 s: ATE 2.90 % of path (rmse 28.3 of 974 units; poses from 0.0 to 27.4 s)
+clip1_orbslam3, 0 to 27.4 s: fewer than 3 poses, skipped
+clip1_orbslam3big, 0 to 27.4 s: fewer than 3 poses, skipped
+clip1_vggtslam, 0 to 27.4 s: ATE 2.03 % of path (rmse 19.5 of 959 units; poses from 0.0 to 27.3 s)
+clip1_vipe, 0 to 27.4 s: ATE 5.50 % of path (rmse 53.6 of 974 units; poses from 0.0 to 27.4 s)
+clip1_dpvo, 0 to 69.1 s: ATE 3.82 % of path (rmse 265.7 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_dpvslam, 0 to 69.1 s: ATE 4.90 % of path (rmse 340.5 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_mast3r_calib, 0 to 69.1 s: ATE 2.55 % of path (rmse 24.9 of 974 units; poses from 0.0 to 27.4 s)
+clip1_mast3r_nocalib, 0 to 69.1 s: ATE 2.64 % of path (rmse 183.6 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_orbslam3, 0 to 69.1 s: fewer than 3 poses, skipped
+clip1_orbslam3big, 0 to 69.1 s: ATE 0.10 % of path (rmse 4.7 of 4607 units; poses from 31.1 to 65.3 s)
+clip1_vggtslam, 0 to 69.1 s: ATE 1.78 % of path (rmse 123.0 of 6912 units; poses from 0.0 to 67.7 s)
+clip1_vipe, 0 to 69.1 s: ATE 1.04 % of path (rmse 72.1 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_dpvo, 31.1 to 65.3 s: ATE 0.23 % of path (rmse 10.5 of 4602 units; poses from 31.1 to 65.3 s)
+clip1_dpvslam, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.0 of 4602 units; poses from 31.1 to 65.3 s)
+clip1_mast3r_calib, 31.1 to 65.3 s: fewer than 3 poses, skipped
+clip1_mast3r_nocalib, 31.1 to 65.3 s: ATE 1.91 % of path (rmse 81.8 of 4292 units; poses from 31.3 to 62.1 s)
+clip1_orbslam3, 31.1 to 65.3 s: fewer than 3 poses, skipped
+clip1_orbslam3big, 31.1 to 65.3 s: ATE 0.10 % of path (rmse 4.7 of 4560 units; poses from 31.1 to 64.5 s)
+clip1_vggtslam, 31.1 to 65.3 s: ATE 0.92 % of path (rmse 40.5 of 4389 units; poses from 31.1 to 62.6 s)
+clip1_vipe, 31.1 to 65.3 s: ATE 0.21 % of path (rmse 9.8 of 4602 units; poses from 31.1 to 65.3 s)
+clip1_dpvo, 69.1 to 111 s: ATE 9.66 % of path (rmse 445.6 of 4613 units; poses from 69.1 to 111.0 s)
+clip1_dpvslam, 69.1 to 111 s: ATE 6.07 % of path (rmse 279.8 of 4613 units; poses from 69.1 to 111.0 s)
+clip1_mast3r_calib, 69.1 to 111 s: fewer than 3 poses, skipped
+clip1_mast3r_nocalib, 69.1 to 111 s: fewer than 3 poses, skipped
+clip1_orbslam3, 69.1 to 111 s: ATE 0.41 % of path (rmse 1.6 of 400 units; poses from 107.4 to 111.0 s)
+clip1_orbslam3big, 69.1 to 111 s: fewer than 3 poses, skipped
+clip1_vggtslam, 69.1 to 111 s: ATE 1.48 % of path (rmse 68.4 of 4613 units; poses from 69.1 to 111.0 s)
+clip1_vipe, 69.1 to 111 s: ATE 3.53 % of path (rmse 162.7 of 4613 units; poses from 69.1 to 111.0 s)
+clip1_dpvo, 19.3 to 65 s: ATE 2.59 % of path (rmse 168.3 of 6491 units; poses from 19.3 to 65.0 s)
+clip1_dpvslam, 19.3 to 65 s: ATE 1.01 % of path (rmse 65.8 of 6491 units; poses from 19.3 to 65.0 s)
+clip1_mast3r_calib, 19.3 to 65 s: ATE 2.41 % of path (rmse 22.7 of 940 units; poses from 19.3 to 27.4 s)
+clip1_mast3r_nocalib, 19.3 to 65 s: ATE 2.22 % of path (rmse 138.2 of 6222 units; poses from 19.3 to 62.1 s)
+clip1_orbslam3, 19.3 to 65 s: fewer than 3 poses, skipped
+clip1_orbslam3big, 19.3 to 65 s: ATE 0.10 % of path (rmse 4.7 of 4560 units; poses from 31.1 to 64.5 s)
+clip1_vggtslam, 19.3 to 65 s: ATE 1.61 % of path (rmse 100.8 of 6276 units; poses from 19.4 to 62.6 s)
+clip1_vipe, 19.3 to 65 s: ATE 0.21 % of path (rmse 13.8 of 6491 units; poses from 19.3 to 65.0 s)
+clip1_dpvo, 65 to 82 s: ATE 8.36 % of path (rmse 126.7 of 1515 units; poses from 65.0 to 82.0 s)
+clip1_dpvslam, 65 to 82 s: ATE 4.59 % of path (rmse 69.5 of 1515 units; poses from 65.0 to 82.0 s)
+clip1_mast3r_calib, 65 to 82 s: fewer than 3 poses, skipped
+clip1_mast3r_nocalib, 65 to 82 s: ATE 9.25 % of path (rmse 37.4 of 404 units; poses from 65.4 to 69.1 s)
+clip1_orbslam3, 65 to 82 s: fewer than 3 poses, skipped
+clip1_orbslam3big, 65 to 82 s: fewer than 3 poses, skipped
+clip1_vggtslam, 65 to 82 s: ATE 1.71 % of path (rmse 25.6 of 1499 units; poses from 65.3 to 82.0 s)
+clip1_vipe, 65 to 82 s: ATE 8.13 % of path (rmse 123.1 of 1515 units; poses from 65.0 to 82.0 s)
+clip1_dpvo, 82 to 111 s: ATE 4.58 % of path (rmse 161.8 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_dpvslam, 82 to 111 s: ATE 3.64 % of path (rmse 128.6 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_mast3r_calib, 82 to 111 s: fewer than 3 poses, skipped
+clip1_mast3r_nocalib, 82 to 111 s: fewer than 3 poses, skipped
+clip1_orbslam3, 82 to 111 s: ATE 0.41 % of path (rmse 1.6 of 400 units; poses from 107.4 to 111.0 s)
+clip1_orbslam3big, 82 to 111 s: fewer than 3 poses, skipped
+clip1_vggtslam, 82 to 111 s: ATE 2.37 % of path (rmse 83.6 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_vipe, 82 to 111 s: ATE 3.50 % of path (rmse 123.4 of 3528 units; poses from 82.0 to 111.0 s)

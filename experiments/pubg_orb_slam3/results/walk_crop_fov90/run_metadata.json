@@ -1,0 +1,21 @@
+{
+  "command": [
+    "<PROJECT_ROOT>/build/run_pubg",
+    "<PROJECT_ROOT>/vendor/ORB_SLAM3/Vocabulary/ORBvoc.txt",
+    "<PROJECT_ROOT>/data/pubg_walk_crop.yaml",
+    "<PROJECT_ROOT>/data/manifest_walk_crop.txt",
+    "<PROJECT_ROOT>/results/walk_crop_fov90"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 28.83036100002937,
+  "assumed_horizontal_fov_degrees": 90,
+  "source_start_seconds_approx": 156,
+  "source_manifest": "<PROJECT_ROOT>/data/manifest_walk_crop.txt",
+  "crop_xywh": [
+    0,
+    60,
+    960,
+    330
+  ],
+  "display": "headless; tracking/local mapping/loop closing enabled"
+}

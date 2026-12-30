@@ -1,0 +1,8 @@
+== solo_sift_r07_T_logga: 1 clips, 431 frames, 6 models
+  main model: 1 of 1 players merged (at least 10 frames each), 119 of 431 frames registered (28 %; clean frames 10 %, other frames 86 %), ATE 3.1 units = 0.08 m, 15717 points
+    r07_T_logga: 119 of 431 frames, 53.2-84.2 s, ATE 3.1 units (0.10 % of 3121), median 1.8, alone 3.1, rotation 0.2 deg
+  other model: 105 frames, players r07_T_logga 105, ATE 3.6
+  other model: 64 frames, players r07_T_logga 64, ATE 3.3
+  other model: 52 frames, players r07_T_logga 52, ATE 79.4
+  other model: 42 frames, players r07_T_logga 42, ATE 0.8
+  other model: 40 frames, players r07_T_logga 40, ATE 42.0

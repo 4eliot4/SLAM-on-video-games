@@ -1,0 +1,3 @@
+== solo_aliked_r07_T_berty: 1 clips, 423 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 423 of 423 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 197.9 units = 5.03 m, 70591 points
+    r07_T_berty: 423 of 423 frames, 2.2-109.8 s, ATE 197.9 units (1.35 % of 14644), median 38.7, alone 197.9, rotation 1.9 deg

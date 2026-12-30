@@ -1,0 +1,7 @@
+== match_sift: 69706 pairs of frames from two different players; share with at least 30 verified matches, by distance between the cameras (rows, game units) and angle between their viewing directions (columns)
+                 0-30  deg      30-60  deg      60-90  deg      90-181 deg     
+        0-150   99.0 % of 15136  93.0 % of 2465   60.4 % of 671    17.3 % of 595   
+      150-300   88.9 % of 6534   65.0 % of 1708   24.4 % of 869    12.8 % of 1775  
+      300-600   65.3 % of 2737   55.6 % of 2146   18.1 % of 1393    8.4 % of 3401  
+     600-1000   13.3 % of 1218    4.3 % of 1595    3.1 % of 1324    2.8 % of 3708  
+        >1000    0.7 % of 3892    0.5 % of 2975    1.1 % of 3591    1.7 % of 11973 

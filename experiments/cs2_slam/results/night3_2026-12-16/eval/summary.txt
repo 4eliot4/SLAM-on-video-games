@@ -1,0 +1,16 @@
+glob_aliked_r03                    10 of 10 players   99.1 % frames  ATE  1286.8 units (32.68 m)  median player ATE  15.30 % of path  models 1
+glob_aliked_r07                    10 of 10 players  100.0 % frames  ATE  1293.2 units (32.85 m)  median player ATE  11.12 % of path  models 1
+merge_aliked_all                   20 of 20 players   99.3 % frames  ATE   771.5 units (19.60 m)  median player ATE   5.89 % of path  models 2
+merge_aliked_r03                   10 of 10 players   98.7 % frames  ATE   556.0 units (14.12 m)  median player ATE   3.35 % of path  models 2
+merge_aliked_r07                   10 of 10 players  100.0 % frames  ATE   690.3 units (17.53 m)  median player ATE   5.40 % of path  models 1
+merge_sift_r03                     10 of 10 players   83.9 % frames  ATE   258.5 units ( 6.57 m)  median player ATE   1.30 % of path  models 4
+merge_sift_r07                     10 of 10 players   80.5 % frames  ATE    31.4 units ( 0.80 m)  median player ATE   0.23 % of path  models 10
+naive_aliked_r03                   10 of 10 players   99.0 % frames  ATE   555.3 units (14.11 m)  median player ATE   3.35 % of path  models 1
+naive_aliked_r07                   10 of 10 players  100.0 % frames  ATE   690.3 units (17.53 m)  median player ATE   5.40 % of path  models 1
+orb_r03                            no model
+orb_r03_r2                         no model
+orb_r03_r3                         no model
+orb_r07                            no model
+orb_r07_r2                         no model
+orb_r07_r3                         no model
+strict_aliked_r03                  10 of 10 players   69.2 % frames  ATE   958.5 units (24.35 m)  median player ATE  11.19 % of path  models 1

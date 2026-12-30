@@ -1,0 +1,3 @@
+== solo_aliked_r07_T_logga: 1 clips, 431 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 431 of 431 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 203.1 units = 5.16 m, 64623 points
+    r07_T_logga: 431 of 431 frames, 2.2-109.8 s, ATE 203.1 units (1.31 % of 15544), median 45.4, alone 203.1, rotation 1.1 deg

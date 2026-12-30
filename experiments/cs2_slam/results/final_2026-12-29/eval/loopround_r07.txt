@@ -1,0 +1,13 @@
+== loopround_r07: 10 clips, 2901 frames, 1 models
+  main model: 10 of 10 players merged (at least 10 frames each), 2901 of 2901 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 16.0 units = 0.41 m, 0 points
+    r07_CT_allganja: 76 of 76 frames, 2.2-42.8 s, ATE 4.0 units (0.12 % of 3316), median 3.5, alone 3.5, rotation 0.3 deg
+    r07_CT_esco: 185 of 185 frames, 2.2-48.2 s, ATE 3.8 units (0.06 % of 5857), median 3.8, alone 2.6, rotation 0.1 deg
+    r07_CT_escq: 132 of 132 frames, 2.2-54.2 s, ATE 6.2 units (0.08 % of 7454), median 4.9, alone 4.3, rotation 0.2 deg
+    r07_CT_uvuvwevwe: 430 of 430 frames, 2.2-109.5 s, ATE 8.9 units (0.06 % of 13793), median 7.0, alone 5.3, rotation 0.3 deg
+    r07_CT_vovchik: 143 of 143 frames, 2.2-37.8 s, ATE 5.1 units (0.18 % of 2842), median 3.1, alone 2.6, rotation 0.3 deg
+    r07_T_berty: 423 of 423 frames, 2.2-109.8 s, ATE 6.5 units (0.04 % of 14644), median 3.8, alone 5.6, rotation 0.3 deg
+    r07_T_devil110: 431 of 431 frames, 2.2-109.8 s, ATE 38.1 units (0.27 % of 14389), median 4.6, alone 37.9, rotation 0.4 deg
+    r07_T_f0rz1k: 219 of 219 frames, 2.2-56.8 s, ATE 6.4 units (0.11 % of 5653), median 6.0, alone 4.4, rotation 0.4 deg
+    r07_T_logga: 431 of 431 frames, 2.2-109.8 s, ATE 6.6 units (0.04 % of 15544), median 3.8, alone 5.7, rotation 0.3 deg
+    r07_T_urugvay: 431 of 431 frames, 2.2-109.8 s, ATE 6.7 units (0.05 % of 14578), median 3.9, alone 6.2, rotation 0.2 deg
+  placed: 100 % of all frames within 1 m of the truth and 0 % more than 2 m off, in the map with the most right frames (10 players), laid on the truth by its largest consistent part

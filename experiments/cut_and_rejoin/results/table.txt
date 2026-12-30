@@ -1,0 +1,24 @@
+merge                                  placed      ATE   median  right(all)  right(ESCO)  ESCO's first 14 frames right
+models_plain_esco                      299/299    9.15 m   2.19 m      93 %         93 %    0/14
+models_check_esco                      299/299    9.15 m   2.19 m      93 %         93 %    0/14
+cut_plain_esco                         281/299    0.24 m   0.04 m      93 %         93 %    0/14
+cut_check_esco                         281/299    0.24 m   0.04 m      93 %         93 %    0/14
+
+models_plain_esco+allganja             394/406   11.67 m   4.11 m      87 %         93 %    0/14
+models_check_esco+allganja             394/406   11.67 m   4.11 m      87 %         93 %    0/14
+cut_plain_esco+allganja                355/406    0.22 m   0.04 m      87 %         93 %    0/14
+cut_check_esco+allganja                390/406   11.23 m   3.85 m      87 %         93 %    0/14
+
+models_plain_esco+vovchik              662/662   14.29 m   8.01 m      53 %          6 %    14/14
+models_check_esco+vovchik              662/662   14.29 m   8.01 m      53 %          6 %    14/14
+cut_plain_esco+vovchik                 643/662   28.05 m  22.27 m      54 %         98 %    14/14
+cut_check_esco+vovchik                 643/662    0.52 m   0.33 m      95 %         98 %    14/14
+
+models_plain_esco+allganja+vovchik     757/769   16.38 m   9.14 m      49 %          6 %    14/14
+models_check_esco+allganja+vovchik     757/769   16.38 m   9.14 m      49 %          6 %    14/14
+cut_plain_esco+allganja+vovchik        738/769   27.85 m  22.83 m      59 %         98 %    14/14
+cut_check_esco+allganja+vovchik        738/769    0.52 m   0.32 m      93 %         98 %    14/14
+
+on the 738 frames all three place: models_plain_esco+allganja+vovchik      16.06 m
+on the 738 frames all three place: cut_plain_esco+allganja+vovchik         27.85 m
+on the 738 frames all three place: cut_check_esco+allganja+vovchik          0.52 m

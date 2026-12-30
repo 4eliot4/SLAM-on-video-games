@@ -1,0 +1,14 @@
+run,first_video,players_in_map,joint_error_pct,B2_poses,B2_from_s,B2_to_s,B2_error_joint_pct,B2_error_alone_pct,B2_path_units,C2_poses,C2_from_s,C2_to_s,C2_error_joint_pct,C2_error_alone_pct,C2_path_units
+clipBC_mast3r_nocalib,B2,2,3.78,99,4,69,9.69,2.64,6954,145,35,80,5.94,3.91,7925
+clipBC_orbslam3,B2,1,,0,,,,,,59,100,111,0.78,0.78,824
+clipBC_orbslam3big,B2,2,0.05,130,31,65,0.10,0.10,4558,102,42,62,0.09,0.08,3643
+clipBC_orbslam3_r2,B2,1,,0,,,,,,45,100,111,0.70,0.70,836
+clipBC_orbslam3_r2big,B2,2,0.10,139,31,65,0.14,0.14,4592,38,45,55,0.27,0.18,1914
+clipBC_orbslam3_r3,B2,2,0.20,33,107,111,0.64,0.40,396,103,93,111,0.26,0.25,2105
+clipBC_orbslam3_r3big,B2,2,0.13,125,31,59,0.16,0.13,3745,78,44,61,0.40,0.39,2958
+clipCB_orbslam3,C2,1,,47,105,111,0.77,0.77,587,0,,,,,
+clipCB_orbslam3big,C2,2,0.06,89,31,61,0.15,0.15,4158,106,43,62,0.09,0.08,3509
+clipCB_orbslam3_r2,C2,1,,34,107,111,0.38,0.38,396,0,,,,,
+clipCB_orbslam3_r2big,C2,2,0.07,94,31,60,0.13,0.12,4028,97,42,62,0.16,0.15,3667
+clipCB_orbslam3_r3,C2,1,,34,107,111,0.39,0.39,396,0,,,,,
+clipCB_orbslam3_r3big,C2,2,0.12,79,31,60,0.15,0.13,3953,126,42,61,0.30,0.30,3471

@@ -1,0 +1,882 @@
+Second overnight run report, updated 2026-11-24 09:24
+
+== Jobs (time finished, job, result, minutes) ==
+05:02	prep_clip1	ok	0
+05:02	prep_clipA	ok	0
+05:02	prep_clipB	ok	0
+05:02	prep_clipC	ok	0
+05:02	prep_clipC2	ok	0
+05:02	prep_clipD	ok	0
+05:02	prep_clipD2	ok	0
+05:02	masks_clipA	ok	0
+05:03	masks_clipB	ok	0
+05:03	masks_clipC	ok	0
+05:03	masks_clipD	ok	0
+05:06	clipA_dpvslam_hudmask	ok	3
+05:09	clipA_dpvo_hudmask	ok	2
+05:11	clipA_orbslam3_hudmask	ok	2
+05:14	clipB_dpvslam_hudmask	ok	3
+05:17	clipB_dpvo_hudmask	ok	2
+05:19	clipB_orbslam3_hudmask	ok	2
+05:22	clipC_dpvslam_hudmask	ok	2
+05:25	clipC_dpvo_hudmask	ok	2
+05:27	clipC_orbslam3_hudmask	ok	2
+05:29	clipD_dpvslam_hudmask	ok	1
+05:30	clipD_dpvo_hudmask	ok	1
+05:31	clipD_orbslam3_hudmask	ok	1
+05:35	clipA_dpvslam_hudmask_r2	ok	3
+05:37	clipA_dpvo_hudmask_r2	ok	2
+05:39	clipA_orbslam3_hudmask_r2	ok	2
+05:42	clipB_dpvslam_hudmask_r2	ok	3
+05:45	clipB_dpvo_hudmask_r2	ok	2
+05:47	clipB_orbslam3_hudmask_r2	ok	2
+05:50	clipC_dpvslam_hudmask_r2	ok	2
+05:53	clipC_dpvo_hudmask_r2	ok	2
+05:55	clipC_orbslam3_hudmask_r2	ok	2
+05:57	clipD_dpvslam_hudmask_r2	ok	1
+05:58	clipD_dpvo_hudmask_r2	ok	1
+06:00	clipD_orbslam3_hudmask_r2	ok	1
+06:00	span_clipA	ok	0
+06:00	span_clipB	ok	0
+06:01	span_clipC	ok	0
+06:01	span_clipD	ok	0
+06:04	masks_clip1_players	ok	3
+06:07	masks_clipC2_players	ok	2
+06:09	masks_clipD2_players	ok	1
+06:11	clip1_dpvslam_playermask	ok	2
+06:14	clip1_dpvo_playermask	ok	2
+06:17	clipC2_dpvslam_playermask	ok	2
+06:19	clipC2_dpvo_playermask	ok	2
+06:21	clipD2_dpvslam_playermask	ok	1
+06:23	clipD2_dpvo_playermask	ok	1
+06:26	clip1_dpvslam_playermask_r2	ok	3
+06:29	clip1_dpvo_playermask_r2	ok	2
+06:32	clipC2_dpvslam_playermask_r2	ok	2
+06:34	clipC2_dpvo_playermask_r2	ok	2
+06:36	clipD2_dpvslam_playermask_r2	ok	2
+06:38	clipD2_dpvo_playermask_r2	ok	1
+06:39	span_clip1	ok	0
+06:39	span_clipC2	ok	0
+06:39	span_clipD2	ok	0
+06:40	cuts	ok	1
+06:40	split_clipD2	ok	0
+06:42	clipD2a_dpvslam	ok	1
+06:43	clipD2a_dpvo	ok	1
+06:44	clipD2a_orbslam3	ok	1
+06:45	clipD2a_vggtslam	ok	1
+06:47	clipD2a_dpvslam_r2	ok	1
+06:48	clipD2a_dpvo_r2	ok	1
+06:49	clipD2b_dpvslam	ok	0
+06:49	clipD2b_dpvo	ok	0
+06:49	clipD2b_orbslam3	ok	0
+06:50	clipD2b_vggtslam	ok	0
+06:51	clipD2b_dpvslam_r2	ok	0
+06:51	clipD2b_dpvo_r2	ok	0
+06:51	span_clipD2a	ok	0
+06:51	span_clipD2b	ok	0
+06:51	concat_clipBC	ok	0
+06:51	concat_clipCB	ok	0
+06:56	clipBC_orbslam3	ok	4
+07:00	clipBC_orbslam3_r2	ok	4
+07:04	clipBC_orbslam3_r3	ok	4
+07:08	clipBC_vggtslam	failed	3
+07:12	clipCB_orbslam3	ok	4
+07:16	clipCB_orbslam3_r2	ok	4
+07:21	clipCB_orbslam3_r3	ok	4
+07:24	clipCB_vggtslam	failed	3
+07:24	merge_summary	ok	0
+07:24	colmap_clip1_gt	ok	0
+07:24	colmap_clip1_dpvslam	ok	0
+07:24	colmap_clipC2_gt	ok	0
+07:24	colmap_clipC2_dpvslam	ok	0
+07:27	clipA_dpvslam_r2	ok	3
+07:30	clipA_dpvo_r2	ok	2
+07:33	clipB_dpvslam_r2	ok	2
+07:36	clipB_dpvo_r2	ok	2
+07:38	clipC_dpvslam_r2	ok	2
+07:41	clipC_dpvo_r2	ok	2
+07:43	clipD_dpvslam_r2	ok	1
+07:44	clipD_dpvo_r2	ok	1
+07:45	span2_clipA	ok	0
+07:45	span2_clipB	ok	0
+07:46	span2_clipC	ok	0
+07:46	span2_clipD	ok	0
+09:23	clipBC_mast3r	ok	97
+09:24	merge_summary2	ok	0
+09:24	rows_night2	ok	0
+
+== HUD and player masks ==
+clip1_players: players in 760 of 1666 frames (46 %), covering on average 4.9 % of those frames (at most 21.7 %); 9.2 frames per second
+clipA_hud: frame offset +0 (mean difference 19.8, next best 25.7), 556 frame pairs compared, the mask covers 43.1 % of the image
+  clipA_hud region x 0-960, y 231-540: 31.4 % of the image
+  clipA_hud region x 308-652, y 0-104: 5.8 % of the image
+  clipA_hud region x 0-154, y 0-166: 4.7 % of the image
+  clipA_hud region x 788-960, y 32-75: 1.1 % of the image
+  clipA_hud region x 751-768, y 262-278: 0.0 % of the image
+  clipA_hud region x 472-488, y 262-278: 0.0 % of the image
+clipB_hud: frame offset +0 (mean difference 9.2, next best 17.4), 556 frame pairs compared, the mask covers 25.5 % of the image
+  clipB_hud region x 267-960, y 230-540: 24.3 % of the image
+  clipB_hud region x 789-960, y 32-74: 1.1 % of the image
+  clipB_hud region x 377-409, y 420-450: 0.1 % of the image
+  clipB_hud region x 471-488, y 262-278: 0.0 % of the image
+  clipB_hud region x 751-768, y 262-277: 0.0 % of the image
+clipC_hud: frame offset +0 (mean difference 17.3, next best 24.0), 556 frame pairs compared, the mask covers 40.4 % of the image
+  clipC_hud region x 0-960, y 223-540: 28.5 % of the image
+  clipC_hud region x 308-652, y 0-104: 5.9 % of the image
+  clipC_hud region x 0-154, y 0-166: 4.7 % of the image
+  clipC_hud region x 776-960, y 31-76: 1.3 % of the image
+  clipC_hud region x 472-488, y 262-278: 0.0 % of the image
+clipC2_players: players in 323 of 1666 frames (19 %), covering on average 2.2 % of those frames (at most 16.6 %); 9.8 frames per second
+clipD_hud: frame offset +0 (mean difference 20.8, next best 27.7), 301 frame pairs compared, the mask covers 61.9 % of the image
+  clipD_hud region x 0-960, y 0-540: 53.5 % of the image
+  clipD_hud region x 0-154, y 0-168: 4.7 % of the image
+  clipD_hud region x 775-960, y 7-76: 1.6 % of the image
+  clipD_hud region x 834-923, y 228-299: 0.7 % of the image
+  clipD_hud region x 829-866, y 125-194: 0.3 % of the image
+  clipD_hud region x 900-927, y 133-164: 0.1 % of the image
+  clipD_hud region x 283-309, y 306-335: 0.1 % of the image
+  clipD_hud region x 876-895, y 0-27: 0.1 % of the image
+  clipD_hud WARNING: the mask covers more than half the image; check ~/cs2/masks/clipD_hud_preview.jpg
+clipD2_players: players in 124 of 901 frames (14 %), covering on average 2.4 % of those frames (at most 10.8 %); 9.9 frames per second
+
+== Results, one line per run ==
+clip1_dpvo_playermask: Tracked 100 % | ATE 5.68 % of path (rmse 657.1 of 11573 units) | Speed 10.5 fps (1666 frames in 159 s) | Peak GPU 2.1 GB
+clip1_dpvo_playermask_r2: Tracked 100 % | ATE 5.36 % of path (rmse 620.8 of 11573 units) | Speed 10.7 fps (1666 frames in 156 s) | Peak GPU 2.1 GB
+clip1_dpvslam_playermask: Tracked 100 % | ATE 6.86 % of path (rmse 793.9 of 11573 units) | Speed 9.9 fps (1666 frames in 168 s) | Peak GPU 3.0 GB
+clip1_dpvslam_playermask_r2: Tracked 100 % | ATE 5.11 % of path (rmse 591.6 of 11573 units) | Speed 9.1 fps (1666 frames in 184 s) | Peak GPU 3.0 GB
+clipA_dpvo_hudmask: Tracked 100 % | ATE 2.78 % of path (rmse 321.7 of 11573 units) | Speed 10.5 fps (1666 frames in 158 s) | Peak GPU 2.1 GB
+clipA_dpvo_hudmask_r2: Tracked 100 % | ATE 3.97 % of path (rmse 459.5 of 11573 units) | Speed 10.7 fps (1666 frames in 156 s) | Peak GPU 2.1 GB
+clipA_dpvo_r2: Tracked 100 % | ATE 7.28 % of path (rmse 842.4 of 11573 units) | Speed 10.5 fps (1666 frames in 158 s) | Peak GPU 2.0 GB
+clipA_dpvslam_hudmask: Tracked 100 % | ATE 4.94 % of path (rmse 571.2 of 11573 units) | Speed 9.2 fps (1666 frames in 181 s) | Peak GPU 3.6 GB
+clipA_dpvslam_hudmask_r2: Tracked 100 % | ATE 4.08 % of path (rmse 472.0 of 11573 units) | Speed 9.1 fps (1666 frames in 184 s) | Peak GPU 4.7 GB
+clipA_dpvslam_r2: Tracked 100 % | ATE 5.42 % of path (rmse 627.5 of 11573 units) | Speed 9.1 fps (1666 frames in 183 s) | Peak GPU 3.2 GB
+clipA_orbslam3_hudmask: Tracked 3 % | ATE 0.41 % of path (rmse 1.6 of 389 units) | Speed 78.2 fps (1666 frames in 21 s) | Peak GPU: no log
+clipA_orbslam3_hudmaskbig: Tracked 25 % | ATE 0.12 % of path (rmse 4.4 of 3581 units) | Speed 78.2 fps (1666 frames in 21 s) | Peak GPU: no log
+clipA_orbslam3_hudmask_r2: Tracked 4 % | ATE 0.36 % of path (rmse 1.7 of 479 units) | Speed 80.2 fps (1666 frames in 21 s) | Peak GPU: no log
+clipA_orbslam3_hudmask_r2big: Tracked 15 % | ATE 0.24 % of path (rmse 5.5 of 2336 units) | Speed 80.2 fps (1666 frames in 21 s) | Peak GPU: no log
+clipB_dpvo_hudmask: Tracked 100 % | ATE 4.25 % of path (rmse 492.0 of 11573 units) | Speed 10.6 fps (1666 frames in 157 s) | Peak GPU 2.1 GB
+clipB_dpvo_hudmask_r2: Tracked 100 % | ATE 7.03 % of path (rmse 813.6 of 11573 units) | Speed 10.6 fps (1666 frames in 157 s) | Peak GPU 2.1 GB
+clipB_dpvo_r2: Tracked 100 % | ATE 6.86 % of path (rmse 794.4 of 11573 units) | Speed 10.9 fps (1666 frames in 153 s) | Peak GPU 2.1 GB
+clipB_dpvslam_hudmask: Tracked 100 % | ATE 4.18 % of path (rmse 483.5 of 11573 units) | Speed 9.0 fps (1666 frames in 185 s) | Peak GPU 3.1 GB
+clipB_dpvslam_hudmask_r2: Tracked 100 % | ATE 3.36 % of path (rmse 388.7 of 11573 units) | Speed 9.2 fps (1666 frames in 181 s) | Peak GPU 3.3 GB
+clipB_dpvslam_r2: Tracked 100 % | ATE 4.90 % of path (rmse 566.5 of 11573 units) | Speed 9.6 fps (1666 frames in 173 s) | Peak GPU 3.3 GB
+clipB_orbslam3_hudmask: Tracked 2 % | ATE 0.57 % of path (rmse 1.5 of 265 units) | Speed 73.4 fps (1666 frames in 23 s) | Peak GPU: no log
+clipB_orbslam3_hudmaskbig: Tracked 31 % | ATE 0.09 % of path (rmse 4.3 of 4607 units) | Speed 73.4 fps (1666 frames in 23 s) | Peak GPU: no log
+clipB_orbslam3_hudmask_r2: Tracked 3 % | ATE 0.39 % of path (rmse 1.6 of 396 units) | Speed 73.4 fps (1666 frames in 23 s) | Peak GPU: no log
+clipB_orbslam3_hudmask_r2big: Tracked 25 % | ATE 0.11 % of path (rmse 4.3 of 3844 units) | Speed 73.4 fps (1666 frames in 23 s) | Peak GPU: no log
+clipC2_dpvo_playermask: Tracked 100 % | ATE 7.12 % of path (rmse 1089.6 of 15293 units) | Speed 10.8 fps (1666 frames in 154 s) | Peak GPU 2.1 GB
+clipC2_dpvo_playermask_r2: Tracked 100 % | ATE 6.63 % of path (rmse 1013.2 of 15293 units) | Speed 11.1 fps (1666 frames in 150 s) | Peak GPU 2.1 GB
+clipC2_dpvslam_playermask: Tracked 100 % | ATE 4.22 % of path (rmse 645.4 of 15293 units) | Speed 10.2 fps (1666 frames in 163 s) | Peak GPU 2.8 GB
+clipC2_dpvslam_playermask_r2: Tracked 100 % | ATE 3.34 % of path (rmse 510.8 of 15293 units) | Speed 9.7 fps (1666 frames in 172 s) | Peak GPU 2.8 GB
+clipC_dpvo_hudmask: Tracked 100 % | ATE 4.93 % of path (rmse 754.5 of 15293 units) | Speed 11.0 fps (1666 frames in 152 s) | Peak GPU 2.1 GB
+clipC_dpvo_hudmask_r2: Tracked 100 % | ATE 6.00 % of path (rmse 917.8 of 15293 units) | Speed 10.9 fps (1666 frames in 153 s) | Peak GPU 2.1 GB
+clipC_dpvo_r2: Tracked 100 % | ATE 6.95 % of path (rmse 1063.2 of 15293 units) | Speed 11.1 fps (1666 frames in 150 s) | Peak GPU 2.1 GB
+clipC_dpvslam_hudmask: Tracked 100 % | ATE 5.70 % of path (rmse 872.2 of 15293 units) | Speed 10.0 fps (1666 frames in 167 s) | Peak GPU 3.0 GB
+clipC_dpvslam_hudmask_r2: Tracked 100 % | ATE 5.52 % of path (rmse 843.4 of 15293 units) | Speed 10.3 fps (1666 frames in 162 s) | Peak GPU 2.9 GB
+clipC_dpvslam_r2: Tracked 100 % | ATE 6.98 % of path (rmse 1067.1 of 15293 units) | Speed 10.4 fps (1666 frames in 160 s) | Peak GPU 2.9 GB
+clipC_orbslam3_hudmask: Tracked 6 % | ATE 0.51 % of path (rmse 2.9 of 565 units) | Speed 80.0 fps (1666 frames in 21 s) | Peak GPU: no log
+clipC_orbslam3_hudmaskbig: Tracked 10 % | ATE 0.13 % of path (rmse 2.6 of 1996 units) | Speed 80.0 fps (1666 frames in 21 s) | Peak GPU: no log
+clipC_orbslam3_hudmask_r2: Tracked 8 % | ATE 0.59 % of path (rmse 4.2 of 707 units) | Speed 79.8 fps (1666 frames in 21 s) | Peak GPU: no log
+clipC_orbslam3_hudmask_r2big: Tracked 10 % | ATE 0.12 % of path (rmse 2.4 of 1996 units) | Speed 79.8 fps (1666 frames in 21 s) | Peak GPU: no log
+clipD2_dpvo_playermask: Tracked 100 % | ATE 7.04 % of path (rmse 515.7 of 7322 units) | Speed 9.6 fps (901 frames in 94 s) | Peak GPU 2.1 GB
+clipD2_dpvo_playermask_r2: Tracked 100 % | ATE 6.39 % of path (rmse 468.0 of 7322 units) | Speed 9.5 fps (901 frames in 95 s) | Peak GPU 2.1 GB
+clipD2_dpvslam_playermask: Tracked 100 % | ATE 10.75 % of path (rmse 786.9 of 7322 units) | Speed 8.3 fps (901 frames in 108 s) | Peak GPU 2.8 GB
+clipD2_dpvslam_playermask_r2: Tracked 100 % | ATE 11.98 % of path (rmse 877.4 of 7322 units) | Speed 7.6 fps (901 frames in 118 s) | Peak GPU 2.9 GB
+clipD2a_dpvo: Tracked 100 % | ATE 9.91 % of path (rmse 615.1 of 6209 units) | Speed 9.6 fps (721 frames in 75 s) | Peak GPU 2.1 GB
+clipD2a_dpvo_r2: Tracked 100 % | ATE 8.96 % of path (rmse 556.1 of 6209 units) | Speed 9.6 fps (721 frames in 75 s) | Peak GPU 2.1 GB
+clipD2a_dpvslam: Tracked 100 % | ATE 8.39 % of path (rmse 520.8 of 6209 units) | Speed 7.9 fps (721 frames in 91 s) | Peak GPU 3.3 GB
+clipD2a_dpvslam_r2: Tracked 100 % | ATE 9.38 % of path (rmse 582.2 of 6209 units) | Speed 8.1 fps (721 frames in 89 s) | Peak GPU 2.9 GB
+clipD2a_orbslam3: Tracked 14 % | ATE 0.56 % of path (rmse 6.2 of 1110 units) | Speed 84.1 fps (721 frames in 9 s) | Peak GPU: no log
+clipD2a_orbslam3big: Tracked 31 % | ATE 0.10 % of path (rmse 1.1 of 1065 units) | Speed 84.1 fps (721 frames in 9 s) | Peak GPU: no log
+clipD2a_vggtslam: Tracked 99 % | ATE 10.35 % of path (rmse 642.2 of 6205 units) | Speed 10.6 fps (721 frames in 68 s) | Peak GPU 5.3 GB
+clipD2b_dpvo: Tracked 99 % | ATE 2.90 % of path (rmse 32.2 of 1112 units) | Speed 9.4 fps (178 frames in 19 s) | Peak GPU 2.0 GB
+clipD2b_dpvo_r2: Tracked 99 % | ATE 1.91 % of path (rmse 21.2 of 1112 units) | Speed 9.4 fps (178 frames in 19 s) | Peak GPU 2.1 GB
+clipD2b_dpvslam: Tracked 99 % | ATE 13.59 % of path (rmse 151.2 of 1112 units) | Speed 7.7 fps (178 frames in 23 s) | Peak GPU 2.7 GB
+clipD2b_dpvslam_r2: Tracked 99 % | ATE 3.74 % of path (rmse 41.6 of 1112 units) | Speed 6.8 fps (178 frames in 26 s) | Peak GPU 2.8 GB
+clipD2b_orbslam3: Tracked 23 % | ATE 0.42 % of path (rmse 1.5 of 363 units) | Speed 63.7 fps (178 frames in 3 s) | Peak GPU: no log
+clipD2b_orbslam3big: Tracked 23 % | ATE 0.42 % of path (rmse 1.5 of 363 units) | Speed 63.7 fps (178 frames in 3 s) | Peak GPU: no log
+clipD2b_vggtslam: Tracked 97 % | ATE 1.98 % of path (rmse 22.0 of 1112 units) | Speed 4.3 fps (178 frames in 41 s) | Peak GPU 5.3 GB
+clipD_dpvo_hudmask: Tracked 100 % | ATE 7.91 % of path (rmse 579.5 of 7322 units) | Speed 9.8 fps (901 frames in 92 s) | Peak GPU 2.1 GB
+clipD_dpvo_hudmask_r2: Tracked 100 % | ATE 6.78 % of path (rmse 496.8 of 7322 units) | Speed 9.7 fps (901 frames in 93 s) | Peak GPU 2.1 GB
+clipD_dpvo_r2: Tracked 100 % | ATE 7.21 % of path (rmse 527.9 of 7322 units) | Speed 9.6 fps (901 frames in 94 s) | Peak GPU 2.0 GB
+clipD_dpvslam_hudmask: Tracked 100 % | ATE 8.32 % of path (rmse 609.0 of 7322 units) | Speed 8.5 fps (901 frames in 106 s) | Peak GPU 3.0 GB
+clipD_dpvslam_hudmask_r2: Tracked 100 % | ATE 6.64 % of path (rmse 486.5 of 7322 units) | Speed 8.3 fps (901 frames in 109 s) | Peak GPU 3.4 GB
+clipD_dpvslam_r2: Tracked 100 % | ATE 11.84 % of path (rmse 866.6 of 7322 units) | Speed 8.7 fps (901 frames in 103 s) | Peak GPU 3.4 GB
+clipD_orbslam3_hudmask: Tracked 3 % | ATE 0.72 % of path (rmse 0.9 of 130 units) | Speed 91.1 fps (901 frames in 10 s) | Peak GPU: no log
+clipD_orbslam3_hudmaskbig: Tracked 3 % | ATE 0.72 % of path (rmse 0.9 of 130 units) | Speed 91.1 fps (901 frames in 10 s) | Peak GPU: no log
+clipD_orbslam3_hudmask_r2: Tracked 3 % | ATE 0.72 % of path (rmse 0.9 of 130 units) | Speed 89.0 fps (901 frames in 10 s) | Peak GPU: no log
+clipD_orbslam3_hudmask_r2big: Tracked 3 % | ATE 0.72 % of path (rmse 0.9 of 130 units) | Speed 89.0 fps (901 frames in 10 s) | Peak GPU: no log
+
+== Masks in use (count of runs) ==
+      2 [cs2 mask] ORB-SLAM3 ignores keypoints in ~/cs2/masks/clipA_hud.png (960x540)
+      2 [cs2 mask] ORB-SLAM3 ignores keypoints in ~/cs2/masks/clipB_hud.png (960x540)
+      2 [cs2 mask] ORB-SLAM3 ignores keypoints in ~/cs2/masks/clipC_hud.png (960x540)
+      2 [cs2 mask] ORB-SLAM3 ignores keypoints in ~/cs2/masks/clipD_hud.png (960x540)
+      4 [cs2 mask] static mask removes 26.8 % of patch positions
+      4 [cs2 mask] static mask removes 42.7 % of patch positions
+      4 [cs2 mask] static mask removes 45.3 % of patch positions
+      4 [cs2 mask] static mask removes 68.4 % of patch positions
+      4 [cs2 mask] static mask: ~/cs2/masks/clipA_hud.png; per-frame masks: none
+      4 [cs2 mask] static mask: ~/cs2/masks/clipB_hud.png; per-frame masks: none
+      4 [cs2 mask] static mask: ~/cs2/masks/clipC_hud.png; per-frame masks: none
+      4 [cs2 mask] static mask: ~/cs2/masks/clipD_hud.png; per-frame masks: none
+      4 [cs2 mask] static mask: none; per-frame masks: ~/cs2/masks/clip1_players (1666 files)
+      4 [cs2 mask] static mask: none; per-frame masks: ~/cs2/masks/clipC2_players (1666 files)
+      4 [cs2 mask] static mask: none; per-frame masks: ~/cs2/masks/clipD2_players (901 files)
+
+== ORB-SLAM3 maps started ==
+clipA_orbslam3_hudmask.log:maps started: 16
+clipA_orbslam3_hudmask_r2.log:maps started: 16
+clipBC_orbslam3.log:maps started: 25
+clipBC_orbslam3_r2.log:maps started: 27
+clipBC_orbslam3_r3.log:maps started: 25
+clipB_orbslam3_hudmask.log:maps started: 14
+clipB_orbslam3_hudmask_r2.log:maps started: 16
+clipCB_orbslam3.log:maps started: 29
+clipCB_orbslam3_r2.log:maps started: 31
+clipCB_orbslam3_r3.log:maps started: 26
+clipC_orbslam3_hudmask.log:maps started: 16
+clipC_orbslam3_hudmask_r2.log:maps started: 18
+clipD2a_orbslam3.log:maps started: 8
+clipD2b_orbslam3.log:maps started: 4
+clipD_orbslam3_hudmask.log:maps started: 2
+clipD_orbslam3_hudmask_r2.log:maps started: 2
+
+== Scene cuts ==
+clip1: looks like a cut. Strongest changes: before frame 81 (5.33 s), 42.8 grey levels, 31.1x the frames around it; before frame 67 (4.40 s), 45.0 grey levels, 30.7x the frames around it; before frame 82 (5.40 s), 33.0 grey levels, 24.0x the frames around it
+clipA: looks like a cut. Strongest changes: before frame 67 (4.40 s), 39.6 grey levels, 21.6x the frames around it; before frame 187 (12.40 s), 30.7 grey levels, 19.6x the frames around it; before frame 188 (12.47 s), 26.0 grey levels, 17.6x the frames around it
+clipB: looks like a cut. Strongest changes: before frame 187 (12.40 s), 34.6 grey levels, 23.1x the frames around it; before frame 67 (4.40 s), 45.5 grey levels, 22.9x the frames around it; before frame 188 (12.47 s), 27.5 grey levels, 19.8x the frames around it
+clipC: looks like a cut. Strongest changes: before frame 243 (16.13 s), 14.3 grey levels, 8.3x the frames around it; before frame 254 (16.87 s), 14.8 grey levels, 7.7x the frames around it; before frame 242 (16.07 s), 11.1 grey levels, 6.4x the frames around it
+clipC2: looks like a cut. Strongest changes: before frame 243 (16.13 s), 16.9 grey levels, 16.8x the frames around it; before frame 254 (16.87 s), 15.6 grey levels, 15.4x the frames around it; before frame 255 (16.93 s), 13.8 grey levels, 12.7x the frames around it
+clipD: looks like a cut. Strongest changes: before frame 724 (48.20 s), 47.1 grey levels, 8.0x the frames around it; before frame 723 (48.13 s), 41.5 grey levels, 7.1x the frames around it; before frame 732 (48.73 s), 15.8 grey levels, 6.1x the frames around it
+clipD2: looks like a cut. Strongest changes: before frame 724 (48.20 s), 52.1 grey levels, 10.7x the frames around it; before frame 723 (48.13 s), 47.8 grey levels, 9.8x the frames around it; before frame 732 (48.73 s), 18.2 grey levels, 8.7x the frames around it
+clipD2a: frames 1-721 of clipD2 (0.00-48.00 s), 721 frames in clipD2a_frames/, ground truth clipD2a_gt.tum with 3073 poses from 0.03 to 48.03 s
+clipD2b: frames 724-901 of clipD2 (48.20-60.00 s), 178 frames in clipD2b_frames/, ground truth clipD2b_gt.tum with 760 poses from -0.03 to 11.83 s
+clipD2: cut between frames 721 and 724; 2 frame(s) between them left out
+
+== Two players in one map ==
+clipBC_mast3r_nocalib: both players in this map, joint fit ATE 3.78 % of their paths. clip1: 99 poses, 4-69 s of its clip, ATE 9.69 % in the joint fit, 2.64 % on its own (6954 units); clipC2: 145 poses, 35-80 s of its clip, ATE 5.94 % in the joint fit, 3.91 % on its own (7925 units)
+clipBC_orbslam3: only clipC2 in this map (no merge). clip1: 0 poses; clipC2: 59 poses, 100-111 s of its clip, ATE 0.78 % in the joint fit, 0.78 % on its own (824 units)
+clipBC_orbslam3big: both players in this map, joint fit ATE 0.05 % of their paths. clip1: 130 poses, 31-65 s of its clip, ATE 0.10 % in the joint fit, 0.10 % on its own (4558 units); clipC2: 102 poses, 42-62 s of its clip, ATE 0.09 % in the joint fit, 0.08 % on its own (3643 units)
+clipBC_orbslam3_r2: only clipC2 in this map (no merge). clip1: 0 poses; clipC2: 45 poses, 100-111 s of its clip, ATE 0.70 % in the joint fit, 0.70 % on its own (836 units)
+clipBC_orbslam3_r2big: both players in this map, joint fit ATE 0.10 % of their paths. clip1: 139 poses, 31-65 s of its clip, ATE 0.14 % in the joint fit, 0.14 % on its own (4592 units); clipC2: 38 poses, 45-55 s of its clip, ATE 0.27 % in the joint fit, 0.18 % on its own (1914 units)
+clipBC_orbslam3_r3: both players in this map, joint fit ATE 0.20 % of their paths. clip1: 33 poses, 107-111 s of its clip, ATE 0.64 % in the joint fit, 0.40 % on its own (396 units); clipC2: 103 poses, 93-111 s of its clip, ATE 0.26 % in the joint fit, 0.25 % on its own (2105 units)
+clipBC_orbslam3_r3big: both players in this map, joint fit ATE 0.13 % of their paths. clip1: 125 poses, 31-59 s of its clip, ATE 0.16 % in the joint fit, 0.13 % on its own (3745 units); clipC2: 78 poses, 44-61 s of its clip, ATE 0.40 % in the joint fit, 0.39 % on its own (2958 units)
+clipCB_orbslam3: only clip1 in this map (no merge). clipC2: 0 poses; clip1: 47 poses, 105-111 s of its clip, ATE 0.77 % in the joint fit, 0.77 % on its own (587 units)
+clipCB_orbslam3big: both players in this map, joint fit ATE 0.06 % of their paths. clipC2: 106 poses, 43-62 s of its clip, ATE 0.09 % in the joint fit, 0.08 % on its own (3509 units); clip1: 89 poses, 31-61 s of its clip, ATE 0.15 % in the joint fit, 0.15 % on its own (4158 units)
+clipCB_orbslam3_r2: only clip1 in this map (no merge). clipC2: 0 poses; clip1: 34 poses, 107-111 s of its clip, ATE 0.38 % in the joint fit, 0.38 % on its own (396 units)
+clipCB_orbslam3_r2big: both players in this map, joint fit ATE 0.07 % of their paths. clipC2: 97 poses, 42-62 s of its clip, ATE 0.16 % in the joint fit, 0.15 % on its own (3667 units); clip1: 94 poses, 31-60 s of its clip, ATE 0.13 % in the joint fit, 0.12 % on its own (4028 units)
+clipCB_orbslam3_r3: only clip1 in this map (no merge). clipC2: 0 poses; clip1: 34 poses, 107-111 s of its clip, ATE 0.39 % in the joint fit, 0.39 % on its own (396 units)
+clipCB_orbslam3_r3big: both players in this map, joint fit ATE 0.12 % of their paths. clipC2: 126 poses, 42-61 s of its clip, ATE 0.30 % in the joint fit, 0.30 % on its own (3471 units); clip1: 79 poses, 31-60 s of its clip, ATE 0.15 % in the joint fit, 0.13 % on its own (3953 units)
+
+== Same stretches ==
+clipA_dpvo_hudmask_r2, 0 to 27.4 s: ATE 13.44 % of path (rmse 130.9 of 974 units; poses from 0.0 to 27.4 s)
+clipA_dpvo_hudmask, 0 to 27.4 s: ATE 8.70 % of path (rmse 84.7 of 974 units; poses from 0.0 to 27.4 s)
+clipA_dpvo_r2, 0 to 27.4 s: ATE 11.14 % of path (rmse 108.5 of 974 units; poses from 0.0 to 27.4 s)
+clipA_dpvo, 0 to 27.4 s: ATE 9.91 % of path (rmse 96.5 of 974 units; poses from 0.0 to 27.4 s)
+clipA_dpvslam_hudmask_r2, 0 to 27.4 s: ATE 13.89 % of path (rmse 135.3 of 974 units; poses from 0.0 to 27.4 s)
+clipA_dpvslam_hudmask, 0 to 27.4 s: ATE 10.82 % of path (rmse 105.4 of 974 units; poses from 0.0 to 27.4 s)
+clipA_dpvslam_r2, 0 to 27.4 s: ATE 9.90 % of path (rmse 96.4 of 974 units; poses from 0.0 to 27.4 s)
+clipA_dpvslam, 0 to 27.4 s: ATE 13.34 % of path (rmse 129.9 of 974 units; poses from 0.0 to 27.4 s)
+clipA_mast3r_nocalib, 0 to 27.4 s: ATE 7.27 % of path (rmse 30.7 of 423 units; poses from 0.0 to 21.2 s)
+clipA_orbslam3_hudmask_r2, 0 to 27.4 s: fewer than 3 poses, skipped
+clipA_orbslam3_hudmask_r2big, 0 to 27.4 s: fewer than 3 poses, skipped
+clipA_orbslam3_hudmask, 0 to 27.4 s: fewer than 3 poses, skipped
+clipA_orbslam3_hudmaskbig, 0 to 27.4 s: fewer than 3 poses, skipped
+clipA_orbslam3, 0 to 27.4 s: fewer than 3 poses, skipped
+clipA_orbslam3big, 0 to 27.4 s: fewer than 3 poses, skipped
+clipA_vggtslam, 0 to 27.4 s: ATE 3.28 % of path (rmse 31.9 of 974 units; poses from 0.0 to 27.4 s)
+clipA_dpvo_hudmask_r2, 0 to 69.1 s: ATE 4.58 % of path (rmse 318.6 of 6954 units; poses from 0.0 to 69.1 s)
+clipA_dpvo_hudmask, 0 to 69.1 s: ATE 3.72 % of path (rmse 258.5 of 6954 units; poses from 0.0 to 69.1 s)
+clipA_dpvo_r2, 0 to 69.1 s: ATE 6.98 % of path (rmse 485.2 of 6954 units; poses from 0.0 to 69.1 s)
+clipA_dpvo, 0 to 69.1 s: ATE 5.44 % of path (rmse 378.5 of 6954 units; poses from 0.0 to 69.1 s)
+clipA_dpvslam_hudmask_r2, 0 to 69.1 s: ATE 5.78 % of path (rmse 401.9 of 6954 units; poses from 0.0 to 69.1 s)
+clipA_dpvslam_hudmask, 0 to 69.1 s: ATE 5.78 % of path (rmse 402.1 of 6954 units; poses from 0.0 to 69.1 s)
+clipA_dpvslam_r2, 0 to 69.1 s: ATE 4.51 % of path (rmse 313.8 of 6954 units; poses from 0.0 to 69.1 s)
+clipA_dpvslam, 0 to 69.1 s: ATE 4.13 % of path (rmse 287.4 of 6954 units; poses from 0.0 to 69.1 s)
+clipA_mast3r_nocalib, 0 to 69.1 s: ATE 7.27 % of path (rmse 30.7 of 423 units; poses from 0.0 to 21.2 s)
+clipA_orbslam3_hudmask_r2, 0 to 69.1 s: fewer than 3 poses, skipped
+clipA_orbslam3_hudmask_r2big, 0 to 69.1 s: ATE 0.24 % of path (rmse 5.5 of 2336 units; poses from 43.7 to 60.1 s)
+clipA_orbslam3_hudmask, 0 to 69.1 s: fewer than 3 poses, skipped
+clipA_orbslam3_hudmaskbig, 0 to 69.1 s: ATE 0.12 % of path (rmse 4.4 of 3581 units; poses from 32.9 to 60.1 s)
+clipA_orbslam3, 0 to 69.1 s: fewer than 3 poses, skipped
+clipA_orbslam3big, 0 to 69.1 s: ATE 0.33 % of path (rmse 4.6 of 1372 units; poses from 31.1 to 40.6 s)
+clipA_vggtslam, 0 to 69.1 s: ATE 1.75 % of path (rmse 114.9 of 6553 units; poses from 0.0 to 65.5 s)
+clipA_dpvo_hudmask_r2, 31.1 to 65.3 s: ATE 0.13 % of path (rmse 5.8 of 4602 units; poses from 31.1 to 65.3 s)
+clipA_dpvo_hudmask, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.1 of 4602 units; poses from 31.1 to 65.3 s)
+clipA_dpvo_r2, 31.1 to 65.3 s: ATE 5.79 % of path (rmse 266.5 of 4602 units; poses from 31.1 to 65.3 s)
+clipA_dpvo, 31.1 to 65.3 s: ATE 5.95 % of path (rmse 273.7 of 4602 units; poses from 31.1 to 65.3 s)
+clipA_dpvslam_hudmask_r2, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.0 of 4602 units; poses from 31.1 to 65.3 s)
+clipA_dpvslam_hudmask, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.0 of 4602 units; poses from 31.1 to 65.3 s)
+clipA_dpvslam_r2, 31.1 to 65.3 s: ATE 3.77 % of path (rmse 173.3 of 4602 units; poses from 31.1 to 65.3 s)
+clipA_dpvslam, 31.1 to 65.3 s: ATE 2.24 % of path (rmse 102.9 of 4602 units; poses from 31.1 to 65.3 s)
+clipA_mast3r_nocalib, 31.1 to 65.3 s: fewer than 3 poses, skipped
+clipA_orbslam3_hudmask_r2, 31.1 to 65.3 s: fewer than 3 poses, skipped
+clipA_orbslam3_hudmask_r2big, 31.1 to 65.3 s: ATE 0.24 % of path (rmse 5.5 of 2336 units; poses from 43.7 to 60.1 s)
+clipA_orbslam3_hudmask, 31.1 to 65.3 s: fewer than 3 poses, skipped
+clipA_orbslam3_hudmaskbig, 31.1 to 65.3 s: ATE 0.12 % of path (rmse 4.4 of 3581 units; poses from 32.9 to 60.1 s)
+clipA_orbslam3, 31.1 to 65.3 s: fewer than 3 poses, skipped
+clipA_orbslam3big, 31.1 to 65.3 s: ATE 0.33 % of path (rmse 4.5 of 1341 units; poses from 31.2 to 40.6 s)
+clipA_vggtslam, 31.1 to 65.3 s: ATE 2.67 % of path (rmse 115.0 of 4307 units; poses from 31.2 to 62.1 s)
+clipA_dpvo_hudmask_r2, 19.3 to 65 s: ATE 2.53 % of path (rmse 164.5 of 6491 units; poses from 19.3 to 65.0 s)
+clipA_dpvo_hudmask, 19.3 to 65 s: ATE 1.11 % of path (rmse 71.9 of 6491 units; poses from 19.3 to 65.0 s)
+clipA_dpvo_r2, 19.3 to 65 s: ATE 6.93 % of path (rmse 449.9 of 6491 units; poses from 19.3 to 65.0 s)
+clipA_dpvo, 19.3 to 65 s: ATE 4.73 % of path (rmse 307.0 of 6491 units; poses from 19.3 to 65.0 s)
+clipA_dpvslam_hudmask_r2, 19.3 to 65 s: ATE 3.19 % of path (rmse 206.9 of 6491 units; poses from 19.3 to 65.0 s)
+clipA_dpvslam_hudmask, 19.3 to 65 s: ATE 3.22 % of path (rmse 208.9 of 6491 units; poses from 19.3 to 65.0 s)
+clipA_dpvslam_r2, 19.3 to 65 s: ATE 4.30 % of path (rmse 279.2 of 6491 units; poses from 19.3 to 65.0 s)
+clipA_dpvslam, 19.3 to 65 s: ATE 3.60 % of path (rmse 233.9 of 6491 units; poses from 19.3 to 65.0 s)
+clipA_mast3r_nocalib, 19.3 to 65 s: ATE 4.95 % of path (rmse 19.2 of 389 units; poses from 19.3 to 21.2 s)
+clipA_orbslam3_hudmask_r2, 19.3 to 65 s: fewer than 3 poses, skipped
+clipA_orbslam3_hudmask_r2big, 19.3 to 65 s: ATE 0.24 % of path (rmse 5.5 of 2336 units; poses from 43.7 to 60.1 s)
+clipA_orbslam3_hudmask, 19.3 to 65 s: fewer than 3 poses, skipped
+clipA_orbslam3_hudmaskbig, 19.3 to 65 s: ATE 0.12 % of path (rmse 4.4 of 3581 units; poses from 32.9 to 60.1 s)
+clipA_orbslam3, 19.3 to 65 s: fewer than 3 poses, skipped
+clipA_orbslam3big, 19.3 to 65 s: ATE 0.33 % of path (rmse 4.6 of 1372 units; poses from 31.1 to 40.6 s)
+clipA_vggtslam, 19.3 to 65 s: ATE 1.90 % of path (rmse 117.5 of 6195 units; poses from 19.5 to 62.1 s)
+clipA_dpvo_hudmask_r2, 65 to 82 s: ATE 3.42 % of path (rmse 51.9 of 1515 units; poses from 65.0 to 82.0 s)
+clipA_dpvo_hudmask, 65 to 82 s: ATE 4.96 % of path (rmse 75.1 of 1515 units; poses from 65.0 to 82.0 s)
+clipA_dpvo_r2, 65 to 82 s: ATE 8.35 % of path (rmse 126.5 of 1515 units; poses from 65.0 to 82.0 s)
+clipA_dpvo, 65 to 82 s: ATE 8.35 % of path (rmse 126.5 of 1515 units; poses from 65.0 to 82.0 s)
+clipA_dpvslam_hudmask_r2, 65 to 82 s: ATE 4.91 % of path (rmse 74.4 of 1515 units; poses from 65.0 to 82.0 s)
+clipA_dpvslam_hudmask, 65 to 82 s: ATE 5.06 % of path (rmse 76.6 of 1515 units; poses from 65.0 to 82.0 s)
+clipA_dpvslam_r2, 65 to 82 s: ATE 6.84 % of path (rmse 103.5 of 1515 units; poses from 65.0 to 82.0 s)
+clipA_dpvslam, 65 to 82 s: ATE 7.26 % of path (rmse 110.0 of 1515 units; poses from 65.0 to 82.0 s)
+clipA_mast3r_nocalib, 65 to 82 s: ATE 11.71 % of path (rmse 26.9 of 229 units; poses from 78.1 to 81.9 s)
+clipA_orbslam3_hudmask_r2, 65 to 82 s: fewer than 3 poses, skipped
+clipA_orbslam3_hudmask_r2big, 65 to 82 s: fewer than 3 poses, skipped
+clipA_orbslam3_hudmask, 65 to 82 s: fewer than 3 poses, skipped
+clipA_orbslam3_hudmaskbig, 65 to 82 s: fewer than 3 poses, skipped
+clipA_orbslam3, 65 to 82 s: fewer than 3 poses, skipped
+clipA_orbslam3big, 65 to 82 s: fewer than 3 poses, skipped
+clipA_vggtslam, 65 to 82 s: ATE 2.54 % of path (rmse 34.9 of 1374 units; poses from 65.4 to 81.1 s)
+clipA_dpvo_hudmask_r2, 82 to 111 s: ATE 2.39 % of path (rmse 84.5 of 3528 units; poses from 82.0 to 111.0 s)
+clipA_dpvo_hudmask, 82 to 111 s: ATE 2.12 % of path (rmse 74.7 of 3528 units; poses from 82.0 to 111.0 s)
+clipA_dpvo_r2, 82 to 111 s: ATE 14.22 % of path (rmse 501.8 of 3528 units; poses from 82.0 to 111.0 s)
+clipA_dpvo, 82 to 111 s: ATE 12.95 % of path (rmse 457.0 of 3528 units; poses from 82.0 to 111.0 s)
+clipA_dpvslam_hudmask_r2, 82 to 111 s: ATE 10.83 % of path (rmse 382.2 of 3528 units; poses from 82.0 to 111.0 s)
+clipA_dpvslam_hudmask, 82 to 111 s: ATE 3.87 % of path (rmse 136.5 of 3528 units; poses from 82.0 to 111.0 s)
+clipA_dpvslam_r2, 82 to 111 s: ATE 9.65 % of path (rmse 340.6 of 3528 units; poses from 82.0 to 111.0 s)
+clipA_dpvslam, 82 to 111 s: ATE 15.81 % of path (rmse 557.8 of 3528 units; poses from 82.0 to 111.0 s)
+clipA_mast3r_nocalib, 82 to 111 s: ATE 17.03 % of path (rmse 490.4 of 2880 units; poses from 82.3 to 105.5 s)
+clipA_orbslam3_hudmask_r2, 82 to 111 s: ATE 0.36 % of path (rmse 1.7 of 479 units; poses from 106.1 to 110.9 s)
+clipA_orbslam3_hudmask_r2big, 82 to 111 s: fewer than 3 poses, skipped
+clipA_orbslam3_hudmask, 82 to 111 s: ATE 0.41 % of path (rmse 1.6 of 389 units; poses from 107.4 to 110.9 s)
+clipA_orbslam3_hudmaskbig, 82 to 111 s: fewer than 3 poses, skipped
+clipA_orbslam3, 82 to 111 s: ATE 0.43 % of path (rmse 1.7 of 400 units; poses from 107.4 to 111.0 s)
+clipA_orbslam3big, 82 to 111 s: fewer than 3 poses, skipped
+clipA_vggtslam, 82 to 111 s: ATE 7.52 % of path (rmse 262.4 of 3489 units; poses from 82.2 to 111.0 s)
+clipB_dpvo_hudmask_r2, 0 to 27.4 s: ATE 10.79 % of path (rmse 105.1 of 974 units; poses from 0.0 to 27.4 s)
+clipB_dpvo_hudmask, 0 to 27.4 s: ATE 10.46 % of path (rmse 101.9 of 974 units; poses from 0.0 to 27.4 s)
+clipB_dpvo_r2, 0 to 27.4 s: ATE 15.00 % of path (rmse 146.1 of 974 units; poses from 0.0 to 27.4 s)
+clipB_dpvo, 0 to 27.4 s: ATE 9.36 % of path (rmse 91.2 of 974 units; poses from 0.0 to 27.4 s)
+clipB_dpvslam_hudmask_r2, 0 to 27.4 s: ATE 14.75 % of path (rmse 143.6 of 974 units; poses from 0.0 to 27.4 s)
+clipB_dpvslam_hudmask, 0 to 27.4 s: ATE 13.88 % of path (rmse 135.2 of 974 units; poses from 0.0 to 27.4 s)
+clipB_dpvslam_r2, 0 to 27.4 s: ATE 11.85 % of path (rmse 115.4 of 974 units; poses from 0.0 to 27.4 s)
+clipB_dpvslam, 0 to 27.4 s: ATE 8.96 % of path (rmse 87.3 of 974 units; poses from 0.0 to 27.4 s)
+clipB_mast3r_nocalib, 0 to 27.4 s: ATE 10.87 % of path (rmse 105.9 of 974 units; poses from 0.0 to 27.4 s)
+clipB_orbslam3_hudmask_r2, 0 to 27.4 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmask_r2big, 0 to 27.4 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmask, 0 to 27.4 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmaskbig, 0 to 27.4 s: fewer than 3 poses, skipped
+clipB_orbslam3, 0 to 27.4 s: fewer than 3 poses, skipped
+clipB_orbslam3big, 0 to 27.4 s: fewer than 3 poses, skipped
+clipB_vggtslam, 0 to 27.4 s: ATE 2.26 % of path (rmse 22.0 of 974 units; poses from 0.0 to 27.4 s)
+clipB_dpvo_hudmask_r2, 0 to 69.1 s: ATE 1.90 % of path (rmse 132.3 of 6954 units; poses from 0.0 to 69.1 s)
+clipB_dpvo_hudmask, 0 to 69.1 s: ATE 5.13 % of path (rmse 356.4 of 6954 units; poses from 0.0 to 69.1 s)
+clipB_dpvo_r2, 0 to 69.1 s: ATE 7.88 % of path (rmse 548.3 of 6954 units; poses from 0.0 to 69.1 s)
+clipB_dpvo, 0 to 69.1 s: ATE 2.99 % of path (rmse 207.7 of 6954 units; poses from 0.0 to 69.1 s)
+clipB_dpvslam_hudmask_r2, 0 to 69.1 s: ATE 2.85 % of path (rmse 197.9 of 6954 units; poses from 0.0 to 69.1 s)
+clipB_dpvslam_hudmask, 0 to 69.1 s: ATE 2.99 % of path (rmse 208.2 of 6954 units; poses from 0.0 to 69.1 s)
+clipB_dpvslam_r2, 0 to 69.1 s: ATE 3.09 % of path (rmse 214.6 of 6954 units; poses from 0.0 to 69.1 s)
+clipB_dpvslam, 0 to 69.1 s: ATE 3.54 % of path (rmse 246.1 of 6954 units; poses from 0.0 to 69.1 s)
+clipB_mast3r_nocalib, 0 to 69.1 s: ATE 15.19 % of path (rmse 248.6 of 1637 units; poses from 0.0 to 29.9 s)
+clipB_orbslam3_hudmask_r2, 0 to 69.1 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmask_r2big, 0 to 69.1 s: ATE 0.11 % of path (rmse 4.3 of 3844 units; poses from 31.9 to 60.1 s)
+clipB_orbslam3_hudmask, 0 to 69.1 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmaskbig, 0 to 69.1 s: ATE 0.09 % of path (rmse 4.3 of 4607 units; poses from 31.1 to 65.3 s)
+clipB_orbslam3, 0 to 69.1 s: fewer than 3 poses, skipped
+clipB_orbslam3big, 0 to 69.1 s: ATE 0.11 % of path (rmse 4.2 of 3990 units; poses from 31.3 to 60.1 s)
+clipB_vggtslam, 0 to 69.1 s: ATE 2.80 % of path (rmse 193.8 of 6917 units; poses from 0.0 to 67.7 s)
+clipB_dpvo_hudmask_r2, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.0 of 4602 units; poses from 31.1 to 65.3 s)
+clipB_dpvo_hudmask, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.0 of 4602 units; poses from 31.1 to 65.3 s)
+clipB_dpvo_r2, 31.1 to 65.3 s: ATE 0.12 % of path (rmse 5.5 of 4602 units; poses from 31.1 to 65.3 s)
+clipB_dpvo, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.0 of 4602 units; poses from 31.1 to 65.3 s)
+clipB_dpvslam_hudmask_r2, 31.1 to 65.3 s: ATE 0.12 % of path (rmse 5.6 of 4602 units; poses from 31.1 to 65.3 s)
+clipB_dpvslam_hudmask, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.0 of 4602 units; poses from 31.1 to 65.3 s)
+clipB_dpvslam_r2, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.0 of 4602 units; poses from 31.1 to 65.3 s)
+clipB_dpvslam, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.0 of 4602 units; poses from 31.1 to 65.3 s)
+clipB_mast3r_nocalib, 31.1 to 65.3 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmask_r2, 31.1 to 65.3 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmask_r2big, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 4.3 of 3844 units; poses from 31.9 to 60.1 s)
+clipB_orbslam3_hudmask, 31.1 to 65.3 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmaskbig, 31.1 to 65.3 s: ATE 0.09 % of path (rmse 4.3 of 4566 units; poses from 31.1 to 64.6 s)
+clipB_orbslam3, 31.1 to 65.3 s: fewer than 3 poses, skipped
+clipB_orbslam3big, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 4.2 of 3990 units; poses from 31.3 to 60.1 s)
+clipB_vggtslam, 31.1 to 65.3 s: ATE 1.99 % of path (rmse 88.9 of 4462 units; poses from 31.1 to 63.3 s)
+clipB_dpvo_hudmask_r2, 19.3 to 65 s: ATE 1.07 % of path (rmse 69.5 of 6491 units; poses from 19.3 to 65.0 s)
+clipB_dpvo_hudmask, 19.3 to 65 s: ATE 2.41 % of path (rmse 156.4 of 6491 units; poses from 19.3 to 65.0 s)
+clipB_dpvo_r2, 19.3 to 65 s: ATE 3.30 % of path (rmse 214.5 of 6491 units; poses from 19.3 to 65.0 s)
+clipB_dpvo, 19.3 to 65 s: ATE 0.90 % of path (rmse 58.2 of 6491 units; poses from 19.3 to 65.0 s)
+clipB_dpvslam_hudmask_r2, 19.3 to 65 s: ATE 2.01 % of path (rmse 130.3 of 6491 units; poses from 19.3 to 65.0 s)
+clipB_dpvslam_hudmask, 19.3 to 65 s: ATE 1.71 % of path (rmse 111.0 of 6491 units; poses from 19.3 to 65.0 s)
+clipB_dpvslam_r2, 19.3 to 65 s: ATE 1.44 % of path (rmse 93.5 of 6491 units; poses from 19.3 to 65.0 s)
+clipB_dpvslam, 19.3 to 65 s: ATE 1.40 % of path (rmse 90.9 of 6491 units; poses from 19.3 to 65.0 s)
+clipB_mast3r_nocalib, 19.3 to 65 s: ATE 16.98 % of path (rmse 269.9 of 1589 units; poses from 19.4 to 29.9 s)
+clipB_orbslam3_hudmask_r2, 19.3 to 65 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmask_r2big, 19.3 to 65 s: ATE 0.11 % of path (rmse 4.3 of 3844 units; poses from 31.9 to 60.1 s)
+clipB_orbslam3_hudmask, 19.3 to 65 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmaskbig, 19.3 to 65 s: ATE 0.09 % of path (rmse 4.3 of 4566 units; poses from 31.1 to 64.6 s)
+clipB_orbslam3, 19.3 to 65 s: fewer than 3 poses, skipped
+clipB_orbslam3big, 19.3 to 65 s: ATE 0.11 % of path (rmse 4.2 of 3990 units; poses from 31.3 to 60.1 s)
+clipB_vggtslam, 19.3 to 65 s: ATE 2.19 % of path (rmse 139.6 of 6362 units; poses from 19.3 to 63.3 s)
+clipB_dpvo_hudmask_r2, 65 to 82 s: ATE 5.14 % of path (rmse 77.9 of 1515 units; poses from 65.0 to 82.0 s)
+clipB_dpvo_hudmask, 65 to 82 s: ATE 3.38 % of path (rmse 51.2 of 1515 units; poses from 65.0 to 82.0 s)
+clipB_dpvo_r2, 65 to 82 s: ATE 8.78 % of path (rmse 133.0 of 1515 units; poses from 65.0 to 82.0 s)
+clipB_dpvo, 65 to 82 s: ATE 9.39 % of path (rmse 142.2 of 1515 units; poses from 65.0 to 82.0 s)
+clipB_dpvslam_hudmask_r2, 65 to 82 s: ATE 4.63 % of path (rmse 70.2 of 1515 units; poses from 65.0 to 82.0 s)
+clipB_dpvslam_hudmask, 65 to 82 s: ATE 6.92 % of path (rmse 104.9 of 1515 units; poses from 65.0 to 82.0 s)
+clipB_dpvslam_r2, 65 to 82 s: ATE 9.03 % of path (rmse 136.8 of 1515 units; poses from 65.0 to 82.0 s)
+clipB_dpvslam, 65 to 82 s: ATE 8.36 % of path (rmse 126.7 of 1515 units; poses from 65.0 to 82.0 s)
+clipB_mast3r_nocalib, 65 to 82 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmask_r2, 65 to 82 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmask_r2big, 65 to 82 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmask, 65 to 82 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmaskbig, 65 to 82 s: fewer than 3 poses, skipped
+clipB_orbslam3, 65 to 82 s: fewer than 3 poses, skipped
+clipB_orbslam3big, 65 to 82 s: fewer than 3 poses, skipped
+clipB_vggtslam, 65 to 82 s: ATE 3.54 % of path (rmse 51.8 of 1463 units; poses from 65.4 to 81.8 s)
+clipB_dpvo_hudmask_r2, 82 to 111 s: ATE 10.17 % of path (rmse 358.6 of 3528 units; poses from 82.0 to 111.0 s)
+clipB_dpvo_hudmask, 82 to 111 s: ATE 2.92 % of path (rmse 103.0 of 3528 units; poses from 82.0 to 111.0 s)
+clipB_dpvo_r2, 82 to 111 s: ATE 9.15 % of path (rmse 322.7 of 3528 units; poses from 82.0 to 111.0 s)
+clipB_dpvo, 82 to 111 s: ATE 13.63 % of path (rmse 481.0 of 3528 units; poses from 82.0 to 111.0 s)
+clipB_dpvslam_hudmask_r2, 82 to 111 s: ATE 10.19 % of path (rmse 359.6 of 3528 units; poses from 82.0 to 111.0 s)
+clipB_dpvslam_hudmask, 82 to 111 s: ATE 3.72 % of path (rmse 131.3 of 3528 units; poses from 82.0 to 111.0 s)
+clipB_dpvslam_r2, 82 to 111 s: ATE 8.63 % of path (rmse 304.6 of 3528 units; poses from 82.0 to 111.0 s)
+clipB_dpvslam, 82 to 111 s: ATE 9.07 % of path (rmse 320.0 of 3528 units; poses from 82.0 to 111.0 s)
+clipB_mast3r_nocalib, 82 to 111 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmask_r2, 82 to 111 s: ATE 0.39 % of path (rmse 1.6 of 396 units; poses from 107.5 to 111.0 s)
+clipB_orbslam3_hudmask_r2big, 82 to 111 s: fewer than 3 poses, skipped
+clipB_orbslam3_hudmask, 82 to 111 s: ATE 0.57 % of path (rmse 1.5 of 265 units; poses from 109.0 to 111.0 s)
+clipB_orbslam3_hudmaskbig, 82 to 111 s: fewer than 3 poses, skipped
+clipB_orbslam3, 82 to 111 s: ATE 0.49 % of path (rmse 1.5 of 305 units; poses from 108.6 to 111.0 s)
+clipB_orbslam3big, 82 to 111 s: fewer than 3 poses, skipped
+clipB_vggtslam, 82 to 111 s: ATE 3.48 % of path (rmse 122.3 of 3513 units; poses from 82.1 to 111.0 s)
+clipC_dpvo_hudmask_r2, 42 to 61.9 s: ATE 0.06 % of path (rmse 2.2 of 3656 units; poses from 42.0 to 61.9 s)
+clipC_dpvo_hudmask, 42 to 61.9 s: ATE 0.15 % of path (rmse 5.4 of 3656 units; poses from 42.0 to 61.9 s)
+clipC_dpvo_r2, 42 to 61.9 s: ATE 5.04 % of path (rmse 184.4 of 3656 units; poses from 42.0 to 61.9 s)
+clipC_dpvo, 42 to 61.9 s: ATE 4.96 % of path (rmse 181.5 of 3656 units; poses from 42.0 to 61.9 s)
+clipC_dpvslam_hudmask_r2, 42 to 61.9 s: ATE 0.06 % of path (rmse 2.2 of 3656 units; poses from 42.0 to 61.9 s)
+clipC_dpvslam_hudmask, 42 to 61.9 s: ATE 0.06 % of path (rmse 2.1 of 3656 units; poses from 42.0 to 61.9 s)
+clipC_dpvslam_r2, 42 to 61.9 s: ATE 4.87 % of path (rmse 177.9 of 3656 units; poses from 42.0 to 61.9 s)
+clipC_dpvslam, 42 to 61.9 s: ATE 4.54 % of path (rmse 165.8 of 3656 units; poses from 42.0 to 61.9 s)
+clipC_orbslam3_hudmask_r2, 42 to 61.9 s: fewer than 3 poses, skipped
+clipC_orbslam3_hudmask_r2big, 42 to 61.9 s: ATE 0.12 % of path (rmse 2.4 of 1996 units; poses from 43.8 to 55.1 s)
+clipC_orbslam3_hudmask, 42 to 61.9 s: fewer than 3 poses, skipped
+clipC_orbslam3_hudmaskbig, 42 to 61.9 s: ATE 0.13 % of path (rmse 2.6 of 1996 units; poses from 43.8 to 55.1 s)
+clipC_orbslam3, 42 to 61.9 s: fewer than 3 poses, skipped
+clipC_orbslam3big, 42 to 61.9 s: fewer than 3 poses, skipped
+clipC_vggtslam, 42 to 61.9 s: ATE 1.58 % of path (rmse 54.4 of 3444 units; poses from 42.7 to 61.8 s)
+clipC_dpvo_hudmask_r2, 19.3 to 111 s: ATE 6.15 % of path (rmse 938.7 of 15259 units; poses from 19.3 to 111.0 s)
+clipC_dpvo_hudmask, 19.3 to 111 s: ATE 4.64 % of path (rmse 708.5 of 15259 units; poses from 19.3 to 111.0 s)
+clipC_dpvo_r2, 19.3 to 111 s: ATE 7.31 % of path (rmse 1115.1 of 15259 units; poses from 19.3 to 111.0 s)
+clipC_dpvo, 19.3 to 111 s: ATE 5.71 % of path (rmse 870.7 of 15259 units; poses from 19.3 to 111.0 s)
+clipC_dpvslam_hudmask_r2, 19.3 to 111 s: ATE 5.85 % of path (rmse 892.7 of 15259 units; poses from 19.3 to 111.0 s)
+clipC_dpvslam_hudmask, 19.3 to 111 s: ATE 5.29 % of path (rmse 807.2 of 15259 units; poses from 19.3 to 111.0 s)
+clipC_dpvslam_r2, 19.3 to 111 s: ATE 7.34 % of path (rmse 1120.3 of 15259 units; poses from 19.3 to 111.0 s)
+clipC_dpvslam, 19.3 to 111 s: ATE 7.51 % of path (rmse 1145.6 of 15259 units; poses from 19.3 to 111.0 s)
+clipC_orbslam3_hudmask_r2, 19.3 to 111 s: ATE 0.59 % of path (rmse 4.2 of 707 units; poses from 102.3 to 111.0 s)
+clipC_orbslam3_hudmask_r2big, 19.3 to 111 s: ATE 0.12 % of path (rmse 2.4 of 1996 units; poses from 43.8 to 55.1 s)
+clipC_orbslam3_hudmask, 19.3 to 111 s: ATE 0.51 % of path (rmse 2.9 of 565 units; poses from 104.2 to 111.0 s)
+clipC_orbslam3_hudmaskbig, 19.3 to 111 s: ATE 0.13 % of path (rmse 2.6 of 1996 units; poses from 43.8 to 55.1 s)
+clipC_orbslam3, 19.3 to 111 s: ATE 9.47 % of path (rmse 336.1 of 3549 units; poses from 79.8 to 111.0 s)
+clipC_orbslam3big, 19.3 to 111 s: ATE 9.47 % of path (rmse 336.1 of 3549 units; poses from 79.8 to 111.0 s)
+clipC_vggtslam, 19.3 to 111 s: ATE 4.10 % of path (rmse 591.4 of 14421 units; poses from 21.5 to 107.3 s)
+clipC_dpvo_hudmask_r2, 19.3 to 65 s: ATE 2.82 % of path (rmse 267.6 of 9480 units; poses from 19.3 to 65.0 s)
+clipC_dpvo_hudmask, 19.3 to 65 s: ATE 4.09 % of path (rmse 387.4 of 9480 units; poses from 19.3 to 65.0 s)
+clipC_dpvo_r2, 19.3 to 65 s: ATE 7.18 % of path (rmse 680.7 of 9480 units; poses from 19.3 to 65.0 s)
+clipC_dpvo, 19.3 to 65 s: ATE 7.41 % of path (rmse 702.9 of 9480 units; poses from 19.3 to 65.0 s)
+clipC_dpvslam_hudmask_r2, 19.3 to 65 s: ATE 2.69 % of path (rmse 255.2 of 9480 units; poses from 19.3 to 65.0 s)
+clipC_dpvslam_hudmask, 19.3 to 65 s: ATE 2.95 % of path (rmse 279.8 of 9480 units; poses from 19.3 to 65.0 s)
+clipC_dpvslam_r2, 19.3 to 65 s: ATE 7.29 % of path (rmse 691.3 of 9480 units; poses from 19.3 to 65.0 s)
+clipC_dpvslam, 19.3 to 65 s: ATE 7.35 % of path (rmse 696.4 of 9480 units; poses from 19.3 to 65.0 s)
+clipC_orbslam3_hudmask_r2, 19.3 to 65 s: fewer than 3 poses, skipped
+clipC_orbslam3_hudmask_r2big, 19.3 to 65 s: ATE 0.12 % of path (rmse 2.4 of 1996 units; poses from 43.8 to 55.1 s)
+clipC_orbslam3_hudmask, 19.3 to 65 s: fewer than 3 poses, skipped
+clipC_orbslam3_hudmaskbig, 19.3 to 65 s: ATE 0.13 % of path (rmse 2.6 of 1996 units; poses from 43.8 to 55.1 s)
+clipC_orbslam3, 19.3 to 65 s: fewer than 3 poses, skipped
+clipC_orbslam3big, 19.3 to 65 s: fewer than 3 poses, skipped
+clipC_vggtslam, 19.3 to 65 s: ATE 1.74 % of path (rmse 155.0 of 8907 units; poses from 21.5 to 64.9 s)
+clipC_dpvo_hudmask_r2, 65 to 82 s: ATE 14.19 % of path (rmse 346.9 of 2446 units; poses from 65.0 to 82.0 s)
+clipC_dpvo_hudmask, 65 to 82 s: ATE 6.82 % of path (rmse 166.9 of 2446 units; poses from 65.0 to 82.0 s)
+clipC_dpvo_r2, 65 to 82 s: ATE 8.74 % of path (rmse 213.7 of 2446 units; poses from 65.0 to 82.0 s)
+clipC_dpvo, 65 to 82 s: ATE 7.87 % of path (rmse 192.6 of 2446 units; poses from 65.0 to 82.0 s)
+clipC_dpvslam_hudmask_r2, 65 to 82 s: ATE 14.03 % of path (rmse 343.1 of 2446 units; poses from 65.0 to 82.0 s)
+clipC_dpvslam_hudmask, 65 to 82 s: ATE 13.22 % of path (rmse 323.3 of 2446 units; poses from 65.0 to 82.0 s)
+clipC_dpvslam_r2, 65 to 82 s: ATE 7.35 % of path (rmse 179.8 of 2446 units; poses from 65.0 to 82.0 s)
+clipC_dpvslam, 65 to 82 s: ATE 9.49 % of path (rmse 232.0 of 2446 units; poses from 65.0 to 82.0 s)
+clipC_orbslam3_hudmask_r2, 65 to 82 s: fewer than 3 poses, skipped
+clipC_orbslam3_hudmask_r2big, 65 to 82 s: fewer than 3 poses, skipped
+clipC_orbslam3_hudmask, 65 to 82 s: fewer than 3 poses, skipped
+clipC_orbslam3_hudmaskbig, 65 to 82 s: fewer than 3 poses, skipped
+clipC_orbslam3, 65 to 82 s: ATE 9.67 % of path (rmse 20.6 of 213 units; poses from 79.8 to 81.9 s)
+clipC_orbslam3big, 65 to 82 s: ATE 9.67 % of path (rmse 20.6 of 213 units; poses from 79.8 to 81.9 s)
+clipC_vggtslam, 65 to 82 s: ATE 4.59 % of path (rmse 79.6 of 1736 units; poses from 67.9 to 81.8 s)
+clipC_dpvo_hudmask_r2, 82 to 111 s: ATE 10.26 % of path (rmse 341.5 of 3328 units; poses from 82.0 to 111.0 s)
+clipC_dpvo_hudmask, 82 to 111 s: ATE 13.18 % of path (rmse 438.5 of 3328 units; poses from 82.0 to 111.0 s)
+clipC_dpvo_r2, 82 to 111 s: ATE 7.75 % of path (rmse 257.8 of 3328 units; poses from 82.0 to 111.0 s)
+clipC_dpvo, 82 to 111 s: ATE 4.38 % of path (rmse 145.7 of 3328 units; poses from 82.0 to 111.0 s)
+clipC_dpvslam_hudmask_r2, 82 to 111 s: ATE 17.28 % of path (rmse 575.1 of 3328 units; poses from 82.0 to 111.0 s)
+clipC_dpvslam_hudmask, 82 to 111 s: ATE 4.80 % of path (rmse 159.7 of 3328 units; poses from 82.0 to 111.0 s)
+clipC_dpvslam_r2, 82 to 111 s: ATE 7.12 % of path (rmse 237.0 of 3328 units; poses from 82.0 to 111.0 s)
+clipC_dpvslam, 82 to 111 s: ATE 4.59 % of path (rmse 152.9 of 3328 units; poses from 82.0 to 111.0 s)
+clipC_orbslam3_hudmask_r2, 82 to 111 s: ATE 0.59 % of path (rmse 4.2 of 707 units; poses from 102.3 to 111.0 s)
+clipC_orbslam3_hudmask_r2big, 82 to 111 s: fewer than 3 poses, skipped
+clipC_orbslam3_hudmask, 82 to 111 s: ATE 0.51 % of path (rmse 2.9 of 565 units; poses from 104.2 to 111.0 s)
+clipC_orbslam3_hudmaskbig, 82 to 111 s: fewer than 3 poses, skipped
+clipC_orbslam3, 82 to 111 s: ATE 9.88 % of path (rmse 327.9 of 3319 units; poses from 82.1 to 111.0 s)
+clipC_orbslam3big, 82 to 111 s: ATE 9.88 % of path (rmse 327.9 of 3319 units; poses from 82.1 to 111.0 s)
+clipC_vggtslam, 82 to 111 s: ATE 5.82 % of path (rmse 62.9 of 1080 units; poses from 96.7 to 107.3 s)
+clipD_dpvo_hudmask_r2, 11.9 to 26.7 s: ATE 0.13 % of path (rmse 1.4 of 1072 units; poses from 11.9 to 26.7 s)
+clipD_dpvo_hudmask, 11.9 to 26.7 s: ATE 0.15 % of path (rmse 1.6 of 1072 units; poses from 11.9 to 26.7 s)
+clipD_dpvo_r2, 11.9 to 26.7 s: ATE 10.42 % of path (rmse 111.7 of 1072 units; poses from 11.9 to 26.7 s)
+clipD_dpvo, 11.9 to 26.7 s: ATE 15.51 % of path (rmse 166.3 of 1072 units; poses from 11.9 to 26.7 s)
+clipD_dpvslam_hudmask_r2, 11.9 to 26.7 s: ATE 0.17 % of path (rmse 1.8 of 1072 units; poses from 11.9 to 26.7 s)
+clipD_dpvslam_hudmask, 11.9 to 26.7 s: ATE 0.15 % of path (rmse 1.6 of 1072 units; poses from 11.9 to 26.7 s)
+clipD_dpvslam_r2, 11.9 to 26.7 s: ATE 8.55 % of path (rmse 91.7 of 1072 units; poses from 11.9 to 26.7 s)
+clipD_dpvslam, 11.9 to 26.7 s: ATE 10.73 % of path (rmse 115.0 of 1072 units; poses from 11.9 to 26.7 s)
+clipD_mast3r_nocalib, 11.9 to 26.7 s: ATE 15.95 % of path (rmse 164.9 of 1034 units; poses from 12.3 to 26.7 s)
+clipD_orbslam3_hudmask_r2, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD_orbslam3_hudmask_r2big, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD_orbslam3_hudmask, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD_orbslam3_hudmaskbig, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD_orbslam3, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD_orbslam3big, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD_vggtslam, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD_dpvo_hudmask_r2, 0 to 29.9 s: ATE 5.66 % of path (rmse 142.8 of 2524 units; poses from 0.0 to 29.9 s)
+clipD_dpvo_hudmask, 0 to 29.9 s: ATE 6.11 % of path (rmse 154.2 of 2524 units; poses from 0.0 to 29.9 s)
+clipD_dpvo_r2, 0 to 29.9 s: ATE 10.85 % of path (rmse 273.9 of 2524 units; poses from 0.0 to 29.9 s)
+clipD_dpvo, 0 to 29.9 s: ATE 10.62 % of path (rmse 268.2 of 2524 units; poses from 0.0 to 29.9 s)
+clipD_dpvslam_hudmask_r2, 0 to 29.9 s: ATE 6.97 % of path (rmse 175.9 of 2524 units; poses from 0.0 to 29.9 s)
+clipD_dpvslam_hudmask, 0 to 29.9 s: ATE 8.11 % of path (rmse 204.8 of 2524 units; poses from 0.0 to 29.9 s)
+clipD_dpvslam_r2, 0 to 29.9 s: ATE 5.01 % of path (rmse 126.5 of 2524 units; poses from 0.0 to 29.9 s)
+clipD_dpvslam, 0 to 29.9 s: ATE 9.43 % of path (rmse 237.9 of 2524 units; poses from 0.0 to 29.9 s)
+clipD_mast3r_nocalib, 0 to 29.9 s: ATE 12.09 % of path (rmse 262.7 of 2173 units; poses from 0.0 to 26.7 s)
+clipD_orbslam3_hudmask_r2, 0 to 29.9 s: fewer than 3 poses, skipped
+clipD_orbslam3_hudmask_r2big, 0 to 29.9 s: fewer than 3 poses, skipped
+clipD_orbslam3_hudmask, 0 to 29.9 s: fewer than 3 poses, skipped
+clipD_orbslam3_hudmaskbig, 0 to 29.9 s: fewer than 3 poses, skipped
+clipD_orbslam3, 0 to 29.9 s: fewer than 3 poses, skipped
+clipD_orbslam3big, 0 to 29.9 s: fewer than 3 poses, skipped
+clipD_vggtslam, 0 to 29.9 s: fewer than 3 poses, skipped
+clipD_dpvo_hudmask_r2, 30.2 to 60 s: ATE 5.15 % of path (rmse 187.0 of 3631 units; poses from 30.2 to 60.0 s)
+clipD_dpvo_hudmask, 30.2 to 60 s: ATE 4.46 % of path (rmse 162.0 of 3631 units; poses from 30.2 to 60.0 s)
+clipD_dpvo_r2, 30.2 to 60 s: ATE 12.13 % of path (rmse 440.4 of 3631 units; poses from 30.2 to 60.0 s)
+clipD_dpvo, 30.2 to 60 s: ATE 16.81 % of path (rmse 610.1 of 3631 units; poses from 30.2 to 60.0 s)
+clipD_dpvslam_hudmask_r2, 30.2 to 60 s: ATE 4.38 % of path (rmse 159.0 of 3631 units; poses from 30.2 to 60.0 s)
+clipD_dpvslam_hudmask, 30.2 to 60 s: ATE 8.87 % of path (rmse 321.9 of 3631 units; poses from 30.2 to 60.0 s)
+clipD_dpvslam_r2, 30.2 to 60 s: ATE 11.53 % of path (rmse 418.5 of 3631 units; poses from 30.2 to 60.0 s)
+clipD_dpvslam, 30.2 to 60 s: ATE 12.34 % of path (rmse 448.1 of 3631 units; poses from 30.2 to 60.0 s)
+clipD_mast3r_nocalib, 30.2 to 60 s: ATE 20.57 % of path (rmse 52.0 of 253 units; poses from 30.5 to 31.9 s)
+clipD_orbslam3_hudmask_r2, 30.2 to 60 s: ATE 0.72 % of path (rmse 0.9 of 130 units; poses from 56.9 to 58.4 s)
+clipD_orbslam3_hudmask_r2big, 30.2 to 60 s: ATE 0.72 % of path (rmse 0.9 of 130 units; poses from 56.9 to 58.4 s)
+clipD_orbslam3_hudmask, 30.2 to 60 s: ATE 0.72 % of path (rmse 0.9 of 130 units; poses from 56.9 to 58.4 s)
+clipD_orbslam3_hudmaskbig, 30.2 to 60 s: ATE 0.72 % of path (rmse 0.9 of 130 units; poses from 56.9 to 58.4 s)
+clipD_orbslam3, 30.2 to 60 s: ATE 0.59 % of path (rmse 1.4 of 242 units; poses from 58.3 to 59.8 s)
+clipD_orbslam3big, 30.2 to 60 s: ATE 0.59 % of path (rmse 1.4 of 242 units; poses from 58.3 to 59.8 s)
+clipD_vggtslam, 30.2 to 60 s: ATE 2.07 % of path (rmse 53.9 of 2602 units; poses from 39.1 to 59.9 s)
+clip1_dpvo_playermask_r2, 0 to 27.4 s: ATE 8.42 % of path (rmse 82.0 of 974 units; poses from 0.0 to 27.4 s)
+clip1_dpvo_playermask, 0 to 27.4 s: ATE 6.95 % of path (rmse 67.7 of 974 units; poses from 0.0 to 27.4 s)
+clip1_dpvo, 0 to 27.4 s: ATE 7.51 % of path (rmse 73.1 of 974 units; poses from 0.0 to 27.4 s)
+clip1_dpvor2, 0 to 27.4 s: ATE 11.03 % of path (rmse 107.4 of 974 units; poses from 0.0 to 27.4 s)
+clip1_dpvor3, 0 to 27.4 s: ATE 9.38 % of path (rmse 91.3 of 974 units; poses from 0.0 to 27.4 s)
+clip1_dpvslam_playermask_r2, 0 to 27.4 s: ATE 10.01 % of path (rmse 97.5 of 974 units; poses from 0.0 to 27.4 s)
+clip1_dpvslam_playermask, 0 to 27.4 s: ATE 5.52 % of path (rmse 53.8 of 974 units; poses from 0.0 to 27.4 s)
+clip1_dpvslam, 0 to 27.4 s: ATE 15.33 % of path (rmse 149.3 of 974 units; poses from 0.0 to 27.4 s)
+clip1_dpvslamr2, 0 to 27.4 s: ATE 8.54 % of path (rmse 83.2 of 974 units; poses from 0.0 to 27.4 s)
+clip1_dpvslamr3, 0 to 27.4 s: ATE 5.61 % of path (rmse 54.7 of 974 units; poses from 0.0 to 27.4 s)
+clip1_mast3r_calib, 0 to 27.4 s: ATE 2.55 % of path (rmse 24.9 of 974 units; poses from 0.0 to 27.4 s)
+clip1_mast3r_nocalib, 0 to 27.4 s: ATE 2.90 % of path (rmse 28.3 of 974 units; poses from 0.0 to 27.4 s)
+clip1_orbslam3, 0 to 27.4 s: fewer than 3 poses, skipped
+clip1_orbslam3big, 0 to 27.4 s: fewer than 3 poses, skipped
+clip1_orbslam3r2, 0 to 27.4 s: fewer than 3 poses, skipped
+clip1_orbslam3r2big, 0 to 27.4 s: fewer than 3 poses, skipped
+clip1_orbslam3r3, 0 to 27.4 s: fewer than 3 poses, skipped
+clip1_orbslam3r3big, 0 to 27.4 s: fewer than 3 poses, skipped
+clip1_vggtslam, 0 to 27.4 s: ATE 2.03 % of path (rmse 19.5 of 959 units; poses from 0.0 to 27.3 s)
+clip1_vggtslamr2, 0 to 27.4 s: ATE 2.03 % of path (rmse 19.5 of 959 units; poses from 0.0 to 27.3 s)
+clip1_vipe, 0 to 27.4 s: ATE 5.50 % of path (rmse 53.6 of 974 units; poses from 0.0 to 27.4 s)
+clip1_dpvo_playermask_r2, 0 to 69.1 s: ATE 6.44 % of path (rmse 448.0 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_dpvo_playermask, 0 to 69.1 s: ATE 5.00 % of path (rmse 347.6 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_dpvo, 0 to 69.1 s: ATE 3.82 % of path (rmse 265.7 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_dpvor2, 0 to 69.1 s: ATE 3.58 % of path (rmse 249.1 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_dpvor3, 0 to 69.1 s: ATE 6.06 % of path (rmse 421.1 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_dpvslam_playermask_r2, 0 to 69.1 s: ATE 4.66 % of path (rmse 324.0 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_dpvslam_playermask, 0 to 69.1 s: ATE 7.60 % of path (rmse 528.8 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_dpvslam, 0 to 69.1 s: ATE 4.90 % of path (rmse 340.5 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_dpvslamr2, 0 to 69.1 s: ATE 4.62 % of path (rmse 321.1 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_dpvslamr3, 0 to 69.1 s: ATE 6.96 % of path (rmse 484.1 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_mast3r_calib, 0 to 69.1 s: ATE 2.55 % of path (rmse 24.9 of 974 units; poses from 0.0 to 27.4 s)
+clip1_mast3r_nocalib, 0 to 69.1 s: ATE 2.64 % of path (rmse 183.6 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_orbslam3, 0 to 69.1 s: fewer than 3 poses, skipped
+clip1_orbslam3big, 0 to 69.1 s: ATE 0.10 % of path (rmse 4.7 of 4607 units; poses from 31.1 to 65.3 s)
+clip1_orbslam3r2, 0 to 69.1 s: fewer than 3 poses, skipped
+clip1_orbslam3r2big, 0 to 69.1 s: ATE 0.20 % of path (rmse 5.3 of 2637 units; poses from 44.3 to 63.4 s)
+clip1_orbslam3r3, 0 to 69.1 s: fewer than 3 poses, skipped
+clip1_orbslam3r3big, 0 to 69.1 s: ATE 0.09 % of path (rmse 4.0 of 4468 units; poses from 31.1 to 63.4 s)
+clip1_vggtslam, 0 to 69.1 s: ATE 1.78 % of path (rmse 123.0 of 6912 units; poses from 0.0 to 67.7 s)
+clip1_vggtslamr2, 0 to 69.1 s: ATE 1.78 % of path (rmse 123.0 of 6912 units; poses from 0.0 to 67.7 s)
+clip1_vipe, 0 to 69.1 s: ATE 1.04 % of path (rmse 72.1 of 6954 units; poses from 0.0 to 69.1 s)
+clip1_dpvo_playermask_r2, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 4.9 of 4602 units; poses from 31.1 to 65.3 s)
+clip1_dpvo_playermask, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.0 of 4602 units; poses from 31.1 to 65.3 s)
+clip1_dpvo, 31.1 to 65.3 s: ATE 0.23 % of path (rmse 10.5 of 4602 units; poses from 31.1 to 65.3 s)
+clip1_dpvor2, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.0 of 4602 units; poses from 31.1 to 65.3 s)
+clip1_dpvor3, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.0 of 4602 units; poses from 31.1 to 65.3 s)
+clip1_dpvslam_playermask_r2, 31.1 to 65.3 s: ATE 0.12 % of path (rmse 5.6 of 4602 units; poses from 31.1 to 65.3 s)
+clip1_dpvslam_playermask, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.0 of 4602 units; poses from 31.1 to 65.3 s)
+clip1_dpvslam, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.0 of 4602 units; poses from 31.1 to 65.3 s)
+clip1_dpvslamr2, 31.1 to 65.3 s: ATE 0.14 % of path (rmse 6.5 of 4602 units; poses from 31.1 to 65.3 s)
+clip1_dpvslamr3, 31.1 to 65.3 s: ATE 0.11 % of path (rmse 5.3 of 4602 units; poses from 31.1 to 65.3 s)
+clip1_mast3r_calib, 31.1 to 65.3 s: fewer than 3 poses, skipped
+clip1_mast3r_nocalib, 31.1 to 65.3 s: ATE 1.91 % of path (rmse 81.8 of 4292 units; poses from 31.3 to 62.1 s)
+clip1_orbslam3, 31.1 to 65.3 s: fewer than 3 poses, skipped
+clip1_orbslam3big, 31.1 to 65.3 s: ATE 0.10 % of path (rmse 4.7 of 4560 units; poses from 31.1 to 64.5 s)
+clip1_orbslam3r2, 31.1 to 65.3 s: fewer than 3 poses, skipped
+clip1_orbslam3r2big, 31.1 to 65.3 s: ATE 0.20 % of path (rmse 5.3 of 2637 units; poses from 44.3 to 63.4 s)
+clip1_orbslam3r3, 31.1 to 65.3 s: fewer than 3 poses, skipped
+clip1_orbslam3r3big, 31.1 to 65.3 s: ATE 0.09 % of path (rmse 4.0 of 4468 units; poses from 31.1 to 63.4 s)
+clip1_vggtslam, 31.1 to 65.3 s: ATE 0.92 % of path (rmse 40.5 of 4389 units; poses from 31.1 to 62.6 s)
+clip1_vggtslamr2, 31.1 to 65.3 s: ATE 0.92 % of path (rmse 40.5 of 4389 units; poses from 31.1 to 62.6 s)
+clip1_vipe, 31.1 to 65.3 s: ATE 0.21 % of path (rmse 9.8 of 4602 units; poses from 31.1 to 65.3 s)
+clip1_dpvo_playermask_r2, 19.3 to 65 s: ATE 3.59 % of path (rmse 233.1 of 6491 units; poses from 19.3 to 65.0 s)
+clip1_dpvo_playermask, 19.3 to 65 s: ATE 3.40 % of path (rmse 220.6 of 6491 units; poses from 19.3 to 65.0 s)
+clip1_dpvo, 19.3 to 65 s: ATE 2.59 % of path (rmse 168.3 of 6491 units; poses from 19.3 to 65.0 s)
+clip1_dpvor2, 19.3 to 65 s: ATE 1.25 % of path (rmse 81.4 of 6491 units; poses from 19.3 to 65.0 s)
+clip1_dpvor3, 19.3 to 65 s: ATE 4.55 % of path (rmse 295.1 of 6491 units; poses from 19.3 to 65.0 s)
+clip1_dpvslam_playermask_r2, 19.3 to 65 s: ATE 1.54 % of path (rmse 100.0 of 6491 units; poses from 19.3 to 65.0 s)
+clip1_dpvslam_playermask, 19.3 to 65 s: ATE 6.15 % of path (rmse 399.2 of 6491 units; poses from 19.3 to 65.0 s)
+clip1_dpvslam, 19.3 to 65 s: ATE 1.01 % of path (rmse 65.8 of 6491 units; poses from 19.3 to 65.0 s)
+clip1_dpvslamr2, 19.3 to 65 s: ATE 1.34 % of path (rmse 87.1 of 6491 units; poses from 19.3 to 65.0 s)
+clip1_dpvslamr3, 19.3 to 65 s: ATE 3.39 % of path (rmse 220.1 of 6491 units; poses from 19.3 to 65.0 s)
+clip1_mast3r_calib, 19.3 to 65 s: ATE 2.41 % of path (rmse 22.7 of 940 units; poses from 19.3 to 27.4 s)
+clip1_mast3r_nocalib, 19.3 to 65 s: ATE 2.22 % of path (rmse 138.2 of 6222 units; poses from 19.3 to 62.1 s)
+clip1_orbslam3, 19.3 to 65 s: fewer than 3 poses, skipped
+clip1_orbslam3big, 19.3 to 65 s: ATE 0.10 % of path (rmse 4.7 of 4560 units; poses from 31.1 to 64.5 s)
+clip1_orbslam3r2, 19.3 to 65 s: fewer than 3 poses, skipped
+clip1_orbslam3r2big, 19.3 to 65 s: ATE 0.20 % of path (rmse 5.3 of 2637 units; poses from 44.3 to 63.4 s)
+clip1_orbslam3r3, 19.3 to 65 s: fewer than 3 poses, skipped
+clip1_orbslam3r3big, 19.3 to 65 s: ATE 0.09 % of path (rmse 4.0 of 4468 units; poses from 31.1 to 63.4 s)
+clip1_vggtslam, 19.3 to 65 s: ATE 1.61 % of path (rmse 100.8 of 6276 units; poses from 19.4 to 62.6 s)
+clip1_vggtslamr2, 19.3 to 65 s: ATE 1.61 % of path (rmse 100.8 of 6276 units; poses from 19.4 to 62.6 s)
+clip1_vipe, 19.3 to 65 s: ATE 0.21 % of path (rmse 13.8 of 6491 units; poses from 19.3 to 65.0 s)
+clip1_dpvo_playermask_r2, 65 to 82 s: ATE 6.12 % of path (rmse 92.7 of 1515 units; poses from 65.0 to 82.0 s)
+clip1_dpvo_playermask, 65 to 82 s: ATE 4.92 % of path (rmse 74.6 of 1515 units; poses from 65.0 to 82.0 s)
+clip1_dpvo, 65 to 82 s: ATE 8.36 % of path (rmse 126.7 of 1515 units; poses from 65.0 to 82.0 s)
+clip1_dpvor2, 65 to 82 s: ATE 5.25 % of path (rmse 79.6 of 1515 units; poses from 65.0 to 82.0 s)
+clip1_dpvor3, 65 to 82 s: ATE 4.92 % of path (rmse 74.5 of 1515 units; poses from 65.0 to 82.0 s)
+clip1_dpvslam_playermask_r2, 65 to 82 s: ATE 7.50 % of path (rmse 113.6 of 1515 units; poses from 65.0 to 82.0 s)
+clip1_dpvslam_playermask, 65 to 82 s: ATE 7.27 % of path (rmse 110.2 of 1515 units; poses from 65.0 to 82.0 s)
+clip1_dpvslam, 65 to 82 s: ATE 4.59 % of path (rmse 69.5 of 1515 units; poses from 65.0 to 82.0 s)
+clip1_dpvslamr2, 65 to 82 s: ATE 3.79 % of path (rmse 57.5 of 1515 units; poses from 65.0 to 82.0 s)
+clip1_dpvslamr3, 65 to 82 s: ATE 8.11 % of path (rmse 122.9 of 1515 units; poses from 65.0 to 82.0 s)
+clip1_mast3r_calib, 65 to 82 s: fewer than 3 poses, skipped
+clip1_mast3r_nocalib, 65 to 82 s: ATE 9.25 % of path (rmse 37.4 of 404 units; poses from 65.4 to 69.1 s)
+clip1_orbslam3, 65 to 82 s: fewer than 3 poses, skipped
+clip1_orbslam3big, 65 to 82 s: fewer than 3 poses, skipped
+clip1_orbslam3r2, 65 to 82 s: fewer than 3 poses, skipped
+clip1_orbslam3r2big, 65 to 82 s: fewer than 3 poses, skipped
+clip1_orbslam3r3, 65 to 82 s: fewer than 3 poses, skipped
+clip1_orbslam3r3big, 65 to 82 s: fewer than 3 poses, skipped
+clip1_vggtslam, 65 to 82 s: ATE 1.71 % of path (rmse 25.6 of 1499 units; poses from 65.3 to 82.0 s)
+clip1_vggtslamr2, 65 to 82 s: ATE 1.71 % of path (rmse 25.6 of 1499 units; poses from 65.3 to 82.0 s)
+clip1_vipe, 65 to 82 s: ATE 8.13 % of path (rmse 123.1 of 1515 units; poses from 65.0 to 82.0 s)
+clip1_dpvo_playermask_r2, 82 to 111 s: ATE 2.21 % of path (rmse 77.8 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_dpvo_playermask, 82 to 111 s: ATE 2.60 % of path (rmse 91.6 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_dpvo, 82 to 111 s: ATE 4.58 % of path (rmse 161.8 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_dpvor2, 82 to 111 s: ATE 4.21 % of path (rmse 148.4 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_dpvor3, 82 to 111 s: ATE 4.84 % of path (rmse 170.8 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_dpvslam_playermask_r2, 82 to 111 s: ATE 4.37 % of path (rmse 154.2 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_dpvslam_playermask, 82 to 111 s: ATE 10.70 % of path (rmse 377.4 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_dpvslam, 82 to 111 s: ATE 3.64 % of path (rmse 128.6 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_dpvslamr2, 82 to 111 s: ATE 4.73 % of path (rmse 166.9 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_dpvslamr3, 82 to 111 s: ATE 1.99 % of path (rmse 70.2 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_mast3r_calib, 82 to 111 s: fewer than 3 poses, skipped
+clip1_mast3r_nocalib, 82 to 111 s: fewer than 3 poses, skipped
+clip1_orbslam3, 82 to 111 s: ATE 0.41 % of path (rmse 1.6 of 400 units; poses from 107.4 to 111.0 s)
+clip1_orbslam3big, 82 to 111 s: fewer than 3 poses, skipped
+clip1_orbslam3r2, 82 to 111 s: ATE 0.40 % of path (rmse 1.6 of 396 units; poses from 107.5 to 111.0 s)
+clip1_orbslam3r2big, 82 to 111 s: fewer than 3 poses, skipped
+clip1_orbslam3r3, 82 to 111 s: ATE 1.08 % of path (rmse 6.4 of 587 units; poses from 105.1 to 111.0 s)
+clip1_orbslam3r3big, 82 to 111 s: fewer than 3 poses, skipped
+clip1_vggtslam, 82 to 111 s: ATE 2.37 % of path (rmse 83.6 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_vggtslamr2, 82 to 111 s: ATE 2.37 % of path (rmse 83.6 of 3528 units; poses from 82.0 to 111.0 s)
+clip1_vipe, 82 to 111 s: ATE 3.50 % of path (rmse 123.4 of 3528 units; poses from 82.0 to 111.0 s)
+clipC2_dpvo_playermask_r2, 42 to 61.9 s: ATE 0.07 % of path (rmse 2.5 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_dpvo_playermask, 42 to 61.9 s: ATE 0.07 % of path (rmse 2.6 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_dpvo, 42 to 61.9 s: ATE 0.06 % of path (rmse 2.3 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_dpvslam_playermask_r2, 42 to 61.9 s: ATE 0.07 % of path (rmse 2.4 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_dpvslam_playermask, 42 to 61.9 s: ATE 0.09 % of path (rmse 3.1 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_dpvslam, 42 to 61.9 s: ATE 0.07 % of path (rmse 2.6 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_mast3r_nocalib, 42 to 61.9 s: fewer than 3 poses, skipped
+clipC2_orbslam3, 42 to 61.9 s: fewer than 3 poses, skipped
+clipC2_orbslam3big, 42 to 61.9 s: ATE 0.12 % of path (rmse 4.2 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_vggtslam, 42 to 61.9 s: ATE 2.09 % of path (rmse 76.3 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_vipe, 42 to 61.9 s: ATE 0.18 % of path (rmse 6.6 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_dpvo_playermask_r2, 19.3 to 111 s: ATE 6.98 % of path (rmse 1064.9 of 15259 units; poses from 19.3 to 111.0 s)
+clipC2_dpvo_playermask, 19.3 to 111 s: ATE 6.42 % of path (rmse 979.0 of 15259 units; poses from 19.3 to 111.0 s)
+clipC2_dpvo, 19.3 to 111 s: ATE 5.60 % of path (rmse 854.2 of 15259 units; poses from 19.3 to 111.0 s)
+clipC2_dpvslam_playermask_r2, 19.3 to 111 s: ATE 2.84 % of path (rmse 433.6 of 15259 units; poses from 19.3 to 111.0 s)
+clipC2_dpvslam_playermask, 19.3 to 111 s: ATE 4.19 % of path (rmse 640.1 of 15259 units; poses from 19.3 to 111.0 s)
+clipC2_dpvslam, 19.3 to 111 s: ATE 3.07 % of path (rmse 468.4 of 15259 units; poses from 19.3 to 111.0 s)
+clipC2_mast3r_nocalib, 19.3 to 111 s: ATE 2.98 % of path (rmse 55.6 of 1868 units; poses from 19.5 to 27.0 s)
+clipC2_orbslam3, 19.3 to 111 s: ATE 0.86 % of path (rmse 7.1 of 824 units; poses from 100.1 to 110.9 s)
+clipC2_orbslam3big, 19.3 to 111 s: ATE 0.12 % of path (rmse 4.2 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_vggtslam, 19.3 to 111 s: ATE 6.33 % of path (rmse 965.0 of 15246 units; poses from 19.4 to 111.0 s)
+clipC2_vipe, 19.3 to 111 s: ATE 5.13 % of path (rmse 783.3 of 15259 units; poses from 19.3 to 111.0 s)
+clipC2_dpvo_playermask_r2, 19.3 to 65 s: ATE 3.56 % of path (rmse 337.0 of 9480 units; poses from 19.3 to 65.0 s)
+clipC2_dpvo_playermask, 19.3 to 65 s: ATE 3.00 % of path (rmse 284.5 of 9480 units; poses from 19.3 to 65.0 s)
+clipC2_dpvo, 19.3 to 65 s: ATE 2.97 % of path (rmse 281.2 of 9480 units; poses from 19.3 to 65.0 s)
+clipC2_dpvslam_playermask_r2, 19.3 to 65 s: ATE 3.17 % of path (rmse 300.1 of 9480 units; poses from 19.3 to 65.0 s)
+clipC2_dpvslam_playermask, 19.3 to 65 s: ATE 4.45 % of path (rmse 422.1 of 9480 units; poses from 19.3 to 65.0 s)
+clipC2_dpvslam, 19.3 to 65 s: ATE 2.60 % of path (rmse 246.0 of 9480 units; poses from 19.3 to 65.0 s)
+clipC2_mast3r_nocalib, 19.3 to 65 s: ATE 2.98 % of path (rmse 55.6 of 1868 units; poses from 19.5 to 27.0 s)
+clipC2_orbslam3, 19.3 to 65 s: fewer than 3 poses, skipped
+clipC2_orbslam3big, 19.3 to 65 s: ATE 0.12 % of path (rmse 4.2 of 3656 units; poses from 42.0 to 61.9 s)
+clipC2_vggtslam, 19.3 to 65 s: ATE 3.29 % of path (rmse 311.1 of 9467 units; poses from 19.4 to 65.0 s)
+clipC2_vipe, 19.3 to 65 s: ATE 2.68 % of path (rmse 254.3 of 9480 units; poses from 19.3 to 65.0 s)
+clipC2_dpvo_playermask_r2, 65 to 82 s: ATE 10.34 % of path (rmse 252.9 of 2446 units; poses from 65.0 to 82.0 s)
+clipC2_dpvo_playermask, 65 to 82 s: ATE 8.78 % of path (rmse 214.8 of 2446 units; poses from 65.0 to 82.0 s)
+clipC2_dpvo, 65 to 82 s: ATE 10.43 % of path (rmse 255.1 of 2446 units; poses from 65.0 to 82.0 s)
+clipC2_dpvslam_playermask_r2, 65 to 82 s: ATE 8.67 % of path (rmse 212.0 of 2446 units; poses from 65.0 to 82.0 s)
+clipC2_dpvslam_playermask, 65 to 82 s: ATE 11.84 % of path (rmse 289.6 of 2446 units; poses from 65.0 to 82.0 s)
+clipC2_dpvslam, 65 to 82 s: ATE 11.40 % of path (rmse 278.8 of 2446 units; poses from 65.0 to 82.0 s)
+clipC2_mast3r_nocalib, 65 to 82 s: fewer than 3 poses, skipped
+clipC2_orbslam3, 65 to 82 s: fewer than 3 poses, skipped
+clipC2_orbslam3big, 65 to 82 s: fewer than 3 poses, skipped
+clipC2_vggtslam, 65 to 82 s: ATE 1.59 % of path (rmse 38.8 of 2446 units; poses from 65.0 to 82.0 s)
+clipC2_vipe, 65 to 82 s: ATE 8.64 % of path (rmse 211.4 of 2446 units; poses from 65.0 to 82.0 s)
+clipC2_dpvo_playermask_r2, 82 to 111 s: ATE 5.84 % of path (rmse 194.2 of 3328 units; poses from 82.0 to 111.0 s)
+clipC2_dpvo_playermask, 82 to 111 s: ATE 3.98 % of path (rmse 132.3 of 3328 units; poses from 82.0 to 111.0 s)
+clipC2_dpvo, 82 to 111 s: ATE 2.56 % of path (rmse 85.1 of 3328 units; poses from 82.0 to 111.0 s)
+clipC2_dpvslam_playermask_r2, 82 to 111 s: ATE 6.75 % of path (rmse 224.6 of 3328 units; poses from 82.0 to 111.0 s)
+clipC2_dpvslam_playermask, 82 to 111 s: ATE 6.70 % of path (rmse 223.0 of 3328 units; poses from 82.0 to 111.0 s)
+clipC2_dpvslam, 82 to 111 s: ATE 3.00 % of path (rmse 100.0 of 3328 units; poses from 82.0 to 111.0 s)
+clipC2_mast3r_nocalib, 82 to 111 s: fewer than 3 poses, skipped
+clipC2_orbslam3, 82 to 111 s: ATE 0.86 % of path (rmse 7.1 of 824 units; poses from 100.1 to 110.9 s)
+clipC2_orbslam3big, 82 to 111 s: fewer than 3 poses, skipped
+clipC2_vggtslam, 82 to 111 s: ATE 3.59 % of path (rmse 119.5 of 3328 units; poses from 82.0 to 111.0 s)
+clipC2_vipe, 82 to 111 s: ATE 1.95 % of path (rmse 64.8 of 3328 units; poses from 82.0 to 111.0 s)
+clipD2_dpvo_playermask_r2, 11.9 to 26.7 s: ATE 0.10 % of path (rmse 1.0 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2_dpvo_playermask, 11.9 to 26.7 s: ATE 0.10 % of path (rmse 1.1 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2_dpvo, 11.9 to 26.7 s: ATE 0.10 % of path (rmse 1.1 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2_dpvslam_playermask_r2, 11.9 to 26.7 s: ATE 0.11 % of path (rmse 1.2 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2_dpvslam_playermask, 11.9 to 26.7 s: ATE 0.11 % of path (rmse 1.1 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2_dpvslam, 11.9 to 26.7 s: ATE 0.11 % of path (rmse 1.2 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2_mast3r_nocalib, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD2_orbslam3, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD2_orbslam3big, 11.9 to 26.7 s: ATE 0.09 % of path (rmse 1.0 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2_vggtslam, 11.9 to 26.7 s: ATE 4.18 % of path (rmse 41.6 of 995 units; poses from 12.3 to 26.3 s)
+clipD2_dpvo_playermask_r2, 0 to 29.9 s: ATE 5.01 % of path (rmse 126.5 of 2524 units; poses from 0.0 to 29.9 s)
+clipD2_dpvo_playermask, 0 to 29.9 s: ATE 4.82 % of path (rmse 121.7 of 2524 units; poses from 0.0 to 29.9 s)
+clipD2_dpvo, 0 to 29.9 s: ATE 5.23 % of path (rmse 132.0 of 2524 units; poses from 0.0 to 29.9 s)
+clipD2_dpvslam_playermask_r2, 0 to 29.9 s: ATE 3.38 % of path (rmse 85.2 of 2524 units; poses from 0.0 to 29.9 s)
+clipD2_dpvslam_playermask, 0 to 29.9 s: ATE 4.16 % of path (rmse 104.9 of 2524 units; poses from 0.0 to 29.9 s)
+clipD2_dpvslam, 0 to 29.9 s: ATE 4.53 % of path (rmse 114.2 of 2524 units; poses from 0.0 to 29.9 s)
+clipD2_mast3r_nocalib, 0 to 29.9 s: ATE 5.16 % of path (rmse 8.8 of 171 units; poses from 0.0 to 3.7 s)
+clipD2_orbslam3, 0 to 29.9 s: fewer than 3 poses, skipped
+clipD2_orbslam3big, 0 to 29.9 s: ATE 0.09 % of path (rmse 1.0 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2_vggtslam, 0 to 29.9 s: ATE 3.31 % of path (rmse 82.7 of 2499 units; poses from 0.0 to 29.4 s)
+clipD2_dpvo_playermask_r2, 30.2 to 60 s: ATE 3.26 % of path (rmse 118.2 of 3631 units; poses from 30.2 to 60.0 s)
+clipD2_dpvo_playermask, 30.2 to 60 s: ATE 5.13 % of path (rmse 186.2 of 3631 units; poses from 30.2 to 60.0 s)
+clipD2_dpvo, 30.2 to 60 s: ATE 3.81 % of path (rmse 138.4 of 3631 units; poses from 30.2 to 60.0 s)
+clipD2_dpvslam_playermask_r2, 30.2 to 60 s: ATE 4.25 % of path (rmse 154.3 of 3631 units; poses from 30.2 to 60.0 s)
+clipD2_dpvslam_playermask, 30.2 to 60 s: ATE 7.41 % of path (rmse 269.0 of 3631 units; poses from 30.2 to 60.0 s)
+clipD2_dpvslam, 30.2 to 60 s: ATE 2.55 % of path (rmse 92.5 of 3631 units; poses from 30.2 to 60.0 s)
+clipD2_mast3r_nocalib, 30.2 to 60 s: fewer than 3 poses, skipped
+clipD2_orbslam3, 30.2 to 60 s: ATE 0.41 % of path (rmse 1.5 of 359 units; poses from 56.9 to 59.5 s)
+clipD2_orbslam3big, 30.2 to 60 s: fewer than 3 poses, skipped
+clipD2_vggtslam, 30.2 to 60 s: ATE 4.48 % of path (rmse 162.3 of 3623 units; poses from 30.4 to 59.7 s)
+clipD2a_dpvo_r2, 11.9 to 26.7 s: ATE 0.10 % of path (rmse 1.1 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2a_dpvo, 11.9 to 26.7 s: ATE 0.10 % of path (rmse 1.1 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2a_dpvslam_r2, 11.9 to 26.7 s: ATE 0.11 % of path (rmse 1.2 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2a_dpvslam, 11.9 to 26.7 s: ATE 0.13 % of path (rmse 1.4 of 1072 units; poses from 11.9 to 26.7 s)
+clipD2a_orbslam3, 11.9 to 26.7 s: fewer than 3 poses, skipped
+clipD2a_orbslam3big, 11.9 to 26.7 s: ATE 0.10 % of path (rmse 1.1 of 1065 units; poses from 11.9 to 26.6 s)
+clipD2a_vggtslam, 11.9 to 26.7 s: ATE 4.18 % of path (rmse 41.6 of 995 units; poses from 12.3 to 26.3 s)
+clipD2a_dpvo_r2, 0 to 29.9 s: ATE 5.50 % of path (rmse 138.8 of 2524 units; poses from 0.0 to 29.9 s)
+clipD2a_dpvo, 0 to 29.9 s: ATE 5.32 % of path (rmse 134.2 of 2524 units; poses from 0.0 to 29.9 s)
+clipD2a_dpvslam_r2, 0 to 29.9 s: ATE 7.99 % of path (rmse 201.8 of 2524 units; poses from 0.0 to 29.9 s)
+clipD2a_dpvslam, 0 to 29.9 s: ATE 6.30 % of path (rmse 159.0 of 2524 units; poses from 0.0 to 29.9 s)
+clipD2a_orbslam3, 0 to 29.9 s: fewer than 3 poses, skipped
+clipD2a_orbslam3big, 0 to 29.9 s: ATE 0.10 % of path (rmse 1.1 of 1065 units; poses from 11.9 to 26.6 s)
+clipD2a_vggtslam, 0 to 29.9 s: ATE 3.31 % of path (rmse 82.7 of 2499 units; poses from 0.0 to 29.4 s)
+clipD2b_dpvo_r2, 0 to 30 s: ATE 1.91 % of path (rmse 21.2 of 1112 units; poses from 0.0 to 11.8 s)
+clipD2b_dpvo, 0 to 30 s: ATE 2.90 % of path (rmse 32.2 of 1112 units; poses from 0.0 to 11.8 s)
+clipD2b_dpvslam_r2, 0 to 30 s: ATE 3.74 % of path (rmse 41.6 of 1112 units; poses from 0.0 to 11.8 s)
+clipD2b_dpvslam, 0 to 30 s: ATE 13.59 % of path (rmse 151.2 of 1112 units; poses from 0.0 to 11.8 s)
+clipD2b_orbslam3, 0 to 30 s: ATE 0.42 % of path (rmse 1.5 of 363 units; poses from 8.6 to 11.3 s)
+clipD2b_orbslam3big, 0 to 30 s: ATE 0.42 % of path (rmse 1.5 of 363 units; poses from 8.6 to 11.3 s)
+clipD2b_vggtslam, 0 to 30 s: ATE 1.98 % of path (rmse 22.0 of 1112 units; poses from 0.0 to 11.5 s)
+
+== Poses for reconstruction ==
+Wrote colmap/clip1_dpvslam: 1666 of 1666 frames from results/clip1_dpvslam_sec.txt, aligned to clip1_gt.tum (scale 42.983, RMSE 503.4 units over 1665 poses)
+Wrote colmap/clip1_gt: 1665 of 1666 frames from clip1_gt.tum
+Wrote colmap/clipC2_dpvslam: 1666 of 1666 frames from results/clipC2_dpvslam_sec.txt, aligned to clipC2_gt.tum (scale 54.920, RMSE 459.4 units over 1665 poses)
+Wrote colmap/clipC2_gt: 1665 of 1666 frames from clipC2_gt.tum
+
+== Failed jobs: last 25 lines of each log ==
+--- clipBC_vggtslam
+[1058.0, 1061.0, 1063.0, 1067.0, 1069.0, 1072.0, 1076.0, 1079.0, 1085.0]
+[1085.0, 1086.0, 1088.0, 1090.0, 1092.0, 1095.0, 1107.0, 1108.0, 1109.0]
+[1109.0, 1110.0, 1116.0, 1119.0, 1122.0, 1124.0, 1129.0, 1133.0, 1144.0]
+[1144.0, 1159.0, 1164.0, 1172.0, 1173.0, 1174.0, 1175.0, 1176.0, 1178.0]
+[1178.0, 1181.0, 1195.0, 1197.0, 1198.0, 1199.0, 1201.0, 1214.0, 1218.0]
+[1218.0, 1220.0, 1221.0, 1222.0, 1223.0, 1227.0, 1228.0, 1231.0, 1235.0]
+[1235.0, 1237.0, 1239.0, 1241.0, 1242.0, 1243.0, 1244.0, 1248.0, 1249.0]
+[1249.0, 1250.0, 1260.0, 1265.0, 1271.0, 1280.0, 1286.0, 1287.0, 1288.0]
+[1288.0, 1289.0, 1298.0, 1303.0, 1304.0, 1305.0, 1306.0, 1310.0, 1311.0]
+[1311.0, 1346.0, 1351.0, 1352.0, 1353.0, 1355.0, 1358.0, 1360.0, 1364.0]
+Traceback (most recent call last):
+  File "~/VGGT-SLAM/main.py", line 214, in <module>
+    main()
+  File "~/VGGT-SLAM/main.py", line 206, in main
+    solver.map.write_poses_to_file(args.log_path, solver.graph, kitti_format=False)
+  File "~/VGGT-SLAM/vggt_slam/map.py", line 160, in write_poses_to_file
+    quaternion = R.from_matrix(rotation_matrix).as_quat() # x, y, z, w
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniconda3/envs/vggt-slam/lib/python3.11/site-packages/scipy/spatial/transform/_rotation.py", line 600, in from_matrix
+    quat = backend.from_matrix(matrix, assume_valid=assume_valid)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scipy/spatial/transform/_rotation_cy.pyx", line 490, in scipy.spatial.transform._rotation_cy.from_matrix
+ValueError: Non-positive determinant (left-handed or null coordinate frame) in rotation matrix 0: [[ 0.04656009 -0.00759    -0.99888666]
+ [ 0.00124661 -0.99996991  0.00765633]
+ [ 0.99891471  0.0016017   0.04654922]].
+--- clipCB_vggtslam
+[723.0, 727.0, 741.0, 744.0, 749.0, 753.0, 765.0, 812.0, 817.0]
+[817.0, 826.0, 829.0, 830.0, 842.0, 854.0, 859.0, 869.0, 875.0]
+[875.0, 877.0, 880.0, 882.0, 886.0, 892.0, 894.0, 896.0, 902.0]
+[902.0, 905.0, 909.0, 912.0, 913.0, 916.0, 927.0, 928.0, 929.0]
+[929.0, 930.0, 931.0, 932.0, 933.0, 934.0, 935.0, 937.0, 942.0]
+[942.0, 944.0, 946.0, 952.0, 964.0, 968.0, 973.0, 974.0, 975.0]
+[975.0, 976.0, 992.0, 998.0, 1006.0, 1007.0, 1008.0, 1011.0, 1018.0]
+[1018.0, 1022.0, 1028.0, 1031.0, 1036.0, 1038.0, 1041.0, 1043.0, 1044.0]
+[1044.0, 1055.0, 1057.0, 1061.0, 1070.0, 1074.0, 1075.0, 1076.0, 1077.0]
+[1077.0, 1083.0, 1084.0, 1085.0, 1100.0, 1101.0, 1105.0, 1116.0, 1121.0]
+Traceback (most recent call last):
+  File "~/VGGT-SLAM/main.py", line 214, in <module>
+    main()
+  File "~/VGGT-SLAM/main.py", line 206, in main
+    solver.map.write_poses_to_file(args.log_path, solver.graph, kitti_format=False)
+  File "~/VGGT-SLAM/vggt_slam/map.py", line 160, in write_poses_to_file
+    quaternion = R.from_matrix(rotation_matrix).as_quat() # x, y, z, w
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/miniconda3/envs/vggt-slam/lib/python3.11/site-packages/scipy/spatial/transform/_rotation.py", line 600, in from_matrix
+    quat = backend.from_matrix(matrix, assume_valid=assume_valid)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scipy/spatial/transform/_rotation_cy.pyx", line 490, in scipy.spatial.transform._rotation_cy.from_matrix
+ValueError: Non-positive determinant (left-handed or null coordinate frame) in rotation matrix 0: [[-0.94265663 -0.13030116  0.30727851]
+ [-0.05873036  0.97103741  0.23159684]
+ [ 0.32855627 -0.20026972  0.92300749]].
+
+== Disk D: ==
+D:\             199G  174G   25G  88% /mnt/d

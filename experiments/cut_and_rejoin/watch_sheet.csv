@@ -1,0 +1,26 @@
+player,video_time,kind,seen_in_the_video,cause
+CT_esco,0:23,break,walks through a doorway into a room,doorway
+CT_esco,0:29,no break,,
+CT_esco,0:39,no break,,
+CT_esco,1:06,break,"turns, then walks facing a wall",close to a wall
+CT_vovchik,0:24,no break,,
+CT_vovchik,1:30,break,walks close along a wall,close to a wall
+T_devil110,0:28,no break,,
+T_devil110,0:39,no break,,
+T_devil110,1:22,break,runs into smoke,smoke
+T_devil110,1:30,break,doorway: moves the view and goes in close to the frame,doorway
+T_devil110,1:37,break,turns the view beside a doorway and goes in,doorway
+T_devil110,1:49,no break,,
+T_logga,0:22,break,"corner with large walls on both sides, turns left, narrow view",corner between walls
+T_logga,0:27,break,,
+T_logga,0:29,break,"wall on the right, turns right, something blocks the view ahead right",corner between walls
+T_logga,0:39,break,"walls on both sides, view turns to the wall, about to turn left, view partly blocked",corner between walls
+T_logga,0:47,no break,,
+T_logga,0:54,no break,,
+T_logga,0:59,no break,,
+T_logga,1:08,no break,,
+T_logga,1:29,no break,,
+T_logga,1:36,break,,
+T_urugvay,0:25,no break,,
+T_urugvay,0:53,break,"very fast view change, perhaps a quick mouse move left and right",fast turn of the view
+T_urugvay,1:34,break,an object blocks the view,view blocked by an object

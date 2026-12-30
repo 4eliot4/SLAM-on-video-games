@@ -1,0 +1,4 @@
+PyCOLMAP 4.2.1
+CUDA build: True
+GPU SIFT: 206 features
+Jupyter HTTP: 200

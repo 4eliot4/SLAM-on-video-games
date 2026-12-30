@@ -1,0 +1,83 @@
+date,step,run,data,players_in_map,pictures_placed_percent,error_m,error_percent_of_path,other_result,source
+2026-11-21,1,ORB-SLAM3 on PUBG,"PUBG clip of 18 s, no true path",1,,,,53 % of the observations in its map lie on the minimap,pubg_orb_slam3/README.md
+2026-11-23,2,VGGT-SLAM 2.0,"clip B2 of round 4, 111 s, 1 player, no signs on the screen",1,100,,2.60,,cs2_slam/docs/results_week1.md
+2026-11-23,2,DPV-SLAM,"clip B2 of round 4, 111 s, 1 player, no signs on the screen",1,100,,4.35,,cs2_slam/docs/results_week1.md
+2026-11-23,2,ViPE,"clip B2 of round 4, 111 s, 1 player, no signs on the screen",1,100,,5.74,,cs2_slam/docs/results_week1.md
+2026-11-23,2,DPVO,"clip B2 of round 4, 111 s, 1 player, no signs on the screen",1,100,,6.10,,cs2_slam/docs/results_week1.md
+2026-11-23,2,"ORB-SLAM3, largest map","clip B2 of round 4, 111 s, 1 player, no signs on the screen",1,31,,0.10,error only over the part that it follows,cs2_slam/docs/results_week1.md
+2026-11-23,2,MASt3R-SLAM,"clip B2 of round 4, 111 s, 1 player, no signs on the screen",1,62,,2.64,lost after 69 s; error only until then,cs2_slam/docs/results_week1.md
+2026-11-23,2,"DPV-SLAM, steady motion, no signs on the screen","clip B2, 31 to 65 s",1,,,0.11 to 0.14,three runs,cs2_slam/docs/results_overnight.md
+2026-11-23,2,"DPV-SLAM, steady motion, with the signs","clip A, 31 to 65 s",1,,,2.24,,cs2_slam/docs/results_overnight.md
+2026-11-23,2,"DPVO, steady motion, no signs on the screen","clip B2, 31 to 65 s",1,,,0.11 to 0.23,three runs,cs2_slam/docs/results_overnight.md
+2026-11-23,2,"DPVO, steady motion, with the signs","clip A, 31 to 65 s",1,,,5.95,,cs2_slam/docs/results_overnight.md
+2026-11-24,3,"COLMAP, first 3D map","clip of 18 s, 1 player",1,100,,,"89 of 89 pictures; 873,159 coloured points; error not measured",colmap_first_map/README.md
+2026-11-24,4,"DPVO, steady motion, signs hidden by a mask","clip A, 31 to 65 s",1,,,0.11 to 0.13,two runs; without the mask 5.95 and 5.79,cs2_slam/docs/results_night2.md
+2026-11-24,4,"DPV-SLAM, steady motion, signs hidden by a mask","clip A, 31 to 65 s",1,,,0.11,two runs; without the mask 2.24 and 3.77,cs2_slam/docs/results_night2.md
+2026-11-24,4,"DPVO, steady motion, signs hidden by a mask","clip C, 42 to 62 s",1,,,0.06 to 0.15,two runs; without the mask 4.96 and 5.04,cs2_slam/docs/results_night2.md
+2026-11-24,4,"DPV-SLAM, steady motion, signs hidden by a mask","clip C, 42 to 62 s",1,,,0.06,two runs; without the mask 4.54 and 4.87,cs2_slam/docs/results_night2.md
+2026-11-24,4,"DPVO, steady motion, signs hidden by a mask","clip D, 12 to 27 s",1,,,0.13 to 0.15,two runs; without the mask 15.51 and 10.42,cs2_slam/docs/results_night2.md
+2026-11-24,4,"DPV-SLAM, steady motion, signs hidden by a mask","clip D, 12 to 27 s",1,,,0.15 to 0.17,two runs; without the mask 10.73 and 8.55,cs2_slam/docs/results_night2.md
+2026-11-24,4,"DPVO, other players hidden by masks","clip B2, 111 s",1,100,,5.36 to 5.68,two runs; without the masks 3.94 to 6.10,cs2_slam/docs/results_night2.md
+2026-11-24,4,"DPV-SLAM, other players hidden by masks","clip B2, 111 s",1,100,,5.11 to 6.86,two runs; without the masks 3.70 to 5.47,cs2_slam/docs/results_night2.md
+2026-11-24,4,"ORB-SLAM3 on two players, one video after the other, largest map","clips B2 and C2, 2 x 111 s",2,,,0.05 to 0.13,"right in 6 of 6 runs, but only 28 to 34 s of one player and 10 to 20 s of the other are in the map",cs2_slam/docs/results_night2.md
+2026-11-24,4,"MASt3R-SLAM on two players, one video after the other","clips B2 and C2, 2 x 111 s",2,,,3.78,"both in one map, but in the wrong place",cs2_slam/docs/results_night2.md
+2026-12-05,4,ORB-SLAM3 with the signs on the screen,"clip A, 111 s, 1 player",1,,,7.14,"median of the runs, largest map of each run",cs2_slam/docs/results_hud_orbslam3.md
+2026-12-05,4,ORB-SLAM3 with the mask over the signs,"clip A, 111 s, 1 player",1,,,0.11,"median of the runs, largest map of each run",cs2_slam/docs/results_hud_orbslam3.md
+2026-12-05,4,"ORB-SLAM3, recorded without the signs",the same moment as clip A,1,,,0.14,"median of the runs, largest map of each run",cs2_slam/docs/results_hud_orbslam3.md
+2026-12-05,5,Unknown zoom of 1.2x,89 pictures of the first 3D map,1,,,,camera wrong by 6.8 % of the depth of the scene; 0 % if the zoom is known,zoom_pose_pilot/README.md
+2026-12-06,6,View switches to another player,true path of clip D2,2,,,,one row of the wrong player made the true path 31.6 % too long; fixed,camera_change_pilot/README.md
+2026-12-16,7,"Our merge, COLMAP player maps (SIFT, all matches)","round 8, all 10 players",10,80,0.80,,the best map of a round until then,cs2_slam/docs/results_night3.md
+2026-12-16,7,"Our merge, COLMAP player maps (SIFT, all matches)","round 4, all 10 players",10,84,6.57,,three player maps were bent,cs2_slam/docs/results_night3.md
+2026-12-16,7,"Our merge, COLMAP player maps (ALIKED features)","round 8, all 10 players",10,100,17.53,,,cs2_slam/docs/results_night3.md
+2026-12-16,7,"Our merge, COLMAP player maps (ALIKED features)","round 4, all 10 players",10,99,14.12,,,cs2_slam/docs/results_night3.md
+2026-12-16,7,"All ten at once, COLMAP global mode (ALIKED)","round 8, all 10 players",10,100,32.85,,,cs2_slam/docs/results_night3.md
+2026-12-16,7,"All ten at once, COLMAP global mode (ALIKED)","round 4, all 10 players",10,99,32.68,,,cs2_slam/docs/results_night3.md
+2026-12-17,8,LoopMap,"round 4, 37 stretches of at most 20 s",1,100,0.074,,0 of 37 over 1 m; error: median of the stretches,loopmap_vs_colmap/README.md
+2026-12-17,8,COLMAP,"round 4, 37 stretches of at most 20 s",1,88,0.089,,11 of 37 over 1 m; error: median of the stretches,loopmap_vs_colmap/README.md
+2026-12-17,8,VGGT,"round 4, 37 stretches of at most 20 s",1,100,1.409,,21 of 37 over 1 m; error: median of the stretches,loopmap_vs_colmap/README.md
+2026-12-17,8,VGGT + BA,"round 4, 37 stretches of at most 20 s",1,97,1.314,,20 of 37 over 1 m; error: median of the stretches,loopmap_vs_colmap/README.md
+2026-12-17,8,"Ten LoopMap maps, first merge of the LoopMap part","round 4, all 10 players, 943 pictures (1 to 2 per second)",10,,0.711,,9.326 m before two players were mapped again; 0.678 m on the shared pictures,loopmap_vs_colmap/README.md
+2026-12-17,9,"OpenMVG, DEVIL 110 alone","round 4, 74 s",1,72,0.12,0.07,,openmvg_two_players/README.md
+2026-12-17,9,"OpenMVG, berty alone","round 4, 74 s",1,77,0.07,0.04,,openmvg_two_players/README.md
+2026-12-17,9,"OpenMVG, both in one reconstruction","round 4, 74 s",2,96,5.23,,,openmvg_two_players/README.md
+2026-12-20,10,"Our merge, COLMAP player maps (only pictures close in time)","round 8, all 10 players",10,78,22.53,,one wrong join turned a player by 180 degrees,cs2_slam/docs/results_night4.md
+2026-12-20,10,"Our merge, COLMAP player maps (only pictures close in time)","round 4, all 10 players",8,36,19.04,,one wrong join turned half of the map by 180 degrees,cs2_slam/docs/results_night4.md
+2026-12-20,10,"Our merge, COLMAP player maps (only pictures close in time), refined","rounds 4 and 8 in one map, all 20 players",20,90,1.86,0.29,luck: 0 of 40 repeats on 25 December were good; % of path: median of the players,cs2_slam/docs/results_night4.md
+2026-12-20,10,"Our merge, player maps of 16 December","rounds 4 and 8 in one map, all 20 players",20,92,11.98,,,cs2_slam/docs/results_night4.md
+2026-12-20,10,"Our merge with a looser rule, player maps of 16 December","round 8, all 10 players",10,80,0.80,,the same map as with our rule,cs2_slam/docs/results_night4.md
+2026-12-20,10,"Our merge with a looser rule, player maps of 16 December","round 4, all 10 players",10,94,6.22,,,cs2_slam/docs/results_night4.md
+2026-12-20,10,"All ten at once, COLMAP","round 8, all 10 players",10,72,0.34,,,cs2_slam/docs/results_night4.md
+2026-12-20,10,"All ten at once, COLMAP","round 4, all 10 players",9,68,17.98,,,cs2_slam/docs/results_night4.md
+2026-12-20,10,"All ten at once, COLMAP global mode","round 8, all 10 players",10,100,20.26,,,cs2_slam/docs/results_night4.md
+2026-12-20,10,"All ten at once, COLMAP global mode","round 4, all 10 players",10,99,32.70,,,cs2_slam/docs/results_night4.md
+2026-12-20,10,"DPV-SLAM, each player alone, three runs","both rounds, 20 videos",1,100,,4.40 to 4.70,median of the players,cs2_slam/docs/results_night4.md
+2026-12-20,11,Player maps as they are,"round 4, 3 players",3,96,16.06,,error on the 738 pictures that all three merges place,cut_and_rejoin/README.md
+2026-12-20,11,"Cut, then joined","round 4, 3 players",3,96,27.85,,,cut_and_rejoin/README.md
+2026-12-20,11,"Cut, and no join may make a player jump","round 4, 3 players",3,96,0.52,,93 % of all pictures less than 1 m off,cut_and_rejoin/README.md
+2026-12-25,12,"Merge without the no-jump check, middle of 40 repeats","round 8, all 10 players",10,79,8.2,,2 of 40 good (less than 3 m off),cs2_slam/docs/results_joins.md; cs2_slam/results/repeats_2026-12-25/
+2026-12-25,12,"Merge with the no-jump check, middle of 40 repeats","round 8, all 10 players",10,73,1.4,,28 of 40 good,cs2_slam/docs/results_joins.md; cs2_slam/results/repeats_2026-12-25/
+2026-12-25,12,"Merge without the no-jump check, middle of 40 repeats","round 4, all 10 players",,36,18.6,,10 of 40 good,cs2_slam/docs/results_joins.md; cs2_slam/results/repeats_2026-12-25/
+2026-12-25,12,"Merge with the no-jump check, middle of 40 repeats","round 4, all 10 players",5,29,0.2,,"36 of 40 good, but only 5 of the 10 players are in the map",cs2_slam/docs/results_joins.md; cs2_slam/results/repeats_2026-12-25/
+2026-12-25,12,"Merge without the no-jump check, middle of 40 repeats","rounds 4 and 8 in one map, all 20 players",,,10.3,,0 of 40 good,cs2_slam/docs/results_joins.md
+2026-12-25,12,"Merge with the no-jump check, middle of 40 repeats","rounds 4 and 8 in one map, all 20 players",,,24.6,,3 of 40 good,cs2_slam/docs/results_joins.md
+2026-12-29,13,"LoopMap player maps, joined without checks (v1)","round 8, all 10 players",10,100.0,1.06,,9 of 9 joins right; 40 of 40 repeats good,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,"LoopMap player maps, joined without checks (v1)","round 4, all 10 players",10,100.0,0.97,,9 of 9 joins right; 40 of 40 repeats good,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,"LoopMap player maps, joined without checks (v1)","rounds 4 and 8 in one map, all 20 players",20,100.0,1.16,,19 of 19 joins right; 40 of 40 repeats good,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,+ cut and no-jump check (v2),"round 8, all 10 players",10,99.8,0.75,,40 of 40 repeats good,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,+ cut and no-jump check (v2),"round 4, all 10 players",10,99.4,1.08,,40 of 40 repeats good,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,+ cut and no-jump check (v2),"rounds 4 and 8 in one map, all 20 players",20,99.6,1.04,,40 of 40 repeats good,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,"+ all joins adjusted together (v3; the vote, v4, changes nothing)","round 8, all 10 players",10,99.8,0.26,,40 of 40 repeats good,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,"+ all joins adjusted together (v3; the vote, v4, changes nothing)","round 4, all 10 players",10,99.4,0.46,,40 of 40 repeats good,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,"+ all joins adjusted together (v3; the vote, v4, changes nothing)","rounds 4 and 8 in one map, all 20 players",20,99.6,0.24,,40 of 40 repeats good,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,FINAL MAP: + last refinement,"round 8, all 10 players",10,99.8,0.16,,worst picture 0.95 m,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,FINAL MAP: + last refinement,"round 4, all 10 players",10,99.4,0.25,,worst picture 4.02 m,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,FINAL MAP: + last refinement,"rounds 4 and 8 in one map, all 20 players",20,99.6,0.17,,an extra; worst picture 4.02 m,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,"LoopMap on all ten at once, without our joining","round 8, all 10 players",10,100.0,0.40,,"on the pictures of both maps: 0.166 m, ours 0.161 m",cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,"LoopMap on all ten at once, without our joining","round 4, all 10 players",10,100.0,2.71,,"on the pictures of both maps: 2.125 m, ours 0.250 m",cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,"LoopMap on stretches of 20 s, full method, before the last refinement","round 8, all 10 players",10,99.4,1.50,,,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,"LoopMap on stretches of 20 s, full method, before the last refinement","round 4, all 10 players",10,100.0,0.93,,,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,"COLMAP player maps (only pictures close in time), full method, refined","round 8, all 10 players",10,85.9,2.17,,,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,"COLMAP player maps (only pictures close in time), full method, refined","round 4, all 10 players",6,23.4,0.08,,,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,"COLMAP player maps (all matches), full method, refined","round 8, all 10 players",10,84.1,0.32,,,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,"COLMAP player maps (all matches), full method, refined","round 4, all 10 players",10,82.9,24.73,,,cs2_slam/results/final_2026-12-29/RESULTS.txt
+2026-12-29,13,"FINAL MAPS, every player","both rounds, 20 videos",10 per map,99.6,0.16,0.08,median of the players; lower than DPV-SLAM on 19 of 20 videos,cs2_slam/docs/results_final.md

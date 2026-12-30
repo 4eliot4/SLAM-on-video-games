@@ -1,0 +1,81 @@
+
+ORB-SLAM3 Copyright (C) 2017-2020 Carlos Campos, Richard Elvira, Juan J. Gómez, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+ORB-SLAM2 Copyright (C) 2014-2016 Raúl Mur-Artal, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+This program comes with ABSOLUTELY NO WARRANTY;
+This is free software, and you are welcome to redistribute it
+under certain conditions. See LICENSE.txt.
+
+Input sensor was set to: Monocular
+Loading settings from <PROJECT_ROOT>/data/pubg_fov90.yaml
+	-Loaded camera 1
+Camera.newHeight optional parameter does not exist...
+Camera.newWidth optional parameter does not exist...
+	-Loaded image info
+	-Loaded ORB settings
+Viewer.imageViewScale optional parameter does not exist...
+	-Loaded viewer settings
+System.LoadAtlasFromFile optional parameter does not exist...
+System.SaveAtlasToFile optional parameter does not exist...
+	-Loaded Atlas settings
+System.thFarPoints optional parameter does not exist...
+	-Loaded misc parameters
+----------------------------------
+SLAM settings: 
+	-Camera 1 parameters (Pinhole): [ 480 480 480 270 ]
+	-Camera 1 distortion parameters: [  0 0 0 0 0 ]
+	-Original image size: [ 960 , 540 ]
+	-Current image size: [ 960 , 540 ]
+	-Sequence FPS: 30
+	-Features per image: 1500
+	-ORB scale factor: 1.2
+	-ORB number of scales: 8
+	-Initial FAST threshold: 20
+	-Min FAST threshold: 7
+
+
+Loading ORB Vocabulary. This could take a while...
+Vocabulary loaded!
+
+Initialization of Atlas from scratch 
+Creation of new map with id: 0
+Creation of new map with last KF id: 0
+Seq. Name: 
+There are 1 cameras in the atlas
+Camera 0 is pinhole
+PROGRESS frame=0 time=0 state=1 matched=0
+First KF:0; Map init KF:0
+New Map created with 191 points
+PROGRESS frame=20 time=0.666667 state=2 matched=742
+PROGRESS frame=40 time=1.33333 state=2 matched=80
+PROGRESS frame=60 time=2 state=2 matched=164
+PROGRESS frame=80 time=2.66667 state=2 matched=151
+PROGRESS frame=100 time=3.33333 state=2 matched=90
+PROGRESS frame=120 time=4 state=2 matched=82
+PROGRESS frame=140 time=4.66667 state=2 matched=80
+PROGRESS frame=160 time=5.33333 state=2 matched=91
+PROGRESS frame=180 time=6 state=2 matched=70
+PROGRESS frame=200 time=6.66667 state=2 matched=72
+PROGRESS frame=220 time=7.33333 state=2 matched=100
+PROGRESS frame=240 time=8 state=2 matched=108
+PROGRESS frame=260 time=8.66667 state=2 matched=94
+PROGRESS frame=280 time=9.33333 state=2 matched=100
+PROGRESS frame=300 time=10 state=2 matched=102
+PROGRESS frame=320 time=10.6667 state=2 matched=109
+PROGRESS frame=340 time=11.3333 state=2 matched=97
+PROGRESS frame=360 time=12 state=2 matched=108
+PROGRESS frame=380 time=12.6667 state=2 matched=99
+PROGRESS frame=400 time=13.3333 state=2 matched=110
+PROGRESS frame=420 time=14 state=2 matched=100
+PROGRESS frame=440 time=14.6667 state=2 matched=103
+PROGRESS frame=460 time=15.3333 state=2 matched=101
+PROGRESS frame=480 time=16 state=2 matched=106
+PROGRESS frame=500 time=16.6667 state=2 matched=92
+PROGRESS frame=520 time=17.3333 state=2 matched=80
+Shutdown
+
+Saving trajectory to <PROJECT_ROOT>/results/walk_fov90/trajectory_largest_map_euroc.txt ...
+There are 1 maps in the atlas
+  Map 0 has 35 KFs
+
+End of saving trajectory to <PROJECT_ROOT>/results/walk_fov90/trajectory_largest_map_euroc.txt ...
+RESULT frames=540 state_OK=536 maps=1 keyframes=35

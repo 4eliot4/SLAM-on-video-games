@@ -1,0 +1,17 @@
+# fetched or computed: recordings, game frames, maps and matches stay out of the repository
+data/
+video/
+images/
+frames/
+gt/
+models/
+models_cut/
+cache/
+logs/
+pairs_*.txt
+sift.db*
+
+# figures 3 to 5 are large game screenshots
+figures/fig3_*
+figures/fig4_*
+figures/fig5_*

@@ -1,0 +1,9 @@
+  not joined r07_T_logga 2-30 s (105 frames) + r07_T_urugvay 2-55 s (211 frames): 1294 of 1303 frame pairs, 80 moments, no second piece pair agrees
+  not joined r07_T_devil110 42-80 s (155 frames) + r07_T_logga 53-83 s (114 frames): 854 of 917 frame pairs, 72 moments, no second piece pair agrees
+  not joined r07_CT_allganja 2-8 s (23 frames) + r07_CT_uvuvwevwe 50-74 s (98 frames): 370 of 370 frame pairs, 13 moments, no second piece pair agrees
+  not joined r07_CT_esco 2-38 s (145 frames) + r07_CT_escq 12-17 s (22 frames): 308 of 351 frame pairs, 19 moments, no second piece pair agrees
+  not joined r07_T_berty 60-85 s (94 frames) + r07_T_urugvay 56-88 s (124 frames): 303 of 303 frame pairs, 25 moments, no second piece pair agrees
+  not joined r07_T_f0rz1k 2-46 s (174 frames) + r07_T_logga 41-53 s (48 frames): 283 of 331 frame pairs, 20 moments, no second piece pair agrees
+  not joined r07_CT_esco 38-48 s (40 frames) + r07_CT_escq 22-27 s (21 frames): 210 of 210 frame pairs, 10 moments, no second piece pair agrees
+  not joined r07_T_logga 100-110 s (42 frames) + r07_T_urugvay 90-94 s (15 frames): 183 of 185 frame pairs, 12 moments, no second piece pair agrees
+  check against the ground truth (not used by the merge; wrong = turned > 10 deg or shifted > 0.5 of the piece's size, each piece aligned alone, so a piece that is itself wrong, see piece_*_own_ate in wit_seqsift_r07_edges.csv, blurs this): of 119 usable piece pairs 22 are wrong; joins made 0, wrong 0; witnesses 0, wrong 0

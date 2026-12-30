@@ -1,0 +1,3 @@
+== solo_loopclip_r03_CT_uvuvwevwe: 1 clips, 246 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 242 of 246 frames registered (98 %; clean frames 100 %, other frames 98 %), ATE 6.8 units = 0.17 m, 31342 points
+    r03_CT_uvuvwevwe: 242 of 246 frames, 19.2-80.5 s, ATE 6.8 units (0.08 % of 8350), median 4.5, alone 6.8, rotation 0.6 deg

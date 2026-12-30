@@ -1,0 +1,5 @@
+cs2_orb_more.yaml is cs2_orb.yaml with three lines changed (the "twice the points" test on clip D):
+  ORBextractor.nFeatures: 2000   (was 1000)
+  ORBextractor.iniThFAST: 15     (was 20)
+  ORBextractor.minThFAST: 5      (was 7)
+It did not help, so it is not needed to repeat the main results.

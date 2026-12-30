@@ -1,0 +1,6 @@
+  join 1 (strong alone): r03_T_berty 19-77 s (233 frames) + r03_T_devil110 30-90 s (189 frames): 1726 of 1726 frame pairs, 139 moments
+  join 2 (2 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_devil110 70-90 s (64 frames): 17 of 17 frame pairs, 10 moments; r03_T_devil110 30-90 s (189 frames) + r03_T_devil110 70-90 s (64 frames): 247 of 257 frame pairs, 25 moments
+  join 3 (strong alone): r03_T_berty 79-93 s (57 frames) + r03_T_devil110 90-98 s (31 frames): 202 of 202 frame pairs, 14 moments
+  not joined r03_T_berty 19-77 s (233 frames) + r03_T_devil110 21-29 s (31 frames): 43 of 43 frame pairs, 3 moments, no second piece pair agrees
+  not joined r03_T_devil110 98-111 s (50 frames) + r03_T_devil110 90-98 s (31 frames): 3 of 9 frame pairs, 2 moments, no second piece pair agrees
+  check against the ground truth (not used by the merge; wrong = turned > 10 deg or shifted > 0.5 of the piece's size, each piece aligned alone, so a piece that is itself wrong, see piece_*_own_ate in check4_merge_edges.csv, blurs this): of 6 usable piece pairs 1 are wrong; joins made 3, wrong 0; witnesses 1, wrong 0

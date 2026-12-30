@@ -1,0 +1,25 @@
+.DS_Store
+__pycache__/
+.venv/
+build/
+local/
+vendor/
+logs/
+data/*frames/
+data/*.mp4
+data/manifest*.txt
+
+# Keep large media and generated trials out of the team repository.
+*.mp4
+*.mov
+*.avi
+*.zip
+/results/*/
+!/results/baseline_fov90/
+!/results/walk_fov90/
+!/results/walk_crop_fov90/
+
+# Retain the three curated run logs despite the root *.log ignore rule.
+!results/baseline_fov90/run.log
+!results/walk_fov90/run.log
+!results/walk_crop_fov90/run.log

@@ -1,0 +1,8 @@
+[general]
+distributionInstallPath=D:\\WSL
+
+[wsl2]
+swapFile=D:\\WSL\\swap.vhdx
+
+[experimental]
+sparseVhd=true

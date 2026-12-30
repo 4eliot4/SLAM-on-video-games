@@ -1,0 +1,3 @@
+== dpvslam_r03_T_f0rz1k: 1 clips, 172 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 172 of 172 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 4.1 units = 0.10 m, 0 points
+    r03_T_f0rz1k: 172 of 172 frames, 19.1-30.5 s, ATE 4.1 units (0.17 % of 2449), median 3.3, alone 4.1, rotation 0.4 deg

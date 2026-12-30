@@ -1,0 +1,25 @@
+1. method   windows  bad  bad found  good cut needlessly  median ATE of the bad: before, cut at breaks, cut at random
+   colmap     37     11       10            3 of 26          2.23 m, 0.06 m, 2.17 m
+   vggt       37     21       13            4 of 16          3.54 m, 2.19 m, 2.44 m
+   hybrid     37     20       14            5 of 17          3.41 m, 1.97 m, 2.87 m
+   loopmap    37      0        0            3 of 37          -, -, -
+
+2. COLMAP, other thresholds: bad found (of 11), good cut needlessly (of 26), bad windows under 0.5 m after
+   1.5: 10, 6, 9
+   2.0: 10, 3, 8
+   2.5: 10, 3, 7
+   3.0:  9, 1, 6
+   4.0:  9, 1, 6
+   5.0:  8, 1, 6
+
+3. The LoopMap part's first ten-player merge: fastest step / 90th-percentile step per player
+   T_urugvay      6.46 BREAK at 83 s  (its own ATE, for checking only: 19.65 m)
+   T_logga        5.39 BREAK at 82 s  (its own ATE, for checking only: 3.40 m)
+   CT_uvuvwevwe   1.44                (its own ATE, for checking only: 0.79 m)
+   T_devil110     1.19                (its own ATE, for checking only: 0.40 m)
+   CT_allganja    1.01                (its own ATE, for checking only: 0.25 m)
+   CT_vovchik     1.09                (its own ATE, for checking only: 0.18 m)
+   CT_escq        1.04                (its own ATE, for checking only: 0.15 m)
+   T_f0rz1k       1.15                (its own ATE, for checking only: 0.14 m)
+   T_berty        1.25                (its own ATE, for checking only: 0.14 m)
+   CT_esco        1.13                (its own ATE, for checking only: 0.10 m)

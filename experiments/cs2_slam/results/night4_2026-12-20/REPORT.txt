@@ -1,0 +1,1287 @@
+Fourth overnight run report, updated 2026-12-21 00:11
+
+== Jobs (time finished, job, result, minutes) ==
+05:07	check4	ok	1
+05:14	merge_sift_all	ok	6
+05:14	rescore_orb	ok	0
+05:16	solo_seq_sift_r03_T_devil110	ok	1
+05:17	solo_seq_sift_r03_T_berty	ok	1
+05:18	solo_seq_sift_r03_T_f0rz1k	ok	0
+05:19	solo_seq_sift_r03_T_logga	ok	0
+05:19	solo_seq_sift_r03_T_urugvay	ok	0
+05:20	solo_seq_sift_r03_CT_allganja	ok	0
+05:22	solo_seq_sift_r03_CT_esco	ok	2
+05:22	solo_seq_sift_r03_CT_uvuvwevwe	ok	0
+05:23	solo_seq_sift_r03_CT_escq	ok	0
+05:26	solo_seq_sift_r03_CT_vovchik	ok	2
+05:27	solo_seq_sift_r07_T_devil110	ok	1
+05:28	solo_seq_sift_r07_T_berty	ok	0
+05:29	solo_seq_sift_r07_T_f0rz1k	ok	0
+05:31	solo_seq_sift_r07_T_logga	ok	1
+05:32	solo_seq_sift_r07_T_urugvay	ok	1
+05:32	solo_seq_sift_r07_CT_allganja	ok	0
+05:33	solo_seq_sift_r07_CT_esco	ok	0
+05:35	solo_seq_sift_r07_CT_uvuvwevwe	ok	2
+05:36	solo_seq_sift_r07_CT_escq	ok	0
+05:37	solo_seq_sift_r07_CT_vovchik	ok	1
+05:40	merge_seqsift_r07	ok	2
+05:42	merge_seqsift_r03	ok	1
+05:50	merge_seqsift_all	ok	8
+05:53	merge_sift_r07	ok	2
+05:55	merge_sift_r03	ok	1
+06:33	ba_sift_r07	ok	37
+07:35	ba_seqsift_r07	ok	62
+08:05	ba_sift_r03	ok	30
+08:11	ba_seqsift_r03	ok	5
+08:13	wit_sift_r07	ok	2
+08:16	loose_sift_r07	ok	2
+08:18	naive_sift_r07	ok	2
+08:20	wit_sift_r03	ok	1
+08:22	loose_sift_r03	ok	1
+08:24	naive_sift_r03	ok	1
+08:27	wit_seqsift_r07	ok	2
+08:30	loose_seqsift_r07	ok	2
+08:33	naive_seqsift_r07	ok	2
+08:35	wit_seqsift_r03	ok	1
+08:37	loose_seqsift_r03	ok	1
+08:39	naive_seqsift_r03	ok	1
+08:55	glob_sift_r07	ok	16
+09:12	glob_sift_r03	ok	16
+09:15	solo_seq_aliked_r03_T_devil110	ok	3
+09:18	solo_seq_aliked_r03_T_berty	ok	2
+09:19	solo_seq_aliked_r03_T_f0rz1k	ok	0
+09:20	solo_seq_aliked_r03_T_logga	ok	1
+09:22	solo_seq_aliked_r03_T_urugvay	ok	1
+09:22	solo_seq_aliked_r03_CT_allganja	ok	0
+09:25	solo_seq_aliked_r03_CT_esco	ok	2
+09:26	solo_seq_aliked_r03_CT_uvuvwevwe	ok	0
+09:26	solo_seq_aliked_r03_CT_escq	ok	0
+09:31	solo_seq_aliked_r03_CT_vovchik	ok	4
+09:35	solo_seq_aliked_r07_T_devil110	ok	3
+09:38	solo_seq_aliked_r07_T_berty	ok	2
+09:39	solo_seq_aliked_r07_T_f0rz1k	ok	1
+09:43	solo_seq_aliked_r07_T_logga	ok	3
+09:46	solo_seq_aliked_r07_T_urugvay	ok	3
+09:46	solo_seq_aliked_r07_CT_allganja	ok	0
+09:48	solo_seq_aliked_r07_CT_esco	ok	1
+09:51	solo_seq_aliked_r07_CT_uvuvwevwe	ok	3
+09:52	solo_seq_aliked_r07_CT_escq	ok	0
+09:54	solo_seq_aliked_r07_CT_vovchik	ok	1
+09:59	merge_seqaliked_r07	ok	4
+10:03	merge_seqaliked_r03	ok	3
+10:16	merge_seqaliked_all	ok	13
+10:21	wit_seqaliked_r07	ok	4
+10:25	loose_seqaliked_r07	ok	4
+10:30	naive_seqaliked_r07	ok	4
+10:34	wit_seqaliked_r03	ok	3
+10:38	loose_seqaliked_r03	ok	3
+10:42	naive_seqaliked_r03	ok	3
+12:12	ba_seqaliked_r07	timeout	90
+13:02	ba_seqaliked_r03	ok	50
+13:56	ba_sift_noloop_r07	ok	53
+13:56	ba_sift_noloop_r03	failed	0
+15:19	ba_sift_all	ok	83
+17:14	ba_seqsift_all	ok	114
+17:16	merge_aliked_r07	ok	2
+17:19	merge_aliked_r03	ok	2
+18:45	ba_aliked_r07	ok	86
+19:48	ba_aliked_r03	ok	62
+19:50	dpvslam_r03_T_devil110_r2	ok	2
+19:53	dpvslam_r03_T_berty_r2	ok	2
+19:53	dpvslam_r03_T_f0rz1k_r2	ok	0
+19:56	dpvslam_r03_T_logga_r2	ok	2
+19:59	dpvslam_r03_T_urugvay_r2	ok	2
+19:59	dpvslam_r03_CT_allganja_r2	ok	0
+20:02	dpvslam_r03_CT_esco_r2	ok	2
+20:04	dpvslam_r03_CT_uvuvwevwe_r2	ok	1
+20:05	dpvslam_r03_CT_escq_r2	ok	1
+20:08	dpvslam_r03_CT_vovchik_r2	ok	2
+20:12	dpvslam_r07_T_devil110_r2	ok	3
+20:15	dpvslam_r07_T_berty_r2	ok	3
+20:17	dpvslam_r07_T_f0rz1k_r2	ok	1
+20:20	dpvslam_r07_T_logga_r2	ok	3
+20:23	dpvslam_r07_T_urugvay_r2	ok	2
+20:24	dpvslam_r07_CT_allganja_r2	ok	0
+20:25	dpvslam_r07_CT_esco_r2	ok	1
+20:28	dpvslam_r07_CT_uvuvwevwe_r2	ok	3
+20:29	dpvslam_r07_CT_escq_r2	ok	0
+20:31	dpvslam_r07_CT_vovchik_r2	ok	1
+20:33	dpvslam_r03_T_devil110_r3	ok	2
+20:36	dpvslam_r03_T_berty_r3	ok	2
+20:36	dpvslam_r03_T_f0rz1k_r3	ok	0
+20:39	dpvslam_r03_T_logga_r3	ok	2
+20:42	dpvslam_r03_T_urugvay_r3	ok	2
+20:43	dpvslam_r03_CT_allganja_r3	ok	0
+20:45	dpvslam_r03_CT_esco_r3	ok	2
+20:47	dpvslam_r03_CT_uvuvwevwe_r3	ok	1
+20:48	dpvslam_r03_CT_escq_r3	ok	1
+20:51	dpvslam_r03_CT_vovchik_r3	ok	2
+20:55	dpvslam_r07_T_devil110_r3	ok	3
+20:59	dpvslam_r07_T_berty_r3	ok	3
+21:00	dpvslam_r07_T_f0rz1k_r3	ok	1
+21:04	dpvslam_r07_T_logga_r3	ok	3
+21:07	dpvslam_r07_T_urugvay_r3	ok	3
+21:07	dpvslam_r07_CT_allganja_r3	ok	0
+21:09	dpvslam_r07_CT_esco_r3	ok	1
+21:12	dpvslam_r07_CT_uvuvwevwe_r3	ok	3
+21:13	dpvslam_r07_CT_escq_r3	ok	0
+21:15	dpvslam_r07_CT_vovchik_r3	ok	1
+22:58	strict_sift_r07	ok	102
+00:11	strict_sift_r03	ok	73
+00:11	table_end	ok	0
+
+== Table 1 of 4: ours and its variants ==
+== Main table: ATE as % of the path each run covers, then the share of the clip's frames it placed
+   (clean = share of the clip's frames with no flash, smoke, fire or hit; easy >= 60 %, hard < 30 %)
+clip                   clean frames                ours           ours_ba    ours_ba_noloop          seq_sift       seq_sift_ba        seq_aliked     seq_aliked_ba       ours_aliked    ours_aliked_ba
+r07_T_f0rz1k             99%    219       0.22 %  100 %     0.15 %  100 %     0.15 %  100 %    29.12 %   90 %    29.02 %   90 %    14.62 %  100 %           not run     5.49 %  100 %     5.42 %  100 %
+r07_T_urugvay            99%    431       0.11 %   85 %     0.06 %   85 %     0.05 %   85 %     6.22 %   84 %     6.31 %   84 %     8.83 %  100 %           not run     1.41 %  100 %     1.36 %  100 %
+r03_CT_esco              99%    298       7.76 %  100 %     7.76 %  100 %           not run     9.99 %   98 %    10.00 %   98 %     6.06 %  100 %     6.04 %  100 %     3.93 %  100 %     3.91 %  100 %
+r03_T_f0rz1k             91%     45       2.27 %  100 %     2.27 %  100 %           not run     0.21 %  100 %     0.13 %  100 %    13.99 %  100 %    13.24 %  100 %     7.59 %  100 %     7.06 %  100 %
+r07_CT_uvuvwevwe         85%    430       0.06 %   51 %     0.06 %   51 %     0.06 %   51 %     9.63 %   47 %     9.71 %   47 %     9.86 %  100 %           not run    11.02 %  100 %    11.07 %  100 %
+r07_CT_allganja          82%     76       0.39 %   83 %     0.27 %   83 %     0.27 %   83 %    14.44 %   83 %    14.81 %   83 %    20.94 %   92 %           not run     7.14 %  100 %     7.55 %  100 %
+r07_T_berty              77%    423       0.27 %   96 %     0.27 %   96 %     0.28 %   96 %     6.31 %   96 %     6.39 %   96 %     7.08 %  100 %           not run     1.93 %  100 %     1.88 %  100 %
+r07_T_logga              77%    431       0.24 %   77 %     0.23 %   77 %     0.23 %   77 %     6.83 %   76 %     6.89 %   76 %     8.40 %   99 %           not run     2.28 %  100 %     2.18 %  100 %
+r07_CT_escq              77%    132       0.12 %   89 %     0.11 %   89 %     0.11 %   89 %     7.57 %   76 %     7.45 %   76 %    16.62 %   93 %           not run     5.31 %  100 %     5.26 %  100 %
+r03_CT_vovchik           75%    363       0.82 %  100 %     0.84 %  100 %           not run     0.05 %   76 %     0.05 %   76 %     9.44 %  100 %     9.46 %  100 %     1.69 %  100 %     1.79 %  100 %
+r03_T_devil110           70%    368       0.65 %   94 %     0.65 %   94 %           not run     0.07 %   70 %     0.06 %   70 %     2.81 %   96 %     2.82 %   96 %     4.39 %   98 %     4.39 %   98 %
+r03_T_logga              67%    368       1.82 %   80 %     1.81 %   80 %           not run     0.05 %   53 %     0.04 %   53 %     2.88 %   83 %     2.85 %   83 %     7.87 %   96 %     7.88 %   96 %
+r03_CT_allganja          66%    106       1.81 %   88 %     1.71 %   88 %           not run    15.09 %   88 %    15.10 %   88 %     6.83 %  100 %     6.85 %  100 %     2.77 %  100 %     2.79 %  100 %
+r03_T_berty              66%    297       0.62 %   98 %     0.62 %   98 %           not run     0.04 %   78 %     0.04 %   78 %     3.43 %  100 %     3.43 %  100 %     1.92 %  100 %     1.85 %  100 %
+r07_T_devil110           61%    431       0.40 %   90 %     0.40 %   90 %     0.40 %   90 %     6.20 %   90 %     6.31 %   90 %     9.86 %   96 %           not run     3.30 %  100 %     3.33 %  100 %
+r07_CT_esco              49%    185       0.08 %   99 %     0.08 %   99 %     0.08 %   99 %     5.86 %   99 %     5.90 %   99 %     7.08 %  100 %           not run     5.52 %  100 %     5.42 %  100 %
+r03_T_urugvay            48%    368       0.69 %   33 %     0.70 %   33 %           not run    42.43 %   18 %    42.48 %   18 %    10.03 %   98 %     9.98 %   98 %     5.99 %   98 %     5.96 %   98 %
+r07_CT_vovchik           32%    143       0.82 %   27 %     0.67 %   27 %     0.67 %   27 %    31.67 %   27 %    31.69 %   27 %    46.14 %  100 %           not run    32.25 %  100 %    32.07 %  100 %
+r03_CT_escq              30%    148       1.69 %   78 %     1.72 %   78 %           not run     0.26 %   77 %     0.11 %   77 %    23.93 %   99 %    23.99 %   99 %     2.78 %   99 %     2.99 %   99 %
+r03_CT_uvuvwevwe         30%    246       0.91 %   90 %     0.90 %   90 %           not run     9.92 %   71 %     9.93 %   71 %     3.78 %   99 %     3.86 %   99 %     2.15 %   99 %     2.03 %   99 %
+Median ATE (% of path) and mean share placed, over the clips each run placed:
+  easy (15 clips)                       0.40 %   89 %     0.40 %   89 %     0.19 %   84 %     6.31 %   80 %     6.39 %   80 %     8.83 %   97 %     6.04 %   97 %     3.93 %  100 %     3.91 %  100 %
+  medium (3 clips)                      0.69 %   53 %     0.67 %   53 %     0.38 %   63 %    31.67 %   48 %    31.69 %   48 %    10.03 %   99 %     9.98 %   98 %     5.99 %   99 %     5.96 %   99 %
+  hard (2 clips)                        1.30 %   84 %     1.31 %   84 %                 -     5.09 %   74 %     5.02 %   74 %    13.86 %   99 %    13.93 %   99 %     2.46 %   99 %     2.51 %   99 %
+  all (20 clips)                        0.64 %   83 %     0.63 %   83 %     0.19 %   80 %     6.57 %   75 %     6.64 %   75 %     9.14 %   98 %     6.45 %   97 %     4.16 %   99 %     4.15 %   99 %
+  (a clip a run did not place counts in neither number; compare how many each run placed:)
+    ours: placed 20 of 20 clips
+    ours_ba: placed 20 of 20 clips
+    ours_ba_noloop: placed 10 of 20 clips
+    seq_sift: placed 20 of 20 clips
+    seq_sift_ba: placed 20 of 20 clips
+    seq_aliked: placed 20 of 20 clips
+    seq_aliked_ba: placed 10 of 20 clips
+    ours_aliked: placed 20 of 20 clips
+    ours_aliked_ba: placed 20 of 20 clips
+
+== Table 2 of 4: the join rule ==
+== Main table: ATE as % of the path each run covers, then the share of the clip's frames it placed
+   (clean = share of the clip's frames with no flash, smoke, fire or hit; easy >= 60 %, hard < 30 %)
+clip                   clean frames                ours          wit_sift        loose_sift        naive_sift          seq_sift       wit_seqsift     loose_seqsift     naive_seqsift
+r07_T_f0rz1k             99%    219       0.22 %  100 %        not merged     0.22 %  100 %     1.10 %  100 %    29.12 %   90 %        not merged    22.79 %  100 %    23.31 %  100 %
+r07_T_urugvay            99%    431       0.11 %   85 %        not merged     0.11 %   85 %     0.41 %   85 %     6.22 %   84 %        not merged     6.24 %   84 %     6.29 %   84 %
+r03_CT_esco              99%    298       7.76 %  100 %        not merged     7.81 %  100 %     8.11 %  100 %     9.99 %   98 %        not merged     9.99 %   98 %    12.41 %   98 %
+r03_T_f0rz1k             91%     45       2.27 %  100 %        not merged     2.03 %  100 %     3.45 %  100 %     0.21 %  100 %        not merged     0.21 %  100 %    42.77 %  100 %
+r07_CT_uvuvwevwe         85%    430       0.06 %   51 %        not merged     0.06 %   51 %     5.75 %   89 %     9.63 %   47 %        not merged     5.34 %   51 %     4.51 %   91 %
+r07_CT_allganja          82%     76       0.39 %   83 %        not merged     0.39 %   83 %     2.91 %   83 %    14.44 %   83 %        not merged    13.95 %   83 %    12.42 %   83 %
+r07_T_berty              77%    423       0.27 %   96 %        not merged     0.27 %   96 %     1.94 %   99 %     6.31 %   96 %        not merged     6.33 %   96 %     6.60 %   99 %
+r07_T_logga              77%    431       0.24 %   77 %        not merged     0.24 %   77 %     3.54 %   86 %     6.83 %   76 %        not merged     6.85 %   76 %     7.35 %   85 %
+r07_CT_escq              77%    132       0.12 %   89 %        not merged     0.12 %   89 %     1.19 %   89 %     7.57 %   76 %        not merged     7.34 %   76 %     6.93 %   76 %
+r03_CT_vovchik           75%    363       0.82 %  100 %        not merged     0.80 %  100 %     0.79 %  100 %     0.05 %   76 %        not merged     0.05 %   76 %    14.07 %  100 %
+r03_T_devil110           70%    368       0.65 %   94 %        not merged     0.60 %   94 %     0.64 %   94 %     0.07 %   70 %        not merged     0.07 %   70 %     8.95 %   92 %
+r03_T_logga              67%    368       1.82 %   80 %        not merged     1.79 %   80 %     5.22 %   90 %     0.05 %   53 %        not merged     0.05 %   53 %     7.42 %   90 %
+r03_CT_allganja          66%    106       1.81 %   88 %        not merged     1.70 %   88 %     1.63 %   88 %    15.09 %   88 %        not merged    15.09 %   88 %    21.26 %   88 %
+r03_T_berty              66%    297       0.62 %   98 %        not merged     0.55 %   98 %     0.87 %   98 %     0.04 %   78 %        not merged     0.04 %   78 %    10.64 %   97 %
+r07_T_devil110           61%    431       0.40 %   90 %        not merged     0.40 %   90 %     0.79 %   90 %     6.20 %   90 %        not merged     6.16 %   90 %     6.12 %   90 %
+r07_CT_esco              49%    185       0.08 %   99 %        not merged     0.08 %   99 %     0.99 %   99 %     5.86 %   99 %        not merged     5.66 %   99 %     5.64 %   99 %
+r03_T_urugvay            48%    368       0.69 %   33 %        not merged     0.58 %   97 %     0.70 %   97 %    42.43 %   18 %        not merged    42.43 %   18 %    10.58 %   95 %
+r07_CT_vovchik           32%    143       0.82 %   27 %        not merged     0.82 %   27 %     4.89 %   27 %    31.67 %   27 %        not merged    30.79 %   27 %    28.90 %   27 %
+r03_CT_escq              30%    148       1.69 %   78 %        not merged     1.15 %   98 %     1.46 %   98 %     0.26 %   77 %        not merged     0.26 %   77 %    15.08 %   97 %
+r03_CT_uvuvwevwe         30%    246       0.91 %   90 %        not merged     0.85 %   90 %     0.85 %   90 %     9.92 %   71 %        not merged     9.92 %   71 %    10.21 %   71 %
+Median ATE (% of path) and mean share placed, over the clips each run placed:
+  easy (15 clips)                       0.40 %   89 %                 -     0.40 %   89 %     1.63 %   93 %     6.31 %   80 %                 -     6.24 %   81 %     8.95 %   91 %
+  medium (3 clips)                      0.69 %   53 %                 -     0.58 %   74 %     0.99 %   74 %    31.67 %   48 %                 -    30.79 %   48 %    10.58 %   74 %
+  hard (2 clips)                        1.30 %   84 %                 -     1.00 %   94 %     1.15 %   94 %     5.09 %   74 %                 -     5.09 %   74 %    12.64 %   84 %
+  all (20 clips)                        0.64 %   83 %                 -     0.56 %   87 %     1.33 %   90 %     6.57 %   75 %                 -     6.29 %   76 %    10.39 %   88 %
+  (a clip a run did not place counts in neither number; compare how many each run placed:)
+    ours: placed 20 of 20 clips
+    wit_sift: placed 0 of 20 clips
+    loose_sift: placed 20 of 20 clips
+    naive_sift: placed 20 of 20 clips
+    seq_sift: placed 20 of 20 clips
+    wit_seqsift: placed 0 of 20 clips
+    loose_seqsift: placed 20 of 20 clips
+    naive_seqsift: placed 20 of 20 clips
+
+== Table 3 of 4: ours against the baselines ==
+== Main table: ATE as % of the path each run covers, then the share of the clip's frames it placed
+   (clean = share of the clip's frames with no flash, smoke, fire or hit; easy >= 60 %, hard < 30 %)
+clip                   clean frames                ours           ours_ba       seq_sift_ba joint_global_sift joint_strict_sift           orb3_kf        orb3_kf_r2        orb3_kf_r3           dpvslam        dpvslam_r2        dpvslam_r3
+r07_T_f0rz1k             99%    219       0.22 %  100 %     0.15 %  100 %    29.02 %   90 %    20.00 %  100 %     0.09 %   90 %        not in map        not in map        not in map     3.29 %  100 %     3.60 %  100 %     5.65 %  100 %
+r07_T_urugvay            99%    431       0.11 %   85 %     0.06 %   85 %     6.31 %   84 %     2.58 %  100 %     0.03 %   79 %     0.09 %   11 %        not in map     0.07 %   12 %     4.88 %  100 %     4.81 %  100 %     3.98 %  100 %
+r03_CT_esco              99%    298       7.76 %  100 %     7.76 %  100 %    10.00 %   98 %    20.27 %  100 %    10.19 %  100 %        not in map        not in map        not in map     3.83 %  100 %     4.29 %  100 %     4.17 %  100 %
+r03_T_f0rz1k             91%     45       2.27 %  100 %     2.27 %  100 %     0.13 %  100 %    69.81 %  100 %    14.87 %  100 %        not in map     0.99 %   19 %        not in map     0.17 %  100 %     0.14 %  100 %     0.16 %  100 %
+r07_CT_uvuvwevwe         85%    430       0.06 %   51 %     0.06 %   51 %     9.71 %   47 %    11.71 %  100 %     0.03 %   46 %        not in map        not in map        not in map     6.63 %  100 %     6.68 %  100 %     7.40 %  100 %
+r07_CT_allganja          82%     76       0.39 %   83 %     0.27 %   83 %    14.81 %   83 %     9.17 %  100 %     0.12 %   80 %        not in map        not in map        not in map     4.55 %  100 %     4.44 %  100 %     3.84 %  100 %
+r07_T_berty              77%    423       0.27 %   96 %     0.27 %   96 %     6.39 %   96 %     2.23 %  100 %     0.03 %   75 %        not in map        not in map        not in map     4.84 %  100 %     4.51 %  100 %     5.78 %  100 %
+r07_T_logga              77%    431       0.24 %   77 %     0.23 %   77 %     6.89 %   76 %     3.11 %  100 %     0.03 %   69 %     0.29 %    5 %        not in map     0.27 %    4 %     5.22 %  100 %     4.66 %  100 %     4.38 %  100 %
+r07_CT_escq              77%    132       0.12 %   89 %     0.11 %   89 %     7.45 %   76 %     4.42 %  100 %     0.06 %   97 %        not in map        not in map        not in map     6.99 %  100 %     7.07 %  100 %     6.95 %  100 %
+r03_CT_vovchik           75%    363       0.82 %  100 %     0.84 %  100 %     0.05 %   76 %    19.47 %  100 %     0.05 %   76 %     0.61 %   18 %        not in map        not in map     1.01 %  100 %     0.99 %  100 %     1.12 %  100 %
+r03_T_devil110           70%    368       0.65 %   94 %     0.65 %   94 %     0.06 %   70 %    10.65 %  100 %     4.73 %   99 %        not in map     0.19 %   11 %     0.08 %    6 %     4.40 %  100 %     3.81 %  100 %     4.36 %  100 %
+r03_T_logga              67%    368       1.82 %   80 %     1.81 %   80 %     0.04 %   53 %     9.05 %   95 %     5.50 %   81 %        not in map     0.32 %    6 %     0.61 %    2 %     5.07 %  100 %     4.87 %  100 %     4.97 %  100 %
+r03_CT_allganja          66%    106       1.81 %   88 %     1.71 %   88 %    15.10 %   88 %    17.74 %   97 %     6.65 %   97 %        not in map        not in map        not in map     4.49 %  100 %     4.92 %  100 %     1.66 %  100 %
+r03_T_berty              66%    297       0.62 %   98 %     0.62 %   98 %     0.04 %   78 %    12.57 %  100 %     9.22 %  100 %        not in map     0.24 %   12 %     0.05 %   14 %     5.83 %  100 %     5.79 %  100 %     6.27 %  100 %
+r07_T_devil110           61%    431       0.40 %   90 %     0.40 %   90 %     6.31 %   90 %     4.62 %   99 %     0.48 %   53 %        not in map     0.11 %   12 %        not in map     6.55 %  100 %     7.15 %  100 %     7.18 %  100 %
+r07_CT_esco              49%    185       0.08 %   99 %     0.08 %   99 %     5.90 %   99 %     3.41 %  100 %     0.04 %   99 %        not in map        not in map        not in map     2.59 %  100 %     2.02 %  100 %     2.39 %  100 %
+r03_T_urugvay            48%    368       0.69 %   33 %     0.70 %   33 %    42.48 %   18 %     8.26 %   98 %     3.75 %   24 %        not in map        not in map        not in map     7.21 %  100 %     6.53 %  100 %     7.31 %  100 %
+r07_CT_vovchik           32%    143       0.82 %   27 %     0.67 %   27 %    31.69 %   27 %    12.87 %  100 %     0.13 %   95 %        not in map        not in map        not in map     4.26 %  100 %     4.73 %  100 %     3.33 %  100 %
+r03_CT_escq              30%    148       1.69 %   78 %     1.72 %   78 %     0.11 %   77 %    21.11 %   98 %     0.11 %   78 %     0.22 %   18 %        not in map        not in map     4.31 %  100 %     4.22 %  100 %     4.42 %  100 %
+r03_CT_uvuvwevwe         30%    246       0.91 %   90 %     0.90 %   90 %     9.93 %   71 %     9.25 %   98 %     6.83 %   80 %        not in map        not in map        not in map     5.76 %  100 %     6.15 %  100 %     6.23 %  100 %
+Median ATE (% of path) and mean share placed, over the clips each run placed:
+  easy (15 clips)                       0.40 %   89 %     0.40 %   89 %     6.39 %   80 %    10.65 %   99 %     0.12 %   83 %     0.29 %   11 %     0.24 %   12 %     0.08 %    8 %     4.84 %  100 %     4.66 %  100 %     4.38 %  100 %
+  medium (3 clips)                      0.69 %   53 %     0.67 %   53 %    31.69 %   48 %     8.26 %   99 %     0.13 %   73 %                 -                 -                 -     4.26 %  100 %     4.73 %  100 %     3.33 %  100 %
+  hard (2 clips)                        1.30 %   84 %     1.31 %   84 %     5.02 %   74 %    15.18 %   98 %     3.47 %   79 %     0.22 %   18 %                 -                 -     5.04 %  100 %     5.19 %  100 %     5.32 %  100 %
+  all (20 clips)                        0.64 %   83 %     0.63 %   83 %     6.64 %   75 %     9.95 %   99 %     0.13 %   81 %     0.25 %   13 %     0.24 %   12 %     0.08 %    8 %     4.70 %  100 %     4.70 %  100 %     4.40 %  100 %
+  (a clip a run did not place counts in neither number; compare how many each run placed:)
+    ours: placed 20 of 20 clips
+    ours_ba: placed 20 of 20 clips
+    seq_sift_ba: placed 20 of 20 clips
+    joint_global_sift: placed 20 of 20 clips
+    joint_strict_sift: placed 20 of 20 clips
+    orb3_kf: placed 4 of 20 clips
+    orb3_kf_r2: placed 5 of 20 clips
+    orb3_kf_r3: placed 5 of 20 clips
+    dpvslam: placed 20 of 20 clips
+    dpvslam_r2: placed 20 of 20 clips
+    dpvslam_r3: placed 20 of 20 clips
+
+== Table 4 of 4: each player alone, both rounds together, night 3's global SfM ==
+== Main table: ATE as % of the path each run covers, then the share of the clip's frames it placed
+   (clean = share of the clip's frames with no flash, smoke, fire or hit; easy >= 60 %, hard < 30 %)
+clip                   clean frames           solo_sift     solo_seq_sift       solo_aliked   solo_seq_aliked      ours_2rounds   ours_2rounds_ba       seq_2rounds    seq_2rounds_ba      joint_global
+r07_T_f0rz1k             99%    219       0.08 %   90 %     0.08 %   79 %     0.32 %  100 %     0.06 %  100 %     2.27 %  100 %     1.68 %  100 %     0.54 %  100 %     0.41 %  100 %    22.94 %  100 %
+r07_T_urugvay            99%    431       0.03 %   50 %     0.05 %   49 %     0.88 %  100 %     4.09 %   79 %     0.87 %   85 %     0.67 %   85 %     0.14 %   84 %     0.15 %   84 %     8.74 %  100 %
+r03_CT_esco              99%    298       4.30 %   49 %     0.08 %   47 %     2.72 %  100 %     0.42 %   84 %     9.00 %  100 %     8.65 %  100 %     0.37 %   98 %     0.34 %   98 %    20.27 %  100 %
+r03_T_f0rz1k             91%     45       0.17 %  100 %     0.17 %  100 %     0.23 %  100 %     0.24 %  100 %     5.93 %  100 %     4.50 %  100 %     0.99 %  100 %     0.84 %  100 %    70.09 %  100 %
+r07_CT_uvuvwevwe         85%    430       0.02 %   47 %     0.12 %   27 %     8.04 %  100 %     8.53 %   81 %     6.68 %   93 %     4.02 %   93 %     0.32 %   94 %     0.19 %   94 %    11.89 %  100 %
+r07_CT_allganja          82%     76       0.10 %   70 %     0.37 %   39 %     1.14 %  100 %     3.12 %   58 %     4.75 %   83 %     3.79 %   83 %     0.22 %   83 %     0.18 %   83 %    28.05 %  100 %
+r07_T_berty              77%    423       0.32 %   70 %     0.15 %   23 %     1.35 %  100 %     0.93 %   53 %     0.87 %   99 %     0.74 %   99 %     1.22 %   99 %     1.11 %   99 %     7.03 %  100 %
+r07_T_logga              77%    431       0.10 %   28 %     0.17 %   26 %     1.31 %  100 %     0.43 %   64 %     0.97 %   86 %     0.77 %   86 %     0.45 %   85 %     0.34 %   85 %     8.90 %  100 %
+r07_CT_escq              77%    132       0.05 %   89 %     0.15 %   32 %     3.35 %  100 %     0.25 %   39 %     2.07 %   89 %     1.69 %   89 %     1.35 %   76 %     0.11 %   76 %    13.79 %  100 %
+r03_CT_vovchik           75%    363       0.05 %   76 %     0.05 %   76 %     0.08 %  100 %     6.90 %  100 %     2.12 %  100 %     1.71 %  100 %     0.18 %  100 %     0.12 %  100 %    19.43 %  100 %
+r03_T_devil110           70%    368       0.04 %   51 %     0.11 %   41 %     3.86 %   98 %     0.20 %   51 %     4.58 %   94 %     4.63 %   94 %     0.19 %   92 %     0.17 %   92 %    10.69 %  100 %
+r03_T_logga              67%    368       0.05 %   53 %     0.06 %   40 %     6.52 %   96 %     0.17 %   40 %     4.12 %   90 %     4.12 %   90 %     1.13 %   90 %     1.13 %   90 %     9.12 %   96 %
+r03_CT_allganja          66%    106       0.15 %   69 %     0.15 %   69 %     0.16 %   69 %     0.16 %   69 %     3.08 %   88 %     2.59 %   88 %     0.64 %   88 %     0.57 %   88 %    17.98 %  100 %
+r03_T_berty              66%    297       0.04 %   78 %     0.04 %   78 %     0.06 %  100 %     0.07 %   78 %    10.86 %   98 %    11.20 %   98 %     0.22 %   97 %     0.19 %   97 %    12.61 %  100 %
+r07_T_devil110           61%    431       0.71 %   61 %     1.37 %   36 %     1.24 %   88 %     5.95 %   88 %     1.26 %   90 %     0.97 %   90 %     0.88 %   90 %     0.70 %   90 %     9.84 %  100 %
+r07_CT_esco              49%    185       0.04 %   99 %     0.87 %   78 %     3.07 %  100 %     2.85 %  100 %     1.65 %   99 %     1.40 %   99 %     0.68 %   99 %     0.75 %   99 %    10.34 %  100 %
+r03_T_urugvay            48%    368       0.08 %   64 %     0.48 %   25 %     0.46 %   65 %     3.47 %   32 %     1.16 %   97 %     0.99 %   97 %     0.30 %   95 %     0.23 %   95 %     8.25 %   98 %
+r07_CT_vovchik           32%    143       0.18 %   66 %     0.18 %   66 %    11.65 %  100 %     1.18 %  100 %     9.02 %   27 %     7.12 %   27 %     0.92 %   27 %     0.56 %   27 %    43.11 %  100 %
+r03_CT_escq              30%    148       0.10 %   78 %     0.66 %   47 %     0.11 %   99 %     0.81 %   78 %     2.15 %   98 %     1.74 %   98 %     0.32 %   97 %     0.16 %   97 %    20.86 %  100 %
+r03_CT_uvuvwevwe         30%    246       0.18 %   30 %     0.18 %   30 %     0.09 %   99 %     0.39 %   38 %     6.87 %   90 %     7.14 %   90 %     0.17 %   71 %     0.12 %   71 %     9.07 %  100 %
+Median ATE (% of path) and mean share placed, over the clips each run placed:
+  easy (15 clips)                       0.08 %   65 %     0.12 %   51 %     1.24 %   97 %     0.42 %   72 %     3.08 %   93 %     2.59 %   93 %     0.45 %   92 %     0.34 %   92 %    12.61 %  100 %
+  medium (3 clips)                      0.08 %   76 %     0.48 %   56 %     3.07 %   88 %     2.85 %   77 %     1.65 %   74 %     1.40 %   74 %     0.68 %   74 %     0.56 %   74 %    10.34 %   99 %
+  hard (2 clips)                        0.14 %   54 %     0.42 %   38 %     0.10 %   99 %     0.60 %   58 %     4.51 %   94 %     4.44 %   94 %     0.24 %   84 %     0.14 %   84 %    14.96 %  100 %
+  all (20 clips)                        0.09 %   66 %     0.15 %   50 %     1.19 %   96 %     0.62 %   72 %     2.68 %   90 %     2.17 %   90 %     0.41 %   88 %     0.29 %   88 %    12.25 %  100 %
+  (a clip a run did not place counts in neither number; compare how many each run placed:)
+    solo_sift: placed 20 of 20 clips
+    solo_seq_sift: placed 20 of 20 clips
+    solo_aliked: placed 20 of 20 clips
+    solo_seq_aliked: placed 20 of 20 clips
+    ours_2rounds: placed 20 of 20 clips
+    ours_2rounds_ba: placed 20 of 20 clips
+    seq_2rounds: placed 20 of 20 clips
+    seq_2rounds_ba: placed 20 of 20 clips
+    joint_global: placed 20 of 20 clips
+
+== One line per map (players merged, frames placed, ATE) ==
+ba_aliked_r03                      10 of 10 players   98.7 % frames  ATE   556.0 units (14.12 m)  median player ATE   3.45 % of path  models 1
+ba_aliked_r07                      10 of 10 players  100.0 % frames  ATE   690.6 units (17.54 m)  median player ATE   5.34 % of path  models 1
+ba_seqaliked_r03                   10 of 10 players   96.5 % frames  ATE   646.7 units (16.43 m)  median player ATE   6.45 % of path  models 1
+ba_seqsift_all                     20 of 20 players   90.1 % frames  ATE    73.3 units ( 1.86 m)  median player ATE   0.29 % of path  models 2
+ba_seqsift_r03                      8 of 10 players   36.5 % frames  ATE   750.1 units (19.05 m)  median player ATE  22.02 % of path  models 3
+ba_seqsift_r07                     10 of 10 players   78.2 % frames  ATE   894.9 units (22.73 m)  median player ATE   7.17 % of path  models 3
+ba_sift_all                        20 of 20 players   91.7 % frames  ATE   421.2 units (10.70 m)  median player ATE   2.17 % of path  models 2
+ba_sift_noloop_r07                 10 of 10 players   80.5 % frames  ATE    30.5 units ( 0.78 m)  median player ATE   0.19 % of path  models 3
+ba_sift_r03                        10 of 10 players   83.9 % frames  ATE   258.4 units ( 6.56 m)  median player ATE   1.31 % of path  models 1
+ba_sift_r07                        10 of 10 players   80.5 % frames  ATE    30.3 units ( 0.77 m)  median player ATE   0.19 % of path  models 3
+glob_aliked_r03                    10 of 10 players   99.1 % frames  ATE  1286.8 units (32.68 m)  median player ATE  15.30 % of path  models 1
+glob_aliked_r07                    10 of 10 players  100.0 % frames  ATE  1293.2 units (32.85 m)  median player ATE  11.12 % of path  models 1
+glob_sift_r03                      10 of 10 players   98.6 % frames  ATE  1287.2 units (32.70 m)  median player ATE  15.16 % of path  models 1
+glob_sift_r07                      10 of 10 players   99.9 % frames  ATE   797.8 units (20.26 m)  median player ATE   4.52 % of path  models 1
+loose_seqaliked_r03                10 of 10 players   97.9 % frames  ATE   648.3 units (16.47 m)  median player ATE   6.47 % of path  models 2
+loose_seqaliked_r07                10 of 10 players   99.2 % frames  ATE  1192.7 units (30.29 m)  median player ATE   9.59 % of path  models 1
+loose_seqsift_r03                   8 of 10 players   36.5 % frames  ATE   749.6 units (19.04 m)  median player ATE  21.98 % of path  models 8
+loose_seqsift_r07                  10 of 10 players   79.6 % frames  ATE   882.5 units (22.42 m)  median player ATE   6.59 % of path  models 10
+loose_sift_r03                     10 of 10 players   94.0 % frames  ATE   244.8 units ( 6.22 m)  median player ATE   1.00 % of path  models 2
+loose_sift_r07                     10 of 10 players   80.5 % frames  ATE    31.4 units ( 0.80 m)  median player ATE   0.23 % of path  models 10
+merge_aliked_all                   20 of 20 players   99.3 % frames  ATE   771.5 units (19.60 m)  median player ATE   5.89 % of path  models 2
+merge_aliked_r03                   10 of 10 players   98.7 % frames  ATE   556.0 units (14.12 m)  median player ATE   3.35 % of path  models 2
+merge_aliked_r07                   10 of 10 players  100.0 % frames  ATE   690.3 units (17.53 m)  median player ATE   5.40 % of path  models 1
+merge_seqaliked_all                20 of 20 players   98.3 % frames  ATE  1009.0 units (25.63 m)  median player ATE  10.70 % of path  models 3
+merge_seqaliked_r03                10 of 10 players   96.5 % frames  ATE   647.3 units (16.44 m)  median player ATE   6.44 % of path  models 3
+merge_seqaliked_r07                10 of 10 players   98.7 % frames  ATE  1187.4 units (30.16 m)  median player ATE   9.86 % of path  models 2
+merge_seqsift_all                  20 of 20 players   90.1 % frames  ATE    81.9 units ( 2.08 m)  median player ATE   0.41 % of path  models 7
+merge_seqsift_r03                   8 of 10 players   36.5 % frames  ATE   749.6 units (19.04 m)  median player ATE  21.98 % of path  models 8
+merge_seqsift_r07                  10 of 10 players   78.2 % frames  ATE   886.9 units (22.53 m)  median player ATE   7.20 % of path  models 12
+merge_sift_all                     20 of 20 players   91.7 % frames  ATE   471.5 units (11.98 m)  median player ATE   2.68 % of path  models 6
+merge_sift_r03                     10 of 10 players   83.9 % frames  ATE   258.5 units ( 6.57 m)  median player ATE   1.30 % of path  models 4
+merge_sift_r07                     10 of 10 players   80.5 % frames  ATE    31.4 units ( 0.80 m)  median player ATE   0.23 % of path  models 10
+naive_aliked_r03                   10 of 10 players   99.0 % frames  ATE   555.3 units (14.11 m)  median player ATE   3.35 % of path  models 1
+naive_aliked_r07                   10 of 10 players  100.0 % frames  ATE   690.3 units (17.53 m)  median player ATE   5.40 % of path  models 1
+naive_seqaliked_r03                10 of 10 players   98.2 % frames  ATE   647.8 units (16.45 m)  median player ATE   6.48 % of path  models 1
+naive_seqaliked_r07                10 of 10 players   99.2 % frames  ATE  1192.7 units (30.29 m)  median player ATE   9.59 % of path  models 1
+naive_seqsift_r03                  10 of 10 players   92.8 % frames  ATE  1043.3 units (26.50 m)  median player ATE  11.53 % of path  models 2
+naive_seqsift_r07                  10 of 10 players   87.2 % frames  ATE   885.3 units (22.49 m)  median player ATE   6.76 % of path  models 7
+naive_sift_r03                     10 of 10 players   95.4 % frames  ATE   377.1 units ( 9.58 m)  median player ATE   1.17 % of path  models 1
+naive_sift_r07                     10 of 10 players   87.7 % frames  ATE   390.1 units ( 9.91 m)  median player ATE   1.57 % of path  models 7
+orb_r03                             2 of 10 players    3.5 % frames  ATE    30.0 units ( 0.76 m)  median player ATE   0.41 % of path  models 1
+orb_r03_r2                          4 of 10 players    4.1 % frames  ATE    12.5 units ( 0.32 m)  median player ATE   0.28 % of path  models 1
+orb_r03_r3                          3 of 10 players    2.8 % frames  ATE     5.6 units ( 0.14 m)  median player ATE   0.08 % of path  models 1
+orb_r07                             2 of 10 players    2.4 % frames  ATE     6.3 units ( 0.16 m)  median player ATE   0.19 % of path  models 1
+orb_r07_r2                          1 of 10 players    1.8 % frames  ATE     4.1 units ( 0.11 m)  median player ATE   0.11 % of path  models 1
+orb_r07_r3                          2 of 10 players    2.4 % frames  ATE     5.2 units ( 0.13 m)  median player ATE   0.17 % of path  models 1
+strict_aliked_r03                  10 of 10 players   69.2 % frames  ATE   958.5 units (24.35 m)  median player ATE  11.19 % of path  models 1
+strict_sift_r03                     9 of 10 players   68.2 % frames  ATE   707.8 units (17.98 m)  median player ATE   6.83 % of path  models 6
+strict_sift_r07                    10 of 10 players   71.9 % frames  ATE    13.5 units ( 0.34 m)  median player ATE   0.05 % of path  models 1
+wit_seqaliked_r03                   1 of 10 players   13.9 % frames  ATE   601.7 units (15.28 m)  median player ATE   6.90 % of path  models 27
+wit_seqaliked_r07                   1 of 10 players   13.1 % frames  ATE   685.5 units (17.41 m)  median player ATE   5.95 % of path  models 24
+wit_seqsift_r03                     1 of 10 players   10.6 % frames  ATE     2.7 units ( 0.07 m)  median player ATE   0.05 % of path  models 41
+wit_seqsift_r07                     1 of 10 players    7.3 % frames  ATE     3.5 units ( 0.09 m)  median player ATE   0.05 % of path  models 54
+wit_sift_r03                        1 of 10 players   10.6 % frames  ATE     2.6 units ( 0.07 m)  median player ATE   0.05 % of path  models 30
+wit_sift_r07                        1 of 10 players   10.2 % frames  ATE    40.2 units ( 1.02 m)  median player ATE   0.32 % of path  models 37
+
+== Joins checked against the ground truth (not used by the merges) ==
+check4_merge: of 6 usable piece pairs 1 are wrong; joins made 3, wrong 0; witnesses 1, wrong 0
+loose_seqaliked_r03: of 115 usable piece pairs 69 are wrong; joins made 25, wrong 10; witnesses 27, wrong 11
+loose_seqaliked_r07: of 115 usable piece pairs 66 are wrong; joins made 23, wrong 10; witnesses 24, wrong 14
+loose_seqsift_r03: of 66 usable piece pairs 13 are wrong; joins made 33, wrong 5; witnesses 21, wrong 2
+loose_seqsift_r07: of 119 usable piece pairs 22 are wrong; joins made 44, wrong 9; witnesses 51, wrong 4
+loose_sift_r03: of 58 usable piece pairs 15 are wrong; joins made 28, wrong 6; witnesses 24, wrong 4
+loose_sift_r07: of 83 usable piece pairs 6 are wrong; joins made 27, wrong 1; witnesses 48, wrong 0
+merge_aliked_all: of 172 usable piece pairs 111 are wrong; joins made 22, wrong 7; witnesses 64, wrong 28
+merge_aliked_r03: of 47 usable piece pairs 33 are wrong; joins made 11, wrong 5; witnesses 18, wrong 10
+merge_aliked_r07: of 44 usable piece pairs 25 are wrong; joins made 10, wrong 3; witnesses 9, wrong 4
+merge_seqaliked_all: of 380 usable piece pairs 213 are wrong; joins made 48, wrong 20; witnesses 99, wrong 30
+merge_seqaliked_r03: of 115 usable piece pairs 69 are wrong; joins made 24, wrong 9; witnesses 27, wrong 11
+merge_seqaliked_r07: of 115 usable piece pairs 66 are wrong; joins made 22, wrong 9; witnesses 24, wrong 14
+merge_seqsift_all: of 327 usable piece pairs 50 are wrong; joins made 88, wrong 13; witnesses 202, wrong 14
+merge_seqsift_r03: of 66 usable piece pairs 13 are wrong; joins made 33, wrong 5; witnesses 21, wrong 2
+merge_seqsift_r07: of 119 usable piece pairs 22 are wrong; joins made 42, wrong 7; witnesses 51, wrong 4
+merge_sift_all: of 251 usable piece pairs 34 are wrong; joins made 61, wrong 9; witnesses 165, wrong 9
+merge_sift_r03: of 58 usable piece pairs 15 are wrong; joins made 26, wrong 6; witnesses 23, wrong 4
+merge_sift_r07: of 83 usable piece pairs 6 are wrong; joins made 27, wrong 1; witnesses 48, wrong 0
+naive_aliked_r03: of 47 usable piece pairs 33 are wrong; joins made 12, wrong 6; witnesses 18, wrong 10
+naive_aliked_r07: of 44 usable piece pairs 25 are wrong; joins made 10, wrong 3; witnesses 9, wrong 4
+naive_seqaliked_r03: of 115 usable piece pairs 69 are wrong; joins made 26, wrong 10; witnesses 27, wrong 11
+naive_seqaliked_r07: of 115 usable piece pairs 66 are wrong; joins made 23, wrong 10; witnesses 24, wrong 14
+naive_seqsift_r03: of 66 usable piece pairs 13 are wrong; joins made 39, wrong 8; witnesses 22, wrong 2
+naive_seqsift_r07: of 119 usable piece pairs 22 are wrong; joins made 47, wrong 10; witnesses 51, wrong 4
+naive_sift_r03: of 58 usable piece pairs 15 are wrong; joins made 29, wrong 7; witnesses 24, wrong 4
+naive_sift_r07: of 83 usable piece pairs 6 are wrong; joins made 30, wrong 3; witnesses 48, wrong 0
+wit_seqaliked_r03: of 115 usable piece pairs 69 are wrong; joins made 0, wrong 0; witnesses 0, wrong 0
+wit_seqaliked_r07: of 115 usable piece pairs 66 are wrong; joins made 0, wrong 0; witnesses 0, wrong 0
+wit_seqsift_r03: of 66 usable piece pairs 13 are wrong; joins made 0, wrong 0; witnesses 0, wrong 0
+wit_seqsift_r07: of 119 usable piece pairs 22 are wrong; joins made 0, wrong 0; witnesses 0, wrong 0
+wit_sift_r03: of 58 usable piece pairs 15 are wrong; joins made 0, wrong 0; witnesses 0, wrong 0
+wit_sift_r07: of 83 usable piece pairs 6 are wrong; joins made 0, wrong 0; witnesses 0, wrong 0
+
+== Refinement: points and time per map ==
+check4, group 0: 466 frames of 2 players, 225091 points triangulated, 105777 after refinement, 466 frames kept, 1.5 min
+check4, group 1: 88 frames of 2 players, 23314 points triangulated, 13742 after refinement, 88 frames kept, 0.1 min
+check4: 6 bundle adjustments, 6 stopped at the iteration limit
+ba_aliked_r03, group 0: 2572 frames of 10 players, 977032 points triangulated, 463377 after refinement, 2572 frames kept, 62.6 min
+ba_aliked_r03: 3 bundle adjustments, 3 stopped at the iteration limit
+ba_aliked_r07, group 0: 2900 frames of 10 players, 1115725 points triangulated, 552097 after refinement, 2900 frames kept, 86.0 min
+ba_aliked_r07: 3 bundle adjustments, 3 stopped at the iteration limit
+ba_seqaliked_r03, group 0: 2516 frames of 10 players, 959861 points triangulated, 445421 after refinement, 2516 frames kept, 50.4 min
+ba_seqaliked_r03: 3 bundle adjustments, 3 stopped at the iteration limit
+ba_seqaliked_r07: 2 bundle adjustments, 2 stopped at the iteration limit
+ba_seqsift_all, group 0: 4964 frames of 20 players, 1768989 points triangulated, 839309 after refinement, 4964 frames kept, 113.9 min
+ba_seqsift_all, group 4: 57 frames of 2 players, 3778 points triangulated, 3191 after refinement, 57 frames kept, 0.1 min
+ba_seqsift_all: 6 bundle adjustments, 6 stopped at the iteration limit
+ba_seqsift_r03, group 0: 951 frames of 8 players, 299310 points triangulated, 164061 after refinement, 951 frames kept, 1.5 min
+ba_seqsift_r03, group 1: 427 frames of 3 players, 175716 points triangulated, 77522 after refinement, 427 frames kept, 1.1 min
+ba_seqsift_r03, group 4: 748 frames of 5 players, 332732 points triangulated, 162310 after refinement, 748 frames kept, 2.8 min
+ba_seqsift_r03: 9 bundle adjustments, 9 stopped at the iteration limit
+ba_seqsift_r07, group 0: 2269 frames of 10 players, 732104 points triangulated, 362130 after refinement, 2269 frames kept, 61.8 min
+ba_seqsift_r07, group 6: 53 frames of 2 players, 10831 points triangulated, 6945 after refinement, 53 frames kept, 0.0 min
+ba_seqsift_r07, group 9: 57 frames of 2 players, 3778 points triangulated, 3190 after refinement, 57 frames kept, 0.1 min
+ba_seqsift_r07: 9 bundle adjustments, 9 stopped at the iteration limit
+ba_sift_all, group 0: 5050 frames of 20 players, 1789272 points triangulated, 858000 after refinement, 5050 frames kept, 82.9 min
+ba_sift_all, group 3: 57 frames of 2 players, 4005 points triangulated, 3193 after refinement, 57 frames kept, 0.1 min
+ba_sift_all: 6 bundle adjustments, 6 stopped at the iteration limit
+ba_sift_noloop_r03: 0 bundle adjustments, 0 stopped at the iteration limit
+ba_sift_noloop_r07, group 0: 2334 frames of 10 players, 772363 points triangulated, 373805 after refinement, 2334 frames kept, 53.5 min
+ba_sift_noloop_r07, group 5: 53 frames of 2 players, 10960 points triangulated, 6945 after refinement, 53 frames kept, 0.0 min
+ba_sift_noloop_r07, group 7: 57 frames of 2 players, 3799 points triangulated, 3094 after refinement, 57 frames kept, 0.1 min
+ba_sift_noloop_r07: 9 bundle adjustments, 9 stopped at the iteration limit
+ba_sift_r03, group 0: 2186 frames of 10 players, 814467 points triangulated, 410762 after refinement, 2186 frames kept, 30.3 min
+ba_sift_r03: 3 bundle adjustments, 3 stopped at the iteration limit
+ba_sift_r07, group 0: 2334 frames of 10 players, 755373 points triangulated, 368379 after refinement, 2334 frames kept, 37.5 min
+ba_sift_r07, group 5: 53 frames of 2 players, 10826 points triangulated, 6932 after refinement, 53 frames kept, 0.0 min
+ba_sift_r07, group 7: 57 frames of 2 players, 4005 points triangulated, 3193 after refinement, 57 frames kept, 0.1 min
+ba_sift_r07: 9 bundle adjustments, 9 stopped at the iteration limit
+
+== Solo maps: models and the biggest one's error ==
+solo_aliked_r03_CT_allganja: 2 models, registered 69 %, ATE 4.7 units = 0.12 m
+solo_aliked_r03_CT_esco: 1 models, registered 100 %, ATE 223.9 units = 5.69 m
+solo_aliked_r03_CT_escq: 1 models, registered 99 %, ATE 5.5 units = 0.14 m
+solo_aliked_r03_CT_uvuvwevwe: 1 models, registered 99 %, ATE 7.4 units = 0.19 m
+solo_aliked_r03_CT_vovchik: 1 models, registered 100 %, ATE 7.2 units = 0.18 m
+solo_aliked_r03_T_berty: 1 models, registered 100 %, ATE 4.9 units = 0.12 m
+solo_aliked_r03_T_devil110: 2 models, registered 98 %, ATE 438.4 units = 11.13 m
+solo_aliked_r03_T_f0rz1k: 1 models, registered 100 %, ATE 5.7 units = 0.15 m
+solo_aliked_r03_T_logga: 1 models, registered 96 %, ATE 1000.2 units = 25.41 m
+solo_aliked_r03_T_urugvay: 2 models, registered 65 %, ATE 28.5 units = 0.72 m
+solo_aliked_r07_CT_allganja: 1 models, registered 100 %, ATE 37.7 units = 0.96 m
+solo_aliked_r07_CT_esco: 1 models, registered 100 %, ATE 179.8 units = 4.57 m
+solo_aliked_r07_CT_escq: 1 models, registered 100 %, ATE 250.0 units = 6.35 m
+solo_aliked_r07_CT_uvuvwevwe: 1 models, registered 100 %, ATE 1108.5 units = 28.16 m
+solo_aliked_r07_CT_vovchik: 1 models, registered 100 %, ATE 331.1 units = 8.41 m
+solo_aliked_r07_T_berty: 1 models, registered 100 %, ATE 197.9 units = 5.03 m
+solo_aliked_r07_T_devil110: 2 models, registered 88 %, ATE 142.9 units = 3.63 m
+solo_aliked_r07_T_f0rz1k: 1 models, registered 100 %, ATE 18.2 units = 0.46 m
+solo_aliked_r07_T_logga: 1 models, registered 100 %, ATE 203.1 units = 5.16 m
+solo_aliked_r07_T_urugvay: 1 models, registered 100 %, ATE 129.0 units = 3.28 m
+solo_seq_aliked_r03_CT_allganja: 2 models, registered 69 %, ATE 4.7 units = 0.12 m
+solo_seq_aliked_r03_CT_esco: 2 models, registered 84 %, ATE 22.9 units = 0.58 m
+solo_seq_aliked_r03_CT_escq: 2 models, registered 78 %, ATE 32.3 units = 0.82 m
+solo_seq_aliked_r03_CT_uvuvwevwe: 4 models, registered 38 %, ATE 14.5 units = 0.37 m
+solo_seq_aliked_r03_CT_vovchik: 1 models, registered 100 %, ATE 601.7 units = 15.28 m
+solo_seq_aliked_r03_T_berty: 2 models, registered 78 %, ATE 5.2 units = 0.13 m
+solo_seq_aliked_r03_T_devil110: 3 models, registered 51 %, ATE 14.0 units = 0.36 m
+solo_seq_aliked_r03_T_f0rz1k: 1 models, registered 100 %, ATE 6.0 units = 0.15 m
+solo_seq_aliked_r03_T_logga: 5 models, registered 40 %, ATE 12.3 units = 0.31 m
+solo_seq_aliked_r03_T_urugvay: 5 models, registered 32 %, ATE 126.0 units = 3.20 m
+solo_seq_aliked_r07_CT_allganja: 2 models, registered 58 %, ATE 44.7 units = 1.14 m
+solo_seq_aliked_r07_CT_esco: 1 models, registered 100 %, ATE 167.0 units = 4.24 m
+solo_seq_aliked_r07_CT_escq: 4 models, registered 39 %, ATE 6.9 units = 0.18 m
+solo_seq_aliked_r07_CT_uvuvwevwe: 3 models, registered 81 %, ATE 920.1 units = 23.37 m
+solo_seq_aliked_r07_CT_vovchik: 1 models, registered 100 %, ATE 33.5 units = 0.85 m
+solo_seq_aliked_r07_T_berty: 4 models, registered 53 %, ATE 64.2 units = 1.63 m
+solo_seq_aliked_r07_T_devil110: 3 models, registered 88 %, ATE 685.5 units = 17.41 m
+solo_seq_aliked_r07_T_f0rz1k: 1 models, registered 100 %, ATE 3.6 units = 0.09 m
+solo_seq_aliked_r07_T_logga: 2 models, registered 64 %, ATE 41.1 units = 1.05 m
+solo_seq_aliked_r07_T_urugvay: 3 models, registered 79 %, ATE 375.7 units = 9.54 m
+solo_seq_sift_r03_CT_allganja: 2 models, registered 69 %, ATE 4.6 units = 0.12 m
+solo_seq_sift_r03_CT_esco: 4 models, registered 47 %, ATE 1.8 units = 0.05 m
+solo_seq_sift_r03_CT_escq: 3 models, registered 47 %, ATE 9.5 units = 0.24 m
+solo_seq_sift_r03_CT_uvuvwevwe: 7 models, registered 30 %, ATE 2.5 units = 0.06 m
+solo_seq_sift_r03_CT_vovchik: 2 models, registered 76 %, ATE 2.7 units = 0.07 m
+solo_seq_sift_r03_T_berty: 2 models, registered 78 %, ATE 2.7 units = 0.07 m
+solo_seq_sift_r03_T_devil110: 6 models, registered 41 %, ATE 6.0 units = 0.15 m
+solo_seq_sift_r03_T_f0rz1k: 1 models, registered 100 %, ATE 4.2 units = 0.11 m
+solo_seq_sift_r03_T_logga: 4 models, registered 40 %, ATE 4.1 units = 0.10 m
+solo_seq_sift_r03_T_urugvay: 10 models, registered 25 %, ATE 15.2 units = 0.39 m
+solo_seq_sift_r07_CT_allganja: 3 models, registered 39 %, ATE 3.4 units = 0.09 m
+solo_seq_sift_r07_CT_esco: 2 models, registered 78 %, ATE 42.7 units = 1.09 m
+solo_seq_sift_r07_CT_escq: 4 models, registered 32 %, ATE 3.4 units = 0.09 m
+solo_seq_sift_r07_CT_uvuvwevwe: 8 models, registered 27 %, ATE 3.3 units = 0.08 m
+solo_seq_sift_r07_CT_vovchik: 2 models, registered 66 %, ATE 0.9 units = 0.02 m
+solo_seq_sift_r07_T_berty: 10 models, registered 23 %, ATE 4.0 units = 0.10 m
+solo_seq_sift_r07_T_devil110: 10 models, registered 36 %, ATE 64.7 units = 1.64 m
+solo_seq_sift_r07_T_f0rz1k: 3 models, registered 79 %, ATE 3.2 units = 0.08 m
+solo_seq_sift_r07_T_logga: 6 models, registered 26 %, ATE 5.0 units = 0.13 m
+solo_seq_sift_r07_T_urugvay: 6 models, registered 49 %, ATE 3.5 units = 0.09 m
+solo_sift_r03_CT_allganja: 2 models, registered 69 %, ATE 4.6 units = 0.12 m
+solo_sift_r03_CT_esco: 4 models, registered 49 %, ATE 279.6 units = 7.10 m
+solo_sift_r03_CT_escq: 2 models, registered 78 %, ATE 3.7 units = 0.09 m
+solo_sift_r03_CT_uvuvwevwe: 5 models, registered 30 %, ATE 2.5 units = 0.06 m
+solo_sift_r03_CT_vovchik: 2 models, registered 76 %, ATE 2.6 units = 0.07 m
+solo_sift_r03_T_berty: 2 models, registered 78 %, ATE 2.7 units = 0.07 m
+solo_sift_r03_T_devil110: 5 models, registered 51 %, ATE 3.0 units = 0.08 m
+solo_sift_r03_T_f0rz1k: 1 models, registered 100 %, ATE 4.2 units = 0.11 m
+solo_sift_r03_T_logga: 3 models, registered 53 %, ATE 4.3 units = 0.11 m
+solo_sift_r03_T_urugvay: 4 models, registered 64 %, ATE 5.1 units = 0.13 m
+solo_sift_r07_CT_allganja: 2 models, registered 70 %, ATE 3.2 units = 0.08 m
+solo_sift_r07_CT_esco: 1 models, registered 99 %, ATE 2.3 units = 0.06 m
+solo_sift_r07_CT_escq: 1 models, registered 89 %, ATE 3.8 units = 0.10 m
+solo_sift_r07_CT_uvuvwevwe: 5 models, registered 47 %, ATE 2.2 units = 0.06 m
+solo_sift_r07_CT_vovchik: 2 models, registered 66 %, ATE 0.9 units = 0.02 m
+solo_sift_r07_T_berty: 5 models, registered 70 %, ATE 40.2 units = 1.02 m
+solo_sift_r07_T_devil110: 7 models, registered 61 %, ATE 55.2 units = 1.40 m
+solo_sift_r07_T_f0rz1k: 2 models, registered 90 %, ATE 3.5 units = 0.09 m
+solo_sift_r07_T_logga: 6 models, registered 28 %, ATE 3.1 units = 0.08 m
+solo_sift_r07_T_urugvay: 6 models, registered 50 %, ATE 3.6 units = 0.09 m
+
+== Maps of several players in detail ==
+== merge_seqaliked_all: 20 clips, 5508 frames, 3 models
+  main model: 20 of 20 players merged (at least 10 frames each), 5415 of 5508 frames registered (98 %; clean frames 99 %, other frames 97 %), ATE 1009.0 units = 25.63 m, 952108 points
+    r03_CT_allganja: 106 of 106 frames, 19.2-45.5 s, ATE 436.5 units (8.88 % of 4913), median 350.6, alone 39.4, rotation 22.1 deg
+    r03_CT_esco: 297 of 298 frames, 19.2-93.5 s, ATE 902.8 units (10.97 % of 8228), median 891.4, alone 369.9, rotation 22.1 deg
+    r03_CT_escq: 146 of 148 frames, 19.2-56.0 s, ATE 784.7 units (15.37 % of 5107), median 415.9, alone 39.8, rotation 156.2 deg
+    r03_CT_uvuvwevwe: 244 of 246 frames, 19.2-80.5 s, ATE 637.7 units (7.64 % of 8350), median 448.2, alone 479.7, rotation 22.1 deg
+    r03_CT_vovchik: 363 of 363 frames, 19.2-109.8 s, ATE 1242.4 units (14.25 % of 8720), median 1188.3, alone 601.7, rotation 156.6 deg
+    r03_T_berty: 297 of 297 frames, 19.2-93.2 s, ATE 591.8 units (6.80 % of 8702), median 574.1, alone 78.3, rotation 22.3 deg
+    r03_T_devil110: 352 of 368 frames, 21.2-111.0 s, ATE 569.4 units (5.01 % of 11361), median 438.0, alone 220.4, rotation 22.3 deg
+    r03_T_f0rz1k: 45 of 45 frames, 19.2-30.2 s, ATE 881.1 units (35.97 % of 2449), median 886.5, alone 6.0, rotation 22.1 deg
+    r03_T_logga: 343 of 368 frames, 19.2-111.0 s, ATE 639.4 units (4.17 % of 15336), median 448.0, alone 266.9, rotation 22.0 deg
+    r03_T_urugvay: 360 of 368 frames, 19.2-110.8 s, ATE 547.4 units (5.43 % of 10076), median 414.6, alone 461.5, rotation 22.5 deg
+    r07_CT_allganja: 70 of 76 frames, 2.2-42.8 s, ATE 1165.3 units (35.14 % of 3316), median 794.6, alone 210.8, rotation 161.3 deg
+    r07_CT_esco: 185 of 185 frames, 2.2-48.2 s, ATE 1163.9 units (19.87 % of 5857), median 1244.7, alone 167.0, rotation 156.1 deg
+    r07_CT_escq: 123 of 132 frames, 2.2-43.5 s, ATE 1613.1 units (22.75 % of 7089), median 1019.8, alone 474.9, rotation 156.5 deg
+    r07_CT_uvuvwevwe: 430 of 430 frames, 2.2-109.5 s, ATE 1903.8 units (13.80 % of 13793), median 1880.7, alone 1243.4, rotation 71.7 deg
+    r07_CT_vovchik: 143 of 143 frames, 2.2-37.8 s, ATE 1098.8 units (38.66 % of 2842), median 1012.0, alone 33.5, rotation 22.6 deg
+    r07_T_berty: 423 of 423 frames, 2.2-109.8 s, ATE 588.5 units (4.02 % of 14644), median 336.8, alone 377.2, rotation 22.4 deg
+    r07_T_devil110: 413 of 431 frames, 2.2-105.2 s, ATE 1390.3 units (10.43 % of 13332), median 1018.0, alone 963.9, rotation 96.3 deg
+    r07_T_f0rz1k: 219 of 219 frames, 2.2-56.8 s, ATE 954.6 units (16.89 % of 5653), median 980.3, alone 3.6, rotation 22.4 deg
+    r07_T_logga: 425 of 431 frames, 2.2-109.8 s, ATE 770.3 units (4.96 % of 15544), median 807.5, alone 61.5, rotation 22.3 deg
+    r07_T_urugvay: 431 of 431 frames, 2.2-109.8 s, ATE 692.1 units (4.75 % of 14578), median 670.4, alone 379.1, rotation 22.4 deg
+  other model: 17 frames, players r07_T_devil110 17, ATE 2.9
+  other model: 10 frames, players r03_T_devil110 10, ATE 32.8
+  join 1 (strong alone): r03_CT_escq 19-48 s (115 frames) + r03_CT_vovchik 19-110 s (363 frames): 1970 of 2206 frame pairs, 108 moments
+  join 2 (strong alone): r03_T_berty 19-77 s (233 frames) + r03_T_devil110 21-71 s (188 frames): 1839 of 1897 frame pairs, 138 moments
+  join 3 (2 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r07_T_urugvay 2-88 s (342 frames): 897 of 898 frame pairs, 100 moments; r03_T_devil110 21-71 s (188 frames) + r07_T_urugvay 2-88 s (342 frames): 767 of 911 frame pairs, 75 moments
+  join 4 (3 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_logga 28-65 s (146 frames): 589 of 614 frame pairs, 70 moments; r03_T_devil110 21-71 s (188 frames) + r03_T_logga 28-65 s (146 frames): 688 of 709 frame pairs, 68 moments; r03_T_logga 28-65 s (146 frames) + r07_T_urugvay 2-88 s (342 frames): 467 of 479 frame pairs, 54 moments
+  join 5 (4 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r07_T_logga 2-39 s (149 frames): 130 of 131 frame pairs, 22 moments; r03_T_devil110 21-71 s (188 frames) + r07_T_logga 2-39 s (149 frames): 125 of 125 frame pairs, 15 moments; r03_T_logga 28-65 s (146 frames) + r07_T_logga 2-39 s (149 frames): 125 of 135 frame pairs, 21 moments; r07_T_logga 2-39 s (149 frames) + r07_T_urugvay 2-88 s (342 frames): 1246 of 1467 frame pairs, 82 moments
+  join 6 (strong alone): r07_T_devil110 2-97 s (379 frames) + r07_T_logga 41-110 s (276 frames): 964 of 1219 frame pairs, 90 moments
+  join 7 (5 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_f0rz1k 19-30 s (45 frames): 142 of 142 frame pairs, 12 moments; r03_T_devil110 21-71 s (188 frames) + r03_T_f0rz1k 19-30 s (45 frames): 152 of 244 frame pairs, 17 moments; r03_T_f0rz1k 19-30 s (45 frames) + r03_T_logga 28-65 s (146 frames): 124 of 154 frame pairs, 16 moments; r03_T_f0rz1k 19-30 s (45 frames) + r07_T_logga 2-39 s (149 frames): 171 of 173 frame pairs, 16 moments; r03_T_f0rz1k 19-30 s (45 frames) + r07_T_urugvay 2-88 s (342 frames): 175 of 200 frame pairs, 26 moments
+  join 8 (2 piece pairs agree): r03_CT_escq 19-48 s (115 frames) + r07_CT_uvuvwevwe 18-104 s (349 frames): 84 of 154 frame pairs, 16 moments; r03_CT_vovchik 19-110 s (363 frames) + r07_CT_uvuvwevwe 18-104 s (349 frames): 609 of 952 frame pairs, 64 moments
+  join 9 (strong alone): r03_T_urugvay 24-53 s (117 frames) + r07_T_berty 2-60 s (225 frames): 598 of 777 frame pairs, 44 moments
+  join 10 (4 piece pairs agree): r03_T_logga 28-65 s (146 frames) + r03_T_urugvay 24-53 s (117 frames): 22 of 33 frame pairs, 6 moments; r03_T_urugvay 24-53 s (117 frames) + r07_T_logga 2-39 s (149 frames): 164 of 168 frame pairs, 12 moments; r07_T_berty 2-60 s (225 frames) + r07_T_logga 2-39 s (149 frames): 107 of 227 frame pairs, 8 moments; r07_T_berty 2-60 s (225 frames) + r07_T_urugvay 2-88 s (342 frames): 333 of 431 frame pairs, 29 moments
+  join 11 (5 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_urugvay 53-78 s (102 frames): 25 of 31 frame pairs, 13 moments; r03_T_devil110 21-71 s (188 frames) + r03_T_urugvay 53-78 s (102 frames): 20 of 20 frame pairs, 6 moments; r03_T_logga 28-65 s (146 frames) + r03_T_urugvay 53-78 s (102 frames): 95 of 104 frame pairs, 12 moments; r03_T_urugvay 53-78 s (102 frames) + r07_T_berty 2-60 s (225 frames): 491 of 497 frame pairs, 42 moments; r03_T_urugvay 53-78 s (102 frames) + r07_T_urugvay 2-88 s (342 frames): 96 of 106 frame pairs, 6 moments
+  join 12 (3 piece pairs agree): r03_CT_escq 19-48 s (115 frames) + r07_CT_esco 2-48 s (185 frames): 247 of 341 frame pairs, 20 moments; r03_CT_vovchik 19-110 s (363 frames) + r07_CT_esco 2-48 s (185 frames): 172 of 181 frame pairs, 26 moments; r07_CT_esco 2-48 s (185 frames) + r07_CT_uvuvwevwe 18-104 s (349 frames): 137 of 311 frame pairs, 13 moments
+  join 13 (4 piece pairs agree): r03_CT_escq 19-48 s (115 frames) + r07_CT_escq 12-18 s (26 frames): 93 of 93 frame pairs, 12 moments; r03_CT_vovchik 19-110 s (363 frames) + r07_CT_escq 12-18 s (26 frames): 14 of 14 frame pairs, 4 moments; r07_CT_esco 2-48 s (185 frames) + r07_CT_escq 12-18 s (26 frames): 537 of 584 frame pairs, 21 moments; r07_CT_escq 12-18 s (26 frames) + r07_CT_uvuvwevwe 18-104 s (349 frames): 19 of 25 frame pairs, 4 moments
+  join 14 (2 piece pairs agree): r07_CT_vovchik 2-38 s (143 frames) + r07_T_devil110 2-97 s (379 frames): 114 of 198 frame pairs, 33 moments; r07_CT_vovchik 2-38 s (143 frames) + r07_T_logga 41-110 s (276 frames): 441 of 470 frame pairs, 50 moments
+  join 15 (4 piece pairs agree): r03_CT_escq 19-48 s (115 frames) + r07_CT_vovchik 2-38 s (143 frames): 13 of 39 frame pairs, 3 moments; r03_CT_vovchik 19-110 s (363 frames) + r07_CT_vovchik 2-38 s (143 frames): 343 of 367 frame pairs, 57 moments; r07_CT_esco 2-48 s (185 frames) + r07_CT_vovchik 2-38 s (143 frames): 23 of 27 frame pairs, 5 moments; r07_CT_uvuvwevwe 18-104 s (349 frames) + r07_CT_vovchik 2-38 s (143 frames): 140 of 184 frame pairs, 12 moments
+  join 16 (2 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_berty 72-93 s (84 frames): 306 of 315 frame pairs, 26 moments; r03_T_berty 72-93 s (84 frames) + r03_T_devil110 21-71 s (188 frames): 205 of 205 frame pairs, 12 moments
+  join 17 (2 piece pairs agree): r03_CT_escq 48-56 s (32 frames) + r07_CT_esco 2-48 s (185 frames): 454 of 464 frame pairs, 25 moments; r03_CT_escq 48-56 s (32 frames) + r07_CT_escq 12-18 s (26 frames): 24 of 26 frame pairs, 6 moments
+  join 18 (strong alone): r07_T_f0rz1k 2-57 s (219 frames) + r07_T_logga 41-110 s (276 frames): 473 of 756 frame pairs, 39 moments
+  join 19 (2 piece pairs agree): r03_T_logga 19-28 s (37 frames) + r07_T_f0rz1k 2-57 s (219 frames): 449 of 456 frame pairs, 34 moments; r03_T_logga 19-28 s (37 frames) + r07_T_logga 41-110 s (276 frames): 91 of 99 frame pairs, 10 moments
+  join 20 (5 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r07_T_logga 41-110 s (276 frames): 198 of 211 frame pairs, 28 moments; r03_T_berty 72-93 s (84 frames) + r07_T_logga 41-110 s (276 frames): 81 of 86 frame pairs, 11 moments; r03_T_devil110 21-71 s (188 frames) + r07_T_logga 41-110 s (276 frames): 141 of 144 frame pairs, 14 moments; r03_T_logga 28-65 s (146 frames) + r07_T_logga 41-110 s (276 frames): 18 of 53 frame pairs, 4 moments; r07_T_berty 2-60 s (225 frames) + r07_T_logga 41-110 s (276 frames): 33 of 61 frame pairs, 9 moments
+  join 21 (strong alone): r03_T_urugvay 86-111 s (102 frames) + r07_T_urugvay 2-88 s (342 frames): 459 of 519 frame pairs, 40 moments
+  join 22 (2 piece pairs agree): r03_T_urugvay 86-111 s (102 frames) + r07_T_berty 58-85 s (103 frames): 215 of 265 frame pairs, 24 moments; r07_T_berty 58-85 s (103 frames) + r07_T_urugvay 2-88 s (342 frames): 336 of 350 frame pairs, 32 moments
+  join 23 (3 piece pairs agree): r03_T_urugvay 86-111 s (102 frames) + r07_CT_escq 31-44 s (51 frames): 46 of 46 frame pairs, 6 moments; r07_CT_escq 31-44 s (51 frames) + r07_T_berty 58-85 s (103 frames): 225 of 225 frame pairs, 19 moments; r07_CT_escq 31-44 s (51 frames) + r07_T_urugvay 2-88 s (342 frames): 328 of 338 frame pairs, 18 moments
+  join 24 (3 piece pairs agree): r03_T_urugvay 86-111 s (102 frames) + r07_CT_allganja 32-43 s (44 frames): 40 of 70 frame pairs, 6 moments; r07_CT_allganja 32-43 s (44 frames) + r07_CT_escq 31-44 s (51 frames): 21 of 36 frame pairs, 5 moments; r07_CT_allganja 32-43 s (44 frames) + r07_T_urugvay 2-88 s (342 frames): 350 of 376 frame pairs, 29 moments
+  join 25 (4 piece pairs agree): r03_T_urugvay 86-111 s (102 frames) + r07_T_devil110 97-105 s (34 frames): 101 of 108 frame pairs, 9 moments; r07_CT_allganja 32-43 s (44 frames) + r07_T_devil110 97-105 s (34 frames): 39 of 58 frame pairs, 4 moments; r07_T_berty 58-85 s (103 frames) + r07_T_devil110 97-105 s (34 frames): 78 of 82 frame pairs, 13 moments; r07_T_devil110 97-105 s (34 frames) + r07_T_urugvay 2-88 s (342 frames): 213 of 213 frame pairs, 15 moments
+  join 26 (strong alone): r07_CT_allganja 2-8 s (26 frames) + r07_CT_uvuvwevwe 18-104 s (349 frames): 386 of 392 frame pairs, 17 moments
+  join 27 (6 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_logga 67-80 s (52 frames): 156 of 156 frame pairs, 25 moments; r03_T_berty 72-93 s (84 frames) + r03_T_logga 67-80 s (52 frames): 33 of 39 frame pairs, 6 moments; r03_T_devil110 21-71 s (188 frames) + r03_T_logga 67-80 s (52 frames): 72 of 73 frame pairs, 9 moments; r03_T_logga 28-65 s (146 frames) + r03_T_logga 67-80 s (52 frames): 50 of 54 frame pairs, 14 moments; r03_T_logga 67-80 s (52 frames) + r07_T_logga 41-110 s (276 frames): 12 of 15 frame pairs, 5 moments; r03_T_logga 67-80 s (52 frames) + r07_T_urugvay 2-88 s (342 frames): 24 of 29 frame pairs, 10 moments
+  join 28 (3 piece pairs agree): r03_CT_uvuvwevwe 55-60 s (20 frames) + r03_T_urugvay 86-111 s (102 frames): 171 of 182 frame pairs, 10 moments; r03_CT_uvuvwevwe 55-60 s (20 frames) + r07_CT_allganja 32-43 s (44 frames): 53 of 60 frame pairs, 6 moments; r03_CT_uvuvwevwe 55-60 s (20 frames) + r07_T_urugvay 2-88 s (342 frames): 107 of 107 frame pairs, 6 moments
+  join 29 (6 piece pairs agree): r03_T_devil110 21-71 s (188 frames) + r07_T_berty 85-98 s (49 frames): 3 of 5 frame pairs, 2 moments; r03_T_logga 28-65 s (146 frames) + r07_T_berty 85-98 s (49 frames): 77 of 77 frame pairs, 4 moments; r03_T_logga 67-80 s (52 frames) + r07_T_berty 85-98 s (49 frames): 11 of 11 frame pairs, 4 moments; r03_T_urugvay 53-78 s (102 frames) + r07_T_berty 85-98 s (49 frames): 28 of 28 frame pairs, 4 moments; r07_T_berty 2-60 s (225 frames) + r07_T_berty 85-98 s (49 frames): 54 of 63 frame pairs, 6 moments; r07_T_berty 85-98 s (49 frames) + r07_T_logga 41-110 s (276 frames): 153 of 177 frame pairs, 15 moments
+  join 30 (strong alone): r03_CT_allganja 28-46 s (73 frames) + r03_CT_uvuvwevwe 19-31 s (49 frames): 325 of 334 frame pairs, 15 moments
+  join 31 (5 piece pairs agree): r03_CT_uvuvwevwe 60-80 s (85 frames) + r03_T_urugvay 86-111 s (102 frames): 102 of 208 frame pairs, 7 moments; r03_CT_uvuvwevwe 60-80 s (85 frames) + r07_CT_escq 31-44 s (51 frames): 11 of 13 frame pairs, 3 moments; r03_CT_uvuvwevwe 60-80 s (85 frames) + r07_T_berty 58-85 s (103 frames): 131 of 172 frame pairs, 11 moments; r03_CT_uvuvwevwe 60-80 s (85 frames) + r07_T_devil110 97-105 s (34 frames): 16 of 16 frame pairs, 4 moments; r03_CT_uvuvwevwe 60-80 s (85 frames) + r07_T_urugvay 2-88 s (342 frames): 46 of 113 frame pairs, 4 moments
+  join 32 (5 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_devil110 70-111 s (165 frames): 30 of 30 frame pairs, 14 moments; r03_T_devil110 21-71 s (188 frames) + r03_T_devil110 70-111 s (165 frames): 49 of 59 frame pairs, 10 moments; r03_T_devil110 70-111 s (165 frames) + r03_T_logga 67-80 s (52 frames): 182 of 277 frame pairs, 16 moments; r03_T_devil110 70-111 s (165 frames) + r03_T_urugvay 53-78 s (102 frames): 4 of 14 frame pairs, 2 moments; r03_T_devil110 70-111 s (165 frames) + r07_T_urugvay 2-88 s (342 frames): 33 of 46 frame pairs, 12 moments
+  join 33 (3 piece pairs agree): r07_T_berty 2-60 s (225 frames) + r07_T_urugvay 88-94 s (28 frames): 19 of 65 frame pairs, 7 moments; r07_T_berty 85-98 s (49 frames) + r07_T_urugvay 88-94 s (28 frames): 22 of 23 frame pairs, 5 moments; r07_T_logga 41-110 s (276 frames) + r07_T_urugvay 88-94 s (28 frames): 253 of 258 frame pairs, 19 moments
+  join 34 (3 piece pairs agree): r03_T_logga 19-28 s (37 frames) + r07_CT_uvuvwevwe 104-110 s (21 frames): 54 of 92 frame pairs, 7 moments; r07_CT_uvuvwevwe 104-110 s (21 frames) + r07_T_f0rz1k 2-57 s (219 frames): 118 of 126 frame pairs, 22 moments; r07_CT_uvuvwevwe 104-110 s (21 frames) + r07_T_logga 41-110 s (276 frames): 114 of 119 frame pairs, 8 moments
+  join 35 (strong alone): r03_CT_esco 19-31 s (48 frames) + r03_CT_vovchik 19-110 s (363 frames): 284 of 322 frame pairs, 17 moments
+  join 36 (14 piece pairs agree): r03_CT_allganja 28-46 s (73 frames) + r03_T_berty 19-77 s (233 frames): 4 of 4 frame pairs, 4 moments; r03_CT_allganja 28-46 s (73 frames) + r03_T_devil110 21-71 s (188 frames): 10 of 12 frame pairs, 5 moments; r03_CT_allganja 28-46 s (73 frames) + r03_T_logga 28-65 s (146 frames): 11 of 24 frame pairs, 3 moments; r03_CT_allganja 28-46 s (73 frames) + r03_T_urugvay 24-53 s (117 frames): 19 of 19 frame pairs, 3 moments; r03_CT_allganja 28-46 s (73 frames) + r03_T_urugvay 53-78 s (102 frames): 28 of 28 frame pairs, 3 moments; r03_CT_allganja 28-46 s (73 frames) + r07_T_logga 41-110 s (276 frames): 44 of 47 frame pairs, 6 moments; r03_CT_allganja 28-46 s (73 frames) + r07_T_urugvay 2-88 s (342 frames): 13 of 19 frame pairs, 5 moments; r03_CT_uvuvwevwe 19-31 s (49 frames) + r03_T_berty 19-77 s (233 frames): 8 of 9 frame pairs, 5 moments; r03_CT_uvuvwevwe 19-31 s (49 frames) + r03_T_devil110 21-71 s (188 frames): 11 of 11 frame pairs, 8 moments; r03_CT_uvuvwevwe 19-31 s (49 frames) + r03_T_logga 28-65 s (146 frames): 11 of 16 frame pairs, 4 moments; r03_CT_uvuvwevwe 19-31 s (49 frames) + r07_T_berty 85-98 s (49 frames): 24 of 24 frame pairs, 6 moments; r03_CT_uvuvwevwe 19-31 s (49 frames) + r07_T_logga 41-110 s (276 frames): 56 of 56 frame pairs, 7 moments; r03_CT_uvuvwevwe 19-31 s (49 frames) + r07_T_urugvay 2-88 s (342 frames): 11 of 18 frame pairs, 4 moments; r03_CT_uvuvwevwe 19-31 s (49 frames) + r07_T_urugvay 88-94 s (28 frames): 19 of 19 frame pairs, 3 moments
+  join 37 (3 piece pairs agree): r03_T_logga 19-28 s (37 frames) + r07_T_urugvay 90-110 s (81 frames): 44 of 44 frame pairs, 2 moments; r07_T_f0rz1k 2-57 s (219 frames) + r07_T_urugvay 90-110 s (81 frames): 85 of 86 frame pairs, 6 moments; r07_T_logga 41-110 s (276 frames) + r07_T_urugvay 90-110 s (81 frames): 140 of 370 frame pairs, 10 moments
+  join 38 (strong alone): r03_T_devil110 70-111 s (165 frames) + r03_T_logga 86-111 s (101 frames): 261 of 277 frame pairs, 25 moments
+  join 39 (2 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_logga 74-82 s (27 frames): 23 of 23 frame pairs, 13 moments; r03_T_logga 67-80 s (52 frames) + r03_T_logga 74-82 s (27 frames): 222 of 238 frame pairs, 19 moments
+  join 40 (strong alone): r03_CT_esco 31-94 s (250 frames) + r07_CT_uvuvwevwe 2-18 s (62 frames): 235 of 238 frame pairs, 22 moments
+  join 41 (3 piece pairs agree): r03_CT_allganja 28-46 s (73 frames) + r03_CT_esco 31-94 s (250 frames): 166 of 169 frame pairs, 15 moments; r03_CT_allganja 28-46 s (73 frames) + r07_CT_uvuvwevwe 2-18 s (62 frames): 42 of 42 frame pairs, 3 moments; r03_CT_uvuvwevwe 19-31 s (49 frames) + r07_CT_uvuvwevwe 2-18 s (62 frames): 21 of 21 frame pairs, 5 moments
+  join 42 (6 piece pairs agree): r03_CT_escq 19-48 s (115 frames) + r07_CT_escq 2-8 s (23 frames): 15 of 15 frame pairs, 4 moments; r03_CT_vovchik 19-110 s (363 frames) + r07_CT_escq 2-8 s (23 frames): 71 of 78 frame pairs, 12 moments; r07_CT_esco 2-48 s (185 frames) + r07_CT_escq 2-8 s (23 frames): 22 of 24 frame pairs, 4 moments; r07_CT_escq 12-18 s (26 frames) + r07_CT_escq 2-8 s (23 frames): 31 of 31 frame pairs, 2 moments; r07_CT_escq 2-8 s (23 frames) + r07_CT_uvuvwevwe 18-104 s (349 frames): 32 of 34 frame pairs, 8 moments; r07_CT_escq 2-8 s (23 frames) + r07_CT_vovchik 2-38 s (143 frames): 54 of 77 frame pairs, 7 moments
+  join 43 (strong alone): r07_CT_esco 2-48 s (185 frames) + r07_CT_escq 21-27 s (23 frames): 211 of 252 frame pairs, 12 moments
+  join 44 (5 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_urugvay 19-24 s (20 frames): 39 of 39 frame pairs, 5 moments; r03_T_devil110 21-71 s (188 frames) + r03_T_urugvay 19-24 s (20 frames): 5 of 5 frame pairs, 2 moments; r03_T_f0rz1k 19-30 s (45 frames) + r03_T_urugvay 19-24 s (20 frames): 57 of 57 frame pairs, 5 moments; r03_T_urugvay 19-24 s (20 frames) + r07_T_logga 2-39 s (149 frames): 58 of 59 frame pairs, 6 moments; r03_T_urugvay 19-24 s (20 frames) + r07_T_urugvay 2-88 s (342 frames): 11 of 11 frame pairs, 3 moments
+  join 45 (2 piece pairs agree): r03_CT_allganja 19-28 s (35 frames) + r03_CT_uvuvwevwe 19-31 s (49 frames): 82 of 88 frame pairs, 6 moments; r03_CT_allganja 19-28 s (35 frames) + r07_CT_uvuvwevwe 2-18 s (62 frames): 81 of 88 frame pairs, 10 moments
+  join 46 (3 piece pairs agree): r03_T_devil110 21-71 s (188 frames) + r07_T_berty 97-110 s (52 frames): 10 of 17 frame pairs, 4 moments; r07_T_berty 85-98 s (49 frames) + r07_T_berty 97-110 s (52 frames): 21 of 30 frame pairs, 2 moments; r07_T_berty 97-110 s (52 frames) + r07_T_urugvay 2-88 s (342 frames): 120 of 198 frame pairs, 20 moments
+  join 47 (2 piece pairs agree): r03_CT_uvuvwevwe 31-54 s (93 frames) + r03_T_devil110 70-111 s (165 frames): 82 of 108 frame pairs, 10 moments; r03_CT_uvuvwevwe 31-54 s (93 frames) + r03_T_logga 86-111 s (101 frames): 54 of 61 frame pairs, 15 moments
+  join 48 (3 piece pairs agree): r03_T_urugvay 53-78 s (102 frames) + r03_T_urugvay 79-84 s (20 frames): 44 of 45 frame pairs, 6 moments; r03_T_urugvay 79-84 s (20 frames) + r07_T_berty 2-60 s (225 frames): 13 of 13 frame pairs, 5 moments; r03_T_urugvay 79-84 s (20 frames) + r07_T_urugvay 2-88 s (342 frames): 13 of 18 frame pairs, 3 moments
+  not joined r03_CT_vovchik 19-110 s (363 frames) + r07_T_devil110 106-110 s (17 frames): 19 of 19 frame pairs, 2 moments, no second piece pair agrees
+  not joined r03_T_devil110 19-22 s (10 frames) + r03_T_logga 28-65 s (146 frames): 14 of 14 frame pairs, 2 moments, no second piece pair agrees
+  not joined r03_T_logga 86-111 s (101 frames) + r07_T_devil110 106-110 s (17 frames): 11 of 11 frame pairs, 2 moments, no second piece pair agrees
+  not joined r07_CT_uvuvwevwe 18-104 s (349 frames) + r07_T_devil110 106-110 s (17 frames): 10 of 12 frame pairs, 4 moments, no second piece pair agrees
+  not joined r07_T_devil110 106-110 s (17 frames) + r07_T_devil110 97-105 s (34 frames): 7 of 8 frame pairs, 2 moments, no second piece pair agrees
+  not joined r03_CT_esco 19-31 s (48 frames) + r07_T_devil110 106-110 s (17 frames): 4 of 4 frame pairs, 4 moments, no second piece pair agrees
+  not joined r03_T_urugvay 86-111 s (102 frames) + r07_T_devil110 106-110 s (17 frames): 4 of 4 frame pairs, 2 moments, no second piece pair agrees
+  not joined r07_T_devil110 106-110 s (17 frames) + r07_T_urugvay 2-88 s (342 frames): 4 of 5 frame pairs, 2 moments, no second piece pair agrees
+  check against the ground truth (not used by the merge; wrong = turned > 10 deg or shifted > 0.5 of the piece's size, each piece aligned alone, so a piece that is itself wrong, see piece_*_own_ate in merge_seqaliked_all_edges.csv, blurs this): of 380 usable piece pairs 213 are wrong; joins made 48, wrong 20; witnesses 99, wrong 30
+== merge_seqaliked_r03: 10 clips, 2607 frames, 3 models
+  main model: 10 of 10 players merged (at least 10 frames each), 2516 of 2607 frames registered (97 %; clean frames 97 %, other frames 95 %), ATE 647.3 units = 16.44 m, 445763 points
+    r03_CT_allganja: 106 of 106 frames, 19.2-45.5 s, ATE 335.6 units (6.83 % of 4913), median 284.6, alone 39.2, rotation 9.2 deg
+    r03_CT_esco: 297 of 298 frames, 19.2-93.5 s, ATE 498.3 units (6.06 % of 8228), median 516.5, alone 25.1, rotation 9.4 deg
+    r03_CT_escq: 146 of 148 frames, 19.2-56.0 s, ATE 1221.9 units (23.93 % of 5107), median 1458.0, alone 332.8, rotation 95.6 deg
+    r03_CT_uvuvwevwe: 244 of 246 frames, 19.2-80.5 s, ATE 315.9 units (3.78 % of 8350), median 289.7, alone 51.8, rotation 9.4 deg
+    r03_CT_vovchik: 363 of 363 frames, 19.2-109.8 s, ATE 823.2 units (9.44 % of 8720), median 561.1, alone 601.7, rotation 95.9 deg
+    r03_T_berty: 297 of 297 frames, 19.2-93.2 s, ATE 298.4 units (3.43 % of 8702), median 257.4, alone 78.3, rotation 8.5 deg
+    r03_T_devil110: 352 of 368 frames, 21.2-111.0 s, ATE 318.9 units (2.81 % of 11361), median 280.9, alone 147.7, rotation 8.9 deg
+    r03_T_f0rz1k: 45 of 45 frames, 19.2-30.2 s, ATE 342.6 units (13.99 % of 2449), median 300.1, alone 6.0, rotation 8.6 deg
+    r03_T_logga: 306 of 368 frames, 28.5-111.0 s, ATE 381.7 units (2.88 % of 13231), median 322.6, alone 81.6, rotation 8.7 deg
+    r03_T_urugvay: 360 of 368 frames, 19.2-110.8 s, ATE 1011.1 units (10.03 % of 10076), median 331.2, alone 789.5, rotation 9.2 deg
+  other model: 37 frames, players r03_T_logga 37, ATE 105.8
+  other model: 10 frames, players r03_T_devil110 10, ATE 32.8
+  join 1 (strong alone): r03_CT_escq 19-48 s (115 frames) + r03_CT_vovchik 19-110 s (363 frames): 1970 of 2206 frame pairs, 108 moments
+  join 2 (strong alone): r03_T_berty 19-77 s (233 frames) + r03_T_devil110 21-71 s (188 frames): 1839 of 1897 frame pairs, 138 moments
+  join 3 (2 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_logga 28-65 s (146 frames): 589 of 614 frame pairs, 70 moments; r03_T_devil110 21-71 s (188 frames) + r03_T_logga 28-65 s (146 frames): 688 of 709 frame pairs, 68 moments
+  join 4 (strong alone): r03_CT_esco 31-94 s (250 frames) + r03_T_logga 86-111 s (101 frames): 565 of 829 frame pairs, 77 moments
+  join 5 (2 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_berty 72-93 s (84 frames): 306 of 315 frame pairs, 26 moments; r03_T_berty 72-93 s (84 frames) + r03_T_devil110 21-71 s (188 frames): 205 of 205 frame pairs, 12 moments
+  join 6 (2 piece pairs agree): r03_CT_esco 31-94 s (250 frames) + r03_T_devil110 70-111 s (165 frames): 207 of 318 frame pairs, 41 moments; r03_T_devil110 70-111 s (165 frames) + r03_T_logga 86-111 s (101 frames): 261 of 277 frame pairs, 25 moments
+  join 7 (3 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_f0rz1k 19-30 s (45 frames): 142 of 142 frame pairs, 12 moments; r03_T_devil110 21-71 s (188 frames) + r03_T_f0rz1k 19-30 s (45 frames): 152 of 244 frame pairs, 17 moments; r03_T_f0rz1k 19-30 s (45 frames) + r03_T_logga 28-65 s (146 frames): 124 of 154 frame pairs, 16 moments
+  join 8 (2 piece pairs agree): r03_T_berty 72-93 s (84 frames) + r03_T_devil110 70-111 s (165 frames): 205 of 230 frame pairs, 15 moments; r03_T_berty 72-93 s (84 frames) + r03_T_logga 86-111 s (101 frames): 204 of 204 frame pairs, 17 moments
+  join 9 (strong alone): r03_CT_allganja 28-46 s (73 frames) + r03_CT_uvuvwevwe 19-31 s (49 frames): 325 of 334 frame pairs, 15 moments
+  join 10 (4 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_logga 67-80 s (52 frames): 156 of 156 frame pairs, 25 moments; r03_T_berty 72-93 s (84 frames) + r03_T_logga 67-80 s (52 frames): 33 of 39 frame pairs, 6 moments; r03_T_devil110 21-71 s (188 frames) + r03_T_logga 67-80 s (52 frames): 72 of 73 frame pairs, 9 moments; r03_T_logga 28-65 s (146 frames) + r03_T_logga 67-80 s (52 frames): 50 of 54 frame pairs, 14 moments
+  join 11 (strong alone): r03_CT_esco 19-31 s (48 frames) + r03_CT_vovchik 19-110 s (363 frames): 284 of 322 frame pairs, 17 moments
+  join 12 (2 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_logga 74-82 s (27 frames): 23 of 23 frame pairs, 13 moments; r03_T_logga 67-80 s (52 frames) + r03_T_logga 74-82 s (27 frames): 222 of 238 frame pairs, 19 moments
+  join 13 (2 piece pairs agree): r03_CT_allganja 28-46 s (73 frames) + r03_CT_esco 31-94 s (250 frames): 166 of 169 frame pairs, 15 moments; r03_CT_allganja 28-46 s (73 frames) + r03_T_devil110 70-111 s (165 frames): 71 of 93 frame pairs, 6 moments
+  join 14 (6 piece pairs agree): r03_CT_allganja 28-46 s (73 frames) + r03_CT_uvuvwevwe 31-54 s (93 frames): 20 of 25 frame pairs, 4 moments; r03_CT_esco 31-94 s (250 frames) + r03_CT_uvuvwevwe 31-54 s (93 frames): 26 of 45 frame pairs, 10 moments; r03_CT_uvuvwevwe 19-31 s (49 frames) + r03_CT_uvuvwevwe 31-54 s (93 frames): 60 of 74 frame pairs, 7 moments; r03_CT_uvuvwevwe 31-54 s (93 frames) + r03_T_berty 72-93 s (84 frames): 58 of 62 frame pairs, 10 moments; r03_CT_uvuvwevwe 31-54 s (93 frames) + r03_T_devil110 70-111 s (165 frames): 82 of 108 frame pairs, 10 moments; r03_CT_uvuvwevwe 31-54 s (93 frames) + r03_T_logga 86-111 s (101 frames): 54 of 61 frame pairs, 15 moments
+  join 15 (2 piece pairs agree): r03_CT_esco 19-31 s (48 frames) + r03_T_urugvay 86-111 s (102 frames): 31 of 31 frame pairs, 4 moments; r03_CT_vovchik 19-110 s (363 frames) + r03_T_urugvay 86-111 s (102 frames): 158 of 176 frame pairs, 9 moments
+  join 16 (strong alone): r03_CT_uvuvwevwe 55-60 s (20 frames) + r03_T_urugvay 86-111 s (102 frames): 171 of 182 frame pairs, 10 moments
+  join 17 (3 piece pairs agree): r03_CT_allganja 19-28 s (35 frames) + r03_CT_esco 19-31 s (48 frames): 43 of 43 frame pairs, 4 moments; r03_CT_allganja 19-28 s (35 frames) + r03_CT_vovchik 19-110 s (363 frames): 93 of 106 frame pairs, 7 moments; r03_CT_allganja 19-28 s (35 frames) + r03_T_urugvay 86-111 s (102 frames): 28 of 28 frame pairs, 3 moments
+  join 18 (4 piece pairs agree): r03_CT_allganja 19-28 s (35 frames) + r03_CT_uvuvwevwe 19-31 s (49 frames): 82 of 88 frame pairs, 6 moments; r03_CT_esco 31-94 s (250 frames) + r03_CT_esco 19-31 s (48 frames): 42 of 73 frame pairs, 17 moments; r03_CT_esco 19-31 s (48 frames) + r03_CT_uvuvwevwe 19-31 s (49 frames): 45 of 46 frame pairs, 4 moments; r03_CT_uvuvwevwe 19-31 s (49 frames) + r03_CT_vovchik 19-110 s (363 frames): 46 of 48 frame pairs, 6 moments
+  join 19 (3 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_urugvay 53-78 s (102 frames): 25 of 31 frame pairs, 13 moments; r03_T_devil110 21-71 s (188 frames) + r03_T_urugvay 53-78 s (102 frames): 20 of 20 frame pairs, 6 moments; r03_T_logga 28-65 s (146 frames) + r03_T_urugvay 53-78 s (102 frames): 95 of 104 frame pairs, 12 moments
+  join 20 (2 piece pairs agree): r03_CT_uvuvwevwe 60-80 s (85 frames) + r03_CT_uvuvwevwe 55-60 s (20 frames): 9 of 14 frame pairs, 3 moments; r03_CT_uvuvwevwe 60-80 s (85 frames) + r03_T_urugvay 86-111 s (102 frames): 102 of 208 frame pairs, 7 moments
+  join 21 (3 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_urugvay 19-24 s (20 frames): 39 of 39 frame pairs, 5 moments; r03_T_devil110 21-71 s (188 frames) + r03_T_urugvay 19-24 s (20 frames): 5 of 5 frame pairs, 2 moments; r03_T_f0rz1k 19-30 s (45 frames) + r03_T_urugvay 19-24 s (20 frames): 57 of 57 frame pairs, 5 moments
+  join 22 (strong alone): r03_T_urugvay 24-53 s (117 frames) + r03_T_urugvay 53-78 s (102 frames): 91 of 152 frame pairs, 9 moments
+  join 23 (strong alone): r03_CT_escq 48-56 s (32 frames) + r03_T_urugvay 86-111 s (102 frames): 57 of 75 frame pairs, 4 moments
+  join 24 (strong alone): r03_T_urugvay 53-78 s (102 frames) + r03_T_urugvay 79-84 s (20 frames): 44 of 45 frame pairs, 6 moments
+  not joined r03_T_logga 28-65 s (146 frames) + r03_T_logga 19-28 s (37 frames): 17 of 60 frame pairs, 4 moments, no second piece pair agrees
+  not joined r03_T_devil110 19-22 s (10 frames) + r03_T_logga 28-65 s (146 frames): 14 of 14 frame pairs, 2 moments, no second piece pair agrees
+  not joined r03_T_logga 19-28 s (37 frames) + r03_T_urugvay 24-53 s (117 frames): 7 of 9 frame pairs, 2 moments, no second piece pair agrees
+  not joined r03_CT_uvuvwevwe 60-80 s (85 frames) + r03_T_logga 19-28 s (37 frames): 6 of 10 frame pairs, 3 moments, no second piece pair agrees
+  not joined r03_T_logga 86-111 s (101 frames) + r03_T_logga 19-28 s (37 frames): 5 of 7 frame pairs, 2 moments, no second piece pair agrees
+  not joined r03_T_berty 19-77 s (233 frames) + r03_T_logga 19-28 s (37 frames): 4 of 8 frame pairs, 2 moments, no second piece pair agrees
+  not joined r03_CT_escq 19-48 s (115 frames) + r03_T_logga 19-28 s (37 frames): 3 of 3 frame pairs, 2 moments, no second piece pair agrees
+  check against the ground truth (not used by the merge; wrong = turned > 10 deg or shifted > 0.5 of the piece's size, each piece aligned alone, so a piece that is itself wrong, see piece_*_own_ate in merge_seqaliked_r03_edges.csv, blurs this): of 115 usable piece pairs 69 are wrong; joins made 24, wrong 9; witnesses 27, wrong 11
+== merge_seqaliked_r07: 10 clips, 2901 frames, 2 models
+  main model: 10 of 10 players merged (at least 10 frames each), 2862 of 2901 frames registered (99 %; clean frames 99 %, other frames 99 %), ATE 1187.4 units = 30.16 m, 497703 points
+    r07_CT_allganja: 70 of 76 frames, 2.2-42.8 s, ATE 694.6 units (20.94 % of 3316), median 517.3, alone 38.8, rotation 172.4 deg
+    r07_CT_esco: 185 of 185 frames, 2.2-48.2 s, ATE 414.5 units (7.08 % of 5857), median 224.0, alone 167.0, rotation 177.4 deg
+    r07_CT_escq: 123 of 132 frames, 2.2-43.5 s, ATE 1178.2 units (16.62 % of 7089), median 496.0, alone 512.7, rotation 172.7 deg
+    r07_CT_uvuvwevwe: 430 of 430 frames, 2.2-109.5 s, ATE 1360.6 units (9.86 % of 13793), median 1304.0, alone 1204.5, rotation 173.7 deg
+    r07_CT_vovchik: 143 of 143 frames, 2.2-37.8 s, ATE 1311.2 units (46.14 % of 2842), median 1053.2, alone 33.5, rotation 168.3 deg
+    r07_T_berty: 423 of 423 frames, 2.2-109.8 s, ATE 1036.6 units (7.08 % of 14644), median 812.0, alone 725.6, rotation 172.6 deg
+    r07_T_devil110: 413 of 431 frames, 2.2-105.2 s, ATE 1314.6 units (9.86 % of 13332), median 1246.0, alone 699.7, rotation 172.4 deg
+    r07_T_f0rz1k: 219 of 219 frames, 2.2-56.8 s, ATE 826.6 units (14.62 % of 5653), median 752.2, alone 3.6, rotation 168.4 deg
+    r07_T_logga: 425 of 431 frames, 2.2-109.8 s, ATE 1305.8 units (8.40 % of 15544), median 1212.4, alone 1147.9, rotation 168.3 deg
+    r07_T_urugvay: 431 of 431 frames, 2.2-109.8 s, ATE 1287.5 units (8.83 % of 14578), median 1129.2, alone 800.3, rotation 172.6 deg
+  other model: 17 frames, players r07_T_devil110 17, ATE 2.9
+  join 1 (strong alone): r07_T_logga 2-39 s (149 frames) + r07_T_urugvay 2-88 s (342 frames): 1253 of 1467 frame pairs, 82 moments
+  join 2 (strong alone): r07_T_devil110 2-97 s (379 frames) + r07_T_logga 41-110 s (276 frames): 964 of 1219 frame pairs, 90 moments
+  join 3 (2 piece pairs agree): r07_CT_vovchik 2-38 s (143 frames) + r07_T_devil110 2-97 s (379 frames): 112 of 198 frame pairs, 33 moments; r07_CT_vovchik 2-38 s (143 frames) + r07_T_logga 41-110 s (276 frames): 440 of 470 frame pairs, 49 moments
+  join 4 (strong alone): r07_CT_esco 2-48 s (185 frames) + r07_CT_escq 12-18 s (26 frames): 537 of 584 frame pairs, 21 moments
+  join 5 (strong alone): r07_T_f0rz1k 2-57 s (219 frames) + r07_T_logga 41-110 s (276 frames): 473 of 756 frame pairs, 39 moments
+  join 6 (2 piece pairs agree): r07_T_berty 2-60 s (225 frames) + r07_T_logga 2-39 s (149 frames): 107 of 227 frame pairs, 8 moments; r07_T_berty 2-60 s (225 frames) + r07_T_urugvay 2-88 s (342 frames): 333 of 431 frame pairs, 29 moments
+  join 7 (strong alone): r07_CT_allganja 2-8 s (26 frames) + r07_CT_uvuvwevwe 18-104 s (349 frames): 386 of 392 frame pairs, 17 moments
+  join 8 (strong alone): r07_CT_allganja 32-43 s (44 frames) + r07_T_urugvay 2-88 s (342 frames): 350 of 376 frame pairs, 29 moments
+  join 9 (2 piece pairs agree): r07_CT_allganja 32-43 s (44 frames) + r07_CT_escq 31-44 s (51 frames): 21 of 36 frame pairs, 5 moments; r07_CT_escq 31-44 s (51 frames) + r07_T_urugvay 2-88 s (342 frames): 328 of 338 frame pairs, 18 moments
+  join 10 (2 piece pairs agree): r07_CT_escq 31-44 s (51 frames) + r07_T_berty 58-85 s (103 frames): 225 of 225 frame pairs, 19 moments; r07_T_berty 58-85 s (103 frames) + r07_T_urugvay 2-88 s (342 frames): 336 of 350 frame pairs, 32 moments
+  join 11 (3 piece pairs agree): r07_CT_allganja 32-43 s (44 frames) + r07_T_devil110 97-105 s (34 frames): 39 of 58 frame pairs, 4 moments; r07_T_berty 58-85 s (103 frames) + r07_T_devil110 97-105 s (34 frames): 78 of 82 frame pairs, 13 moments; r07_T_devil110 97-105 s (34 frames) + r07_T_urugvay 2-88 s (342 frames): 213 of 213 frame pairs, 15 moments
+  join 12 (strong alone): r07_T_logga 41-110 s (276 frames) + r07_T_urugvay 88-94 s (28 frames): 253 of 258 frame pairs, 19 moments
+  join 13 (4 piece pairs agree): r07_CT_allganja 32-43 s (44 frames) + r07_CT_allganja 2-8 s (26 frames): 115 of 127 frame pairs, 10 moments; r07_CT_allganja 32-43 s (44 frames) + r07_CT_uvuvwevwe 18-104 s (349 frames): 7 of 14 frame pairs, 3 moments; r07_CT_allganja 2-8 s (26 frames) + r07_CT_escq 31-44 s (51 frames): 13 of 13 frame pairs, 6 moments; r07_CT_escq 31-44 s (51 frames) + r07_CT_uvuvwevwe 18-104 s (349 frames): 117 of 202 frame pairs, 7 moments
+  join 14 (2 piece pairs agree): r07_CT_uvuvwevwe 104-110 s (21 frames) + r07_T_f0rz1k 2-57 s (219 frames): 118 of 126 frame pairs, 22 moments; r07_CT_uvuvwevwe 104-110 s (21 frames) + r07_T_logga 41-110 s (276 frames): 114 of 119 frame pairs, 8 moments
+  join 15 (2 piece pairs agree): r07_T_f0rz1k 2-57 s (219 frames) + r07_T_urugvay 90-110 s (81 frames): 85 of 86 frame pairs, 6 moments; r07_T_logga 41-110 s (276 frames) + r07_T_urugvay 90-110 s (81 frames): 140 of 370 frame pairs, 10 moments
+  join 16 (strong alone): r07_CT_esco 2-48 s (185 frames) + r07_CT_escq 21-27 s (23 frames): 211 of 252 frame pairs, 12 moments
+  join 17 (2 piece pairs agree): r07_CT_esco 2-48 s (185 frames) + r07_T_devil110 2-97 s (379 frames): 152 of 177 frame pairs, 21 moments; r07_CT_escq 21-27 s (23 frames) + r07_T_devil110 2-97 s (379 frames): 120 of 128 frame pairs, 7 moments
+  join 18 (8 piece pairs agree): r07_CT_esco 2-48 s (185 frames) + r07_T_berty 58-85 s (103 frames): 20 of 44 frame pairs, 4 moments; r07_CT_esco 2-48 s (185 frames) + r07_T_urugvay 2-88 s (342 frames): 54 of 141 frame pairs, 8 moments; r07_CT_escq 21-27 s (23 frames) + r07_CT_escq 31-44 s (51 frames): 22 of 44 frame pairs, 5 moments; r07_CT_escq 21-27 s (23 frames) + r07_T_berty 58-85 s (103 frames): 31 of 31 frame pairs, 3 moments; r07_CT_escq 21-27 s (23 frames) + r07_T_urugvay 2-88 s (342 frames): 41 of 42 frame pairs, 6 moments; r07_CT_escq 31-44 s (51 frames) + r07_T_devil110 2-97 s (379 frames): 12 of 14 frame pairs, 3 moments; r07_T_berty 58-85 s (103 frames) + r07_T_devil110 2-97 s (379 frames): 20 of 31 frame pairs, 5 moments; r07_T_devil110 2-97 s (379 frames) + r07_T_urugvay 2-88 s (342 frames): 33 of 63 frame pairs, 9 moments
+  join 19 (2 piece pairs agree): r07_T_berty 85-98 s (49 frames) + r07_T_logga 41-110 s (276 frames): 153 of 177 frame pairs, 15 moments; r07_T_berty 85-98 s (49 frames) + r07_T_urugvay 88-94 s (28 frames): 22 of 23 frame pairs, 5 moments
+  join 20 (3 piece pairs agree): r07_T_berty 85-98 s (49 frames) + r07_T_berty 97-110 s (52 frames): 21 of 30 frame pairs, 2 moments; r07_T_berty 97-110 s (52 frames) + r07_T_logga 41-110 s (276 frames): 71 of 86 frame pairs, 7 moments; r07_T_berty 97-110 s (52 frames) + r07_T_urugvay 90-110 s (81 frames): 64 of 64 frame pairs, 5 moments
+  join 21 (3 piece pairs agree): r07_CT_allganja 32-43 s (44 frames) + r07_CT_uvuvwevwe 2-18 s (62 frames): 13 of 13 frame pairs, 4 moments; r07_CT_uvuvwevwe 18-104 s (349 frames) + r07_CT_uvuvwevwe 2-18 s (62 frames): 23 of 190 frame pairs, 8 moments; r07_CT_uvuvwevwe 2-18 s (62 frames) + r07_T_devil110 97-105 s (34 frames): 65 of 83 frame pairs, 4 moments
+  join 22 (strong alone): r07_CT_escq 2-8 s (23 frames) + r07_CT_vovchik 2-38 s (143 frames): 54 of 77 frame pairs, 7 moments
+  not joined r07_CT_uvuvwevwe 18-104 s (349 frames) + r07_T_devil110 106-110 s (17 frames): 10 of 12 frame pairs, 4 moments, no second piece pair agrees
+  not joined r07_T_devil110 106-110 s (17 frames) + r07_T_devil110 97-105 s (34 frames): 7 of 8 frame pairs, 2 moments, no second piece pair agrees
+  not joined r07_T_devil110 106-110 s (17 frames) + r07_T_urugvay 2-88 s (342 frames): 3 of 5 frame pairs, 2 moments, no second piece pair agrees
+  check against the ground truth (not used by the merge; wrong = turned > 10 deg or shifted > 0.5 of the piece's size, each piece aligned alone, so a piece that is itself wrong, see piece_*_own_ate in merge_seqaliked_r07_edges.csv, blurs this): of 115 usable piece pairs 66 are wrong; joins made 22, wrong 9; witnesses 24, wrong 14
+== merge_seqsift_all: 20 clips, 5508 frames, 7 models
+  main model: 20 of 20 players merged (at least 10 frames each), 4964 of 5508 frames registered (90 %; clean frames 93 %, other frames 83 %), ATE 81.9 units = 2.08 m, 882291 points
+    r03_CT_allganja: 93 of 106 frames, 19.2-45.5 s, ATE 31.6 units (0.64 % of 4913), median 13.9, alone 26.9, rotation 0.6 deg
+    r03_CT_esco: 293 of 298 frames, 19.2-93.5 s, ATE 30.4 units (0.37 % of 8228), median 28.1, alone 2.7, rotation 0.5 deg
+    r03_CT_escq: 144 of 148 frames, 19.2-56.0 s, ATE 16.4 units (0.32 % of 5107), median 11.5, alone 8.6, rotation 0.6 deg
+    r03_CT_uvuvwevwe: 175 of 246 frames, 19.2-80.5 s, ATE 13.8 units (0.17 % of 8350), median 11.8, alone 6.0, rotation 0.9 deg
+    r03_CT_vovchik: 363 of 363 frames, 19.2-109.8 s, ATE 15.8 units (0.18 % of 8720), median 14.2, alone 8.5, rotation 0.6 deg
+    r03_T_berty: 288 of 297 frames, 19.2-93.2 s, ATE 19.0 units (0.22 % of 8702), median 20.5, alone 4.1, rotation 0.4 deg
+    r03_T_devil110: 337 of 368 frames, 21.2-111.0 s, ATE 21.1 units (0.19 % of 11361), median 18.1, alone 6.5, rotation 0.4 deg
+    r03_T_f0rz1k: 45 of 45 frames, 19.2-30.2 s, ATE 24.3 units (0.99 % of 2449), median 23.2, alone 4.2, rotation 0.4 deg
+    r03_T_logga: 330 of 368 frames, 19.2-111.0 s, ATE 173.0 units (1.13 % of 15336), median 21.0, alone 125.4, rotation 0.7 deg
+    r03_T_urugvay: 351 of 368 frames, 19.2-110.5 s, ATE 30.4 units (0.30 % of 10035), median 12.3, alone 18.7, rotation 0.6 deg
+    r07_CT_allganja: 63 of 76 frames, 2.2-41.8 s, ATE 6.9 units (0.22 % of 3172), median 5.6, alone 3.3, rotation 0.6 deg
+    r07_CT_esco: 184 of 185 frames, 2.2-48.2 s, ATE 39.6 units (0.68 % of 5857), median 17.8, alone 38.4, rotation 0.7 deg
+    r07_CT_escq: 100 of 132 frames, 4.2-43.5 s, ATE 89.2 units (1.35 % of 6629), median 14.8, alone 80.5, rotation 0.7 deg
+    r07_CT_uvuvwevwe: 405 of 430 frames, 2.2-109.5 s, ATE 43.5 units (0.32 % of 13793), median 22.8, alone 40.1, rotation 0.8 deg
+    r07_CT_vovchik: 39 of 143 frames, 4.0-13.5 s, ATE 17.3 units (0.92 % of 1879), median 14.8, alone 2.1, rotation 0.7 deg
+    r07_T_berty: 417 of 423 frames, 2.2-109.8 s, ATE 179.0 units (1.22 % of 14644), median 12.8, alone 172.3, rotation 0.6 deg
+    r07_T_devil110: 387 of 431 frames, 2.2-103.5 s, ATE 114.3 units (0.88 % of 12964), median 54.8, alone 74.4, rotation 4.1 deg
+    r07_T_f0rz1k: 219 of 219 frames, 2.2-56.8 s, ATE 30.7 units (0.54 % of 5653), median 29.9, alone 12.3, rotation 0.5 deg
+    r07_T_logga: 368 of 431 frames, 2.2-98.5 s, ATE 67.7 units (0.45 % of 15048), median 19.9, alone 62.9, rotation 0.5 deg
+    r07_T_urugvay: 363 of 431 frames, 2.2-109.8 s, ATE 20.6 units (0.14 % of 14578), median 18.8, alone 12.7, rotation 0.5 deg
+  other model: 57 frames, players r07_T_logga 42, r07_T_urugvay 15, ATE 2.0
+  other model: 94 frames, players r07_CT_vovchik 94, ATE 0.9
+  other model: 28 frames, players r03_CT_uvuvwevwe 28, ATE 1.2
+  other model: 21 frames, players r07_T_urugvay 21, ATE 4.4
+  other model: 17 frames, players r07_T_devil110 17, ATE 124.4
+  ... and 1 smaller models
+  join 1 (strong alone): r03_T_berty 19-77 s (233 frames) + r03_T_devil110 30-69 s (150 frames): 1701 of 1701 frame pairs, 126 moments
+  join 2 (2 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r07_T_urugvay 2-55 s (211 frames): 856 of 856 frame pairs, 91 moments; r03_T_devil110 30-69 s (150 frames) + r07_T_urugvay 2-55 s (211 frames): 704 of 704 frame pairs, 67 moments
+  join 3 (3 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_logga 28-65 s (146 frames): 541 of 542 frame pairs, 62 moments; r03_T_devil110 30-69 s (150 frames) + r03_T_logga 28-65 s (146 frames): 609 of 609 frame pairs, 62 moments; r03_T_logga 28-65 s (146 frames) + r07_T_urugvay 2-55 s (211 frames): 468 of 468 frame pairs, 54 moments
+  join 4 (4 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r07_T_logga 2-30 s (105 frames): 129 of 129 frame pairs, 22 moments; r03_T_devil110 30-69 s (150 frames) + r07_T_logga 2-30 s (105 frames): 115 of 115 frame pairs, 14 moments; r03_T_logga 28-65 s (146 frames) + r07_T_logga 2-30 s (105 frames): 123 of 124 frame pairs, 18 moments; r07_T_logga 2-30 s (105 frames) + r07_T_urugvay 2-55 s (211 frames): 1294 of 1303 frame pairs, 80 moments
+  join 5 (strong alone): r03_CT_escq 19-36 s (65 frames) + r03_CT_vovchik 19-88 s (276 frames): 1084 of 1084 frame pairs, 53 moments
+  join 6 (strong alone): r07_T_devil110 42-80 s (155 frames) + r07_T_logga 53-83 s (114 frames): 854 of 917 frame pairs, 72 moments
+  join 7 (5 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_f0rz1k 19-30 s (45 frames): 142 of 142 frame pairs, 12 moments; r03_T_devil110 30-69 s (150 frames) + r03_T_f0rz1k 19-30 s (45 frames): 147 of 147 frame pairs, 13 moments; r03_T_f0rz1k 19-30 s (45 frames) + r03_T_logga 28-65 s (146 frames): 131 of 147 frame pairs, 16 moments; r03_T_f0rz1k 19-30 s (45 frames) + r07_T_logga 2-30 s (105 frames): 103 of 106 frame pairs, 16 moments; r03_T_f0rz1k 19-30 s (45 frames) + r07_T_urugvay 2-55 s (211 frames): 186 of 200 frame pairs, 27 moments
+  join 8 (strong alone): r03_CT_esco 32-66 s (140 frames) + r07_CT_uvuvwevwe 18-48 s (117 frames): 563 of 563 frame pairs, 40 moments
+  join 9 (2 piece pairs agree): r03_CT_escq 19-36 s (65 frames) + r07_CT_uvuvwevwe 74-95 s (84 frames): 65 of 65 frame pairs, 11 moments; r03_CT_vovchik 19-88 s (276 frames) + r07_CT_uvuvwevwe 74-95 s (84 frames): 407 of 407 frame pairs, 51 moments
+  join 10 (3 piece pairs agree): r03_CT_escq 19-36 s (65 frames) + r07_CT_vovchik 4-14 s (39 frames): 13 of 13 frame pairs, 3 moments; r03_CT_vovchik 19-88 s (276 frames) + r07_CT_vovchik 4-14 s (39 frames): 312 of 312 frame pairs, 48 moments; r07_CT_uvuvwevwe 74-95 s (84 frames) + r07_CT_vovchik 4-14 s (39 frames): 137 of 137 frame pairs, 12 moments
+  join 11 (4 piece pairs agree): r03_CT_escq 19-36 s (65 frames) + r07_CT_esco 2-38 s (145 frames): 160 of 160 frame pairs, 13 moments; r03_CT_vovchik 19-88 s (276 frames) + r07_CT_esco 2-38 s (145 frames): 167 of 167 frame pairs, 24 moments; r07_CT_esco 2-38 s (145 frames) + r07_CT_uvuvwevwe 74-95 s (84 frames): 115 of 115 frame pairs, 10 moments; r07_CT_esco 2-38 s (145 frames) + r07_CT_vovchik 4-14 s (39 frames): 22 of 22 frame pairs, 4 moments
+  join 12 (2 piece pairs agree): r03_CT_escq 30-48 s (69 frames) + r03_CT_escq 19-36 s (65 frames): 353 of 354 frame pairs, 40 moments; r03_CT_escq 30-48 s (69 frames) + r07_CT_esco 2-38 s (145 frames): 128 of 128 frame pairs, 9 moments
+  join 13 (5 piece pairs agree): r03_CT_escq 30-48 s (69 frames) + r07_CT_escq 12-17 s (22 frames): 49 of 49 frame pairs, 8 moments; r03_CT_escq 19-36 s (65 frames) + r07_CT_escq 12-17 s (22 frames): 61 of 61 frame pairs, 7 moments; r03_CT_vovchik 19-88 s (276 frames) + r07_CT_escq 12-17 s (22 frames): 14 of 14 frame pairs, 4 moments; r07_CT_esco 2-38 s (145 frames) + r07_CT_escq 12-17 s (22 frames): 309 of 351 frame pairs, 19 moments; r07_CT_escq 12-17 s (22 frames) + r07_CT_uvuvwevwe 74-95 s (84 frames): 14 of 14 frame pairs, 3 moments
+  join 14 (2 piece pairs agree): r03_CT_escq 49-56 s (30 frames) + r07_CT_esco 2-38 s (145 frames): 413 of 413 frame pairs, 24 moments; r03_CT_escq 49-56 s (30 frames) + r07_CT_escq 12-17 s (22 frames): 15 of 15 frame pairs, 3 moments
+  join 15 (strong alone): r03_T_urugvay 94-110 s (65 frames) + r07_T_urugvay 56-88 s (124 frames): 397 of 398 frame pairs, 29 moments
+  join 16 (2 piece pairs agree): r03_T_urugvay 94-110 s (65 frames) + r07_T_berty 60-85 s (94 frames): 175 of 175 frame pairs, 23 moments; r07_T_berty 60-85 s (94 frames) + r07_T_urugvay 56-88 s (124 frames): 303 of 303 frame pairs, 25 moments
+  join 17 (strong alone): r07_CT_allganja 2-8 s (23 frames) + r07_CT_uvuvwevwe 50-74 s (98 frames): 370 of 370 frame pairs, 13 moments
+  join 18 (4 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r07_T_logga 83-98 s (64 frames): 193 of 193 frame pairs, 25 moments; r03_T_devil110 30-69 s (150 frames) + r07_T_logga 83-98 s (64 frames): 138 of 138 frame pairs, 11 moments; r07_T_logga 83-98 s (64 frames) + r07_T_logga 2-30 s (105 frames): 9 of 9 frame pairs, 4 moments; r07_T_logga 83-98 s (64 frames) + r07_T_urugvay 2-55 s (211 frames): 24 of 24 frame pairs, 5 moments
+  join 19 (strong alone): r03_T_urugvay 24-48 s (93 frames) + r07_T_berty 10-34 s (99 frames): 360 of 371 frame pairs, 22 moments
+  join 20 (4 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_devil110 21-29 s (31 frames): 43 of 43 frame pairs, 3 moments; r03_T_devil110 21-29 s (31 frames) + r03_T_f0rz1k 19-30 s (45 frames): 82 of 82 frame pairs, 6 moments; r03_T_devil110 21-29 s (31 frames) + r03_T_logga 28-65 s (146 frames): 29 of 31 frame pairs, 4 moments; r03_T_devil110 21-29 s (31 frames) + r07_T_urugvay 2-55 s (211 frames): 178 of 178 frame pairs, 13 moments
+  join 21 (strong alone): r03_T_logga 19-28 s (35 frames) + r07_T_f0rz1k 2-46 s (174 frames): 332 of 342 frame pairs, 22 moments
+  join 22 (2 piece pairs agree): r03_T_logga 19-28 s (35 frames) + r07_T_logga 41-53 s (48 frames): 56 of 65 frame pairs, 6 moments; r07_T_f0rz1k 2-46 s (174 frames) + r07_T_logga 41-53 s (48 frames): 281 of 331 frame pairs, 20 moments
+  join 23 (strong alone): r03_CT_allganja 28-46 s (73 frames) + r03_CT_uvuvwevwe 25-31 s (26 frames): 331 of 331 frame pairs, 14 moments
+  join 24 (3 piece pairs agree): r03_T_urugvay 94-110 s (65 frames) + r07_T_devil110 97-104 s (27 frames): 101 of 101 frame pairs, 9 moments; r07_T_berty 60-85 s (94 frames) + r07_T_devil110 97-104 s (27 frames): 76 of 76 frame pairs, 13 moments; r07_T_devil110 97-104 s (27 frames) + r07_T_urugvay 56-88 s (124 frames): 140 of 140 frame pairs, 10 moments
+  join 25 (4 piece pairs agree): r03_CT_uvuvwevwe 78-80 s (13 frames) + r03_T_urugvay 94-110 s (65 frames): 102 of 102 frame pairs, 5 moments; r03_CT_uvuvwevwe 78-80 s (13 frames) + r07_T_berty 60-85 s (94 frames): 135 of 135 frame pairs, 11 moments; r03_CT_uvuvwevwe 78-80 s (13 frames) + r07_T_devil110 97-104 s (27 frames): 16 of 16 frame pairs, 4 moments; r03_CT_uvuvwevwe 78-80 s (13 frames) + r07_T_urugvay 56-88 s (124 frames): 49 of 49 frame pairs, 4 moments
+  join 26 (2 piece pairs agree): r03_CT_vovchik 88-110 s (88 frames) + r07_CT_allganja 2-8 s (23 frames): 51 of 51 frame pairs, 3 moments; r03_CT_vovchik 88-110 s (88 frames) + r07_CT_uvuvwevwe 50-74 s (98 frames): 216 of 226 frame pairs, 19 moments
+  join 27 (3 piece pairs agree): r03_CT_esco 19-23 s (17 frames) + r03_CT_vovchik 88-110 s (88 frames): 161 of 161 frame pairs, 8 moments; r03_CT_esco 19-23 s (17 frames) + r07_CT_allganja 2-8 s (23 frames): 35 of 35 frame pairs, 5 moments; r03_CT_esco 19-23 s (17 frames) + r07_CT_uvuvwevwe 50-74 s (98 frames): 125 of 125 frame pairs, 9 moments
+  join 28 (3 piece pairs agree): r03_T_logga 19-28 s (35 frames) + r07_T_urugvay 102-110 s (28 frames): 44 of 44 frame pairs, 2 moments; r07_T_f0rz1k 2-46 s (174 frames) + r07_T_urugvay 102-110 s (28 frames): 85 of 85 frame pairs, 6 moments; r07_T_logga 41-53 s (48 frames) + r07_T_urugvay 102-110 s (28 frames): 137 of 137 frame pairs, 9 moments
+  join 29 (4 piece pairs agree): r03_T_logga 19-28 s (35 frames) + r07_T_devil110 2-9 s (29 frames): 67 of 68 frame pairs, 6 moments; r07_T_devil110 2-9 s (29 frames) + r07_T_f0rz1k 2-46 s (174 frames): 97 of 97 frame pairs, 9 moments; r07_T_devil110 2-9 s (29 frames) + r07_T_logga 41-53 s (48 frames): 59 of 59 frame pairs, 6 moments; r07_T_devil110 2-9 s (29 frames) + r07_T_urugvay 102-110 s (28 frames): 33 of 34 frame pairs, 4 moments
+  join 30 (4 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_logga 67-80 s (48 frames): 142 of 142 frame pairs, 20 moments; r03_T_devil110 30-69 s (150 frames) + r03_T_logga 67-80 s (48 frames): 69 of 69 frame pairs, 7 moments; r03_T_logga 28-65 s (146 frames) + r03_T_logga 67-80 s (48 frames): 29 of 29 frame pairs, 8 moments; r03_T_logga 67-80 s (48 frames) + r07_T_logga 83-98 s (64 frames): 11 of 11 frame pairs, 4 moments
+  join 31 (3 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_devil110 82-90 s (31 frames): 20 of 20 frame pairs, 12 moments; r03_T_devil110 30-69 s (150 frames) + r03_T_devil110 82-90 s (31 frames): 34 of 34 frame pairs, 7 moments; r03_T_devil110 82-90 s (31 frames) + r03_T_logga 67-80 s (48 frames): 193 of 193 frame pairs, 15 moments
+  join 32 (3 piece pairs agree): r03_T_urugvay 94-110 s (65 frames) + r07_CT_escq 33-44 s (42 frames): 33 of 33 frame pairs, 4 moments; r07_CT_escq 33-44 s (42 frames) + r07_T_berty 60-85 s (94 frames): 27 of 27 frame pairs, 6 moments; r07_CT_escq 33-44 s (42 frames) + r07_T_urugvay 56-88 s (124 frames): 177 of 177 frame pairs, 10 moments
+  join 33 (5 piece pairs agree): r03_CT_esco 19-23 s (17 frames) + r03_T_urugvay 94-110 s (65 frames): 23 of 23 frame pairs, 3 moments; r03_CT_esco 19-23 s (17 frames) + r07_T_devil110 97-104 s (27 frames): 3 of 3 frame pairs, 2 moments; r03_CT_vovchik 88-110 s (88 frames) + r03_T_urugvay 94-110 s (65 frames): 92 of 92 frame pairs, 4 moments; r03_CT_vovchik 88-110 s (88 frames) + r07_T_devil110 97-104 s (27 frames): 14 of 14 frame pairs, 3 moments; r07_CT_escq 33-44 s (42 frames) + r07_CT_uvuvwevwe 50-74 s (98 frames): 117 of 117 frame pairs, 7 moments
+  join 34 (7 piece pairs agree): r03_CT_escq 19-36 s (65 frames) + r07_CT_escq 33-44 s (42 frames): 53 of 53 frame pairs, 5 moments; r03_CT_escq 19-36 s (65 frames) + r07_CT_uvuvwevwe 50-74 s (98 frames): 7 of 7 frame pairs, 2 moments; r03_CT_vovchik 19-88 s (276 frames) + r07_CT_escq 33-44 s (42 frames): 24 of 24 frame pairs, 5 moments; r07_CT_esco 2-38 s (145 frames) + r07_CT_escq 33-44 s (42 frames): 68 of 68 frame pairs, 6 moments; r07_CT_esco 2-38 s (145 frames) + r07_CT_uvuvwevwe 50-74 s (98 frames): 28 of 28 frame pairs, 4 moments; r07_CT_escq 33-44 s (42 frames) + r07_CT_uvuvwevwe 74-95 s (84 frames): 81 of 81 frame pairs, 8 moments; r07_CT_uvuvwevwe 50-74 s (98 frames) + r07_CT_uvuvwevwe 74-95 s (84 frames): 77 of 77 frame pairs, 10 moments
+  join 35 (2 piece pairs agree): r03_T_urugvay 24-48 s (93 frames) + r07_T_berty 29-50 s (86 frames): 147 of 150 frame pairs, 13 moments; r07_T_berty 10-34 s (99 frames) + r07_T_berty 29-50 s (86 frames): 79 of 262 frame pairs, 11 moments
+  join 36 (strong alone): r03_CT_esco 66-94 s (108 frames) + r07_CT_uvuvwevwe 7-18 s (43 frames): 217 of 217 frame pairs, 18 moments
+  join 37 (5 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_urugvay 19-24 s (20 frames): 34 of 34 frame pairs, 4 moments; r03_T_f0rz1k 19-30 s (45 frames) + r03_T_urugvay 19-24 s (20 frames): 56 of 56 frame pairs, 5 moments; r03_T_logga 28-65 s (146 frames) + r03_T_urugvay 19-24 s (20 frames): 61 of 61 frame pairs, 5 moments; r03_T_urugvay 19-24 s (20 frames) + r07_T_logga 2-30 s (105 frames): 53 of 54 frame pairs, 6 moments; r03_T_urugvay 19-24 s (20 frames) + r07_T_urugvay 2-55 s (211 frames): 11 of 11 frame pairs, 3 moments
+  join 38 (strong alone): r07_CT_esco 38-48 s (40 frames) + r07_CT_escq 22-27 s (21 frames): 210 of 210 frame pairs, 10 moments
+  join 39 (2 piece pairs agree): r07_CT_esco 38-48 s (40 frames) + r07_T_devil110 84-97 s (50 frames): 152 of 152 frame pairs, 21 moments; r07_CT_escq 22-27 s (21 frames) + r07_T_devil110 84-97 s (50 frames): 120 of 120 frame pairs, 7 moments
+  join 40 (13 piece pairs agree): r03_CT_escq 30-48 s (69 frames) + r07_CT_escq 22-27 s (21 frames): 3 of 3 frame pairs, 3 moments; r03_CT_escq 19-36 s (65 frames) + r07_CT_esco 38-48 s (40 frames): 75 of 75 frame pairs, 9 moments; r03_CT_escq 19-36 s (65 frames) + r07_CT_escq 22-27 s (21 frames): 9 of 9 frame pairs, 5 moments; r03_CT_escq 19-36 s (65 frames) + r07_T_devil110 84-97 s (50 frames): 10 of 13 frame pairs, 3 moments; r03_T_urugvay 94-110 s (65 frames) + r07_CT_escq 22-27 s (21 frames): 4 of 4 frame pairs, 2 moments; r07_CT_esco 38-48 s (40 frames) + r07_CT_esco 2-38 s (145 frames): 19 of 21 frame pairs, 5 moments; r07_CT_esco 38-48 s (40 frames) + r07_T_urugvay 56-88 s (124 frames): 47 of 47 frame pairs, 5 moments; r07_CT_esco 2-38 s (145 frames) + r07_CT_escq 22-27 s (21 frames): 6 of 6 frame pairs, 2 moments; r07_CT_escq 22-27 s (21 frames) + r07_CT_escq 12-17 s (22 frames): 36 of 36 frame pairs, 3 moments; r07_CT_escq 22-27 s (21 frames) + r07_T_berty 60-85 s (94 frames): 7 of 7 frame pairs, 2 moments; r07_CT_escq 22-27 s (21 frames) + r07_T_urugvay 56-88 s (124 frames): 30 of 30 frame pairs, 6 moments; r07_CT_escq 12-17 s (22 frames) + r07_T_devil110 84-97 s (50 frames): 8 of 8 frame pairs, 3 moments; r07_T_devil110 84-97 s (50 frames) + r07_T_urugvay 56-88 s (124 frames): 24 of 24 frame pairs, 5 moments
+  join 41 (5 piece pairs agree): r03_CT_escq 19-36 s (65 frames) + r03_T_urugvay 86-94 s (37 frames): 64 of 64 frame pairs, 6 moments; r03_T_urugvay 86-94 s (37 frames) + r07_CT_esco 38-48 s (40 frames): 79 of 79 frame pairs, 9 moments; r03_T_urugvay 86-94 s (37 frames) + r07_CT_escq 22-27 s (21 frames): 89 of 89 frame pairs, 7 moments; r03_T_urugvay 86-94 s (37 frames) + r07_T_devil110 84-97 s (50 frames): 9 of 9 frame pairs, 2 moments; r03_T_urugvay 86-94 s (37 frames) + r07_T_urugvay 56-88 s (124 frames): 14 of 14 frame pairs, 5 moments
+  join 42 (6 piece pairs agree): r03_CT_uvuvwevwe 78-80 s (13 frames) + r07_T_berty 58-64 s (27 frames): 20 of 20 frame pairs, 2 moments; r03_T_urugvay 94-110 s (65 frames) + r07_T_berty 58-64 s (27 frames): 43 of 43 frame pairs, 6 moments; r03_T_urugvay 86-94 s (37 frames) + r07_T_berty 58-64 s (27 frames): 51 of 51 frame pairs, 6 moments; r07_CT_esco 38-48 s (40 frames) + r07_T_berty 58-64 s (27 frames): 26 of 26 frame pairs, 4 moments; r07_CT_escq 22-27 s (21 frames) + r07_T_berty 58-64 s (27 frames): 31 of 31 frame pairs, 3 moments; r07_T_berty 58-64 s (27 frames) + r07_T_urugvay 56-88 s (124 frames): 81 of 81 frame pairs, 7 moments
+  join 43 (7 piece pairs agree): r03_CT_uvuvwevwe 60-78 s (73 frames) + r03_T_urugvay 94-110 s (65 frames): 64 of 64 frame pairs, 13 moments; r03_CT_uvuvwevwe 60-78 s (73 frames) + r03_T_urugvay 86-94 s (37 frames): 4 of 4 frame pairs, 2 moments; r03_CT_uvuvwevwe 60-78 s (73 frames) + r07_CT_escq 22-27 s (21 frames): 16 of 16 frame pairs, 5 moments; r03_CT_uvuvwevwe 60-78 s (73 frames) + r07_T_berty 60-85 s (94 frames): 32 of 32 frame pairs, 7 moments; r03_CT_uvuvwevwe 60-78 s (73 frames) + r07_T_berty 58-64 s (27 frames): 29 of 29 frame pairs, 6 moments; r03_CT_uvuvwevwe 60-78 s (73 frames) + r07_T_devil110 84-97 s (50 frames): 90 of 90 frame pairs, 14 moments; r03_CT_uvuvwevwe 60-78 s (73 frames) + r07_T_urugvay 56-88 s (124 frames): 36 of 36 frame pairs, 12 moments
+  join 44 (9 piece pairs agree): r03_CT_escq 49-56 s (30 frames) + r03_T_logga 28-65 s (146 frames): 6 of 6 frame pairs, 2 moments; r03_CT_uvuvwevwe 78-80 s (13 frames) + r07_T_logga 83-98 s (64 frames): 9 of 9 frame pairs, 3 moments; r03_T_logga 28-65 s (146 frames) + r07_CT_esco 2-38 s (145 frames): 21 of 24 frame pairs, 5 moments; r03_T_logga 28-65 s (146 frames) + r07_T_berty 58-64 s (27 frames): 8 of 8 frame pairs, 2 moments; r03_T_urugvay 94-110 s (65 frames) + r07_T_logga 83-98 s (64 frames): 23 of 23 frame pairs, 5 moments; r07_CT_esco 2-38 s (145 frames) + r07_T_urugvay 2-55 s (211 frames): 21 of 35 frame pairs, 5 moments; r07_T_berty 60-85 s (94 frames) + r07_T_logga 83-98 s (64 frames): 77 of 77 frame pairs, 11 moments; r07_T_berty 58-64 s (27 frames) + r07_T_logga 83-98 s (64 frames): 22 of 22 frame pairs, 3 moments; r07_T_logga 83-98 s (64 frames) + r07_T_urugvay 56-88 s (124 frames): 24 of 24 frame pairs, 9 moments
+  join 45 (5 piece pairs agree): r03_T_logga 28-65 s (146 frames) + r07_T_berty 89-97 s (32 frames): 75 of 75 frame pairs, 4 moments; r07_CT_esco 38-48 s (40 frames) + r07_T_berty 89-97 s (32 frames): 26 of 26 frame pairs, 2 moments; r07_CT_escq 22-27 s (21 frames) + r07_T_berty 89-97 s (32 frames): 28 of 28 frame pairs, 2 moments; r07_T_berty 89-97 s (32 frames) + r07_T_berty 58-64 s (27 frames): 40 of 40 frame pairs, 3 moments; r07_T_berty 89-97 s (32 frames) + r07_T_logga 83-98 s (64 frames): 120 of 120 frame pairs, 14 moments
+  join 46 (6 piece pairs agree): r03_CT_escq 19-36 s (65 frames) + r07_CT_escq 4-8 s (15 frames): 15 of 15 frame pairs, 4 moments; r03_CT_vovchik 19-88 s (276 frames) + r07_CT_escq 4-8 s (15 frames): 71 of 71 frame pairs, 12 moments; r07_CT_esco 2-38 s (145 frames) + r07_CT_escq 4-8 s (15 frames): 19 of 22 frame pairs, 4 moments; r07_CT_escq 12-17 s (22 frames) + r07_CT_escq 4-8 s (15 frames): 22 of 23 frame pairs, 2 moments; r07_CT_escq 4-8 s (15 frames) + r07_CT_uvuvwevwe 74-95 s (84 frames): 30 of 30 frame pairs, 8 moments; r07_CT_escq 4-8 s (15 frames) + r07_CT_vovchik 4-14 s (39 frames): 46 of 48 frame pairs, 5 moments
+  join 47 (strong alone): r03_T_berty 80-93 s (55 frames) + r03_T_devil110 90-98 s (31 frames): 202 of 202 frame pairs, 14 moments
+  join 48 (2 piece pairs agree): r03_T_berty 80-93 s (55 frames) + r03_T_logga 86-111 s (101 frames): 121 of 121 frame pairs, 12 moments; r03_T_devil110 90-98 s (31 frames) + r03_T_logga 86-111 s (101 frames): 112 of 115 frame pairs, 8 moments
+  join 49 (2 piece pairs agree): r03_CT_allganja 28-46 s (73 frames) + r03_CT_esco 66-94 s (108 frames): 159 of 159 frame pairs, 13 moments; r03_CT_allganja 28-46 s (73 frames) + r07_CT_uvuvwevwe 7-18 s (43 frames): 42 of 42 frame pairs, 3 moments
+  join 50 (6 piece pairs agree): r03_CT_allganja 28-46 s (73 frames) + r07_T_logga 83-98 s (64 frames): 44 of 44 frame pairs, 6 moments; r03_CT_uvuvwevwe 25-31 s (26 frames) + r07_T_berty 89-97 s (32 frames): 5 of 5 frame pairs, 3 moments; r03_CT_uvuvwevwe 25-31 s (26 frames) + r07_T_logga 83-98 s (64 frames): 53 of 53 frame pairs, 7 moments; r03_CT_vovchik 88-110 s (88 frames) + r07_CT_uvuvwevwe 7-18 s (43 frames): 86 of 86 frame pairs, 5 moments; r03_T_urugvay 94-110 s (65 frames) + r07_CT_uvuvwevwe 7-18 s (43 frames): 16 of 16 frame pairs, 2 moments; r07_CT_uvuvwevwe 7-18 s (43 frames) + r07_T_devil110 97-104 s (27 frames): 39 of 39 frame pairs, 2 moments
+  join 51 (7 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r07_T_berty 2-6 s (15 frames): 22 of 22 frame pairs, 3 moments; r03_T_devil110 21-29 s (31 frames) + r07_T_berty 2-6 s (15 frames): 5 of 5 frame pairs, 2 moments; r03_T_f0rz1k 19-30 s (45 frames) + r07_T_berty 2-6 s (15 frames): 22 of 22 frame pairs, 4 moments; r03_T_logga 28-65 s (146 frames) + r07_T_berty 2-6 s (15 frames): 28 of 28 frame pairs, 4 moments; r03_T_urugvay 19-24 s (20 frames) + r07_T_berty 2-6 s (15 frames): 47 of 47 frame pairs, 5 moments; r07_T_berty 2-6 s (15 frames) + r07_T_logga 2-30 s (105 frames): 36 of 36 frame pairs, 5 moments; r07_T_berty 2-6 s (15 frames) + r07_T_urugvay 2-55 s (211 frames): 40 of 40 frame pairs, 4 moments
+  join 52 (3 piece pairs agree): r03_T_urugvay 94-110 s (65 frames) + r07_CT_allganja 32-34 s (10 frames): 40 of 40 frame pairs, 5 moments; r07_CT_allganja 32-34 s (10 frames) + r07_T_devil110 97-104 s (27 frames): 38 of 38 frame pairs, 4 moments; r07_CT_allganja 32-34 s (10 frames) + r07_T_urugvay 56-88 s (124 frames): 111 of 111 frame pairs, 6 moments
+  join 53 (strong alone): r07_T_logga 100-110 s (42 frames) + r07_T_urugvay 90-94 s (15 frames): 183 of 185 frame pairs, 12 moments
+  join 54 (3 piece pairs agree): r03_CT_uvuvwevwe 31-38 s (30 frames) + r03_T_berty 80-93 s (55 frames): 58 of 58 frame pairs, 10 moments; r03_CT_uvuvwevwe 31-38 s (30 frames) + r03_T_devil110 90-98 s (31 frames): 78 of 78 frame pairs, 10 moments; r03_CT_uvuvwevwe 31-38 s (30 frames) + r03_T_logga 86-111 s (101 frames): 38 of 39 frame pairs, 9 moments
+  join 55 (7 piece pairs agree): r03_CT_allganja 28-46 s (73 frames) + r03_CT_esco 23-30 s (30 frames): 7 of 7 frame pairs, 2 moments; r03_CT_esco 66-94 s (108 frames) + r03_CT_esco 23-30 s (30 frames): 8 of 9 frame pairs, 3 moments; r03_CT_esco 19-23 s (17 frames) + r03_CT_esco 23-30 s (30 frames): 6 of 6 frame pairs, 2 moments; r03_CT_esco 23-30 s (30 frames) + r03_CT_vovchik 88-110 s (88 frames): 87 of 90 frame pairs, 9 moments; r03_CT_esco 23-30 s (30 frames) + r03_T_urugvay 94-110 s (65 frames): 7 of 7 frame pairs, 2 moments; r03_CT_esco 23-30 s (30 frames) + r07_CT_uvuvwevwe 7-18 s (43 frames): 39 of 39 frame pairs, 4 moments; r03_CT_esco 23-30 s (30 frames) + r07_T_devil110 97-104 s (27 frames): 15 of 15 frame pairs, 2 moments
+  join 56 (strong alone): r03_T_urugvay 24-48 s (93 frames) + r07_T_logga 30-39 s (40 frames): 158 of 159 frame pairs, 12 moments
+  join 57 (4 piece pairs agree): r03_T_logga 19-28 s (35 frames) + r07_T_berty 97-110 s (52 frames): 15 of 15 frame pairs, 2 moments; r07_T_berty 97-110 s (52 frames) + r07_T_devil110 2-9 s (29 frames): 16 of 16 frame pairs, 4 moments; r07_T_berty 97-110 s (52 frames) + r07_T_logga 41-53 s (48 frames): 64 of 64 frame pairs, 5 moments; r07_T_berty 97-110 s (52 frames) + r07_T_urugvay 102-110 s (28 frames): 61 of 61 frame pairs, 5 moments
+  join 58 (4 piece pairs agree): r03_CT_esco 19-23 s (17 frames) + r03_CT_uvuvwevwe 19-25 s (23 frames): 45 of 45 frame pairs, 4 moments; r03_CT_uvuvwevwe 19-25 s (23 frames) + r03_CT_vovchik 88-110 s (88 frames): 44 of 44 frame pairs, 6 moments; r03_CT_uvuvwevwe 19-25 s (23 frames) + r07_CT_allganja 2-8 s (23 frames): 41 of 41 frame pairs, 5 moments; r03_CT_uvuvwevwe 19-25 s (23 frames) + r07_CT_uvuvwevwe 50-74 s (98 frames): 18 of 18 frame pairs, 5 moments
+  join 59 (strong alone): r03_T_urugvay 72-78 s (27 frames) + r07_T_berty 51-57 s (27 frames): 147 of 147 frame pairs, 10 moments
+  join 60 (3 piece pairs agree): r03_T_logga 28-65 s (146 frames) + r03_T_urugvay 72-78 s (27 frames): 4 of 4 frame pairs, 2 moments; r03_T_urugvay 72-78 s (27 frames) + r07_T_urugvay 2-55 s (211 frames): 105 of 105 frame pairs, 6 moments; r07_T_berty 51-57 s (27 frames) + r07_T_urugvay 2-55 s (211 frames): 94 of 94 frame pairs, 10 moments
+  join 61 (5 piece pairs agree): r03_T_urugvay 72-78 s (27 frames) + r07_T_berty 10-34 s (99 frames): 9 of 9 frame pairs, 2 moments; r07_T_berty 89-97 s (32 frames) + r07_T_berty 29-50 s (86 frames): 52 of 52 frame pairs, 6 moments; r07_T_berty 10-34 s (99 frames) + r07_T_berty 51-57 s (27 frames): 45 of 45 frame pairs, 4 moments; r07_T_berty 29-50 s (86 frames) + r07_T_berty 51-57 s (27 frames): 34 of 34 frame pairs, 3 moments; r07_T_berty 29-50 s (86 frames) + r07_T_logga 83-98 s (64 frames): 20 of 20 frame pairs, 7 moments
+  join 62 (3 piece pairs agree): r03_T_urugvay 48-53 s (22 frames) + r03_T_urugvay 72-78 s (27 frames): 57 of 57 frame pairs, 7 moments; r03_T_urugvay 48-53 s (22 frames) + r07_T_berty 10-34 s (99 frames): 70 of 70 frame pairs, 5 moments; r03_T_urugvay 48-53 s (22 frames) + r07_T_berty 51-57 s (27 frames): 60 of 60 frame pairs, 3 moments
+  join 63 (4 piece pairs agree): r03_CT_uvuvwevwe 25-31 s (26 frames) + r07_CT_allganja 34-42 s (30 frames): 4 of 4 frame pairs, 2 moments; r03_CT_uvuvwevwe 19-25 s (23 frames) + r07_CT_allganja 34-42 s (30 frames): 50 of 50 frame pairs, 7 moments; r07_CT_allganja 34-42 s (30 frames) + r07_CT_allganja 2-8 s (23 frames): 76 of 76 frame pairs, 8 moments; r07_CT_allganja 34-42 s (30 frames) + r07_T_logga 83-98 s (64 frames): 14 of 16 frame pairs, 4 moments
+  join 64 (7 piece pairs agree): r03_CT_uvuvwevwe 25-31 s (26 frames) + r07_T_berty 85-89 s (15 frames): 18 of 18 frame pairs, 4 moments; r03_T_urugvay 94-110 s (65 frames) + r07_T_berty 85-89 s (15 frames): 7 of 7 frame pairs, 4 moments; r07_CT_allganja 34-42 s (30 frames) + r07_T_berty 85-89 s (15 frames): 6 of 6 frame pairs, 2 moments; r07_CT_escq 33-44 s (42 frames) + r07_T_berty 85-89 s (15 frames): 12 of 12 frame pairs, 2 moments; r07_T_berty 60-85 s (94 frames) + r07_T_berty 85-89 s (15 frames): 17 of 17 frame pairs, 4 moments; r07_T_berty 85-89 s (15 frames) + r07_T_logga 83-98 s (64 frames): 31 of 31 frame pairs, 4 moments; r07_T_berty 85-89 s (15 frames) + r07_T_urugvay 56-88 s (124 frames): 54 of 54 frame pairs, 13 moments
+  join 65 (2 piece pairs agree): r03_T_urugvay 24-48 s (93 frames) + r07_T_berty 6-10 s (13 frames): 35 of 38 frame pairs, 4 moments; r07_T_berty 6-10 s (13 frames) + r07_T_logga 30-39 s (40 frames): 105 of 105 frame pairs, 8 moments
+  join 66 (2 piece pairs agree): r03_T_logga 19-28 s (35 frames) + r07_CT_uvuvwevwe 104-110 s (21 frames): 87 of 87 frame pairs, 7 moments; r07_CT_uvuvwevwe 104-110 s (21 frames) + r07_T_f0rz1k 2-46 s (174 frames): 44 of 46 frame pairs, 11 moments
+  join 67 (2 piece pairs agree): r03_CT_esco 32-66 s (140 frames) + r03_T_devil110 98-111 s (50 frames): 86 of 86 frame pairs, 11 moments; r03_T_devil110 98-111 s (50 frames) + r07_CT_uvuvwevwe 18-48 s (117 frames): 42 of 42 frame pairs, 7 moments
+  join 68 (5 piece pairs agree): r03_CT_allganja 28-46 s (73 frames) + r03_T_devil110 98-111 s (50 frames): 49 of 49 frame pairs, 5 moments; r03_CT_esco 66-94 s (108 frames) + r03_T_devil110 98-111 s (50 frames): 48 of 60 frame pairs, 13 moments; r03_CT_esco 23-30 s (30 frames) + r07_CT_uvuvwevwe 18-48 s (117 frames): 16 of 16 frame pairs, 4 moments; r03_T_devil110 98-111 s (50 frames) + r07_CT_uvuvwevwe 7-18 s (43 frames): 19 of 19 frame pairs, 2 moments; r07_CT_uvuvwevwe 18-48 s (117 frames) + r07_CT_uvuvwevwe 7-18 s (43 frames): 96 of 97 frame pairs, 11 moments
+  join 69 (3 piece pairs agree): r03_CT_uvuvwevwe 56-59 s (12 frames) + r03_T_urugvay 94-110 s (65 frames): 74 of 77 frame pairs, 6 moments; r03_CT_uvuvwevwe 56-59 s (12 frames) + r07_CT_allganja 34-42 s (30 frames): 43 of 43 frame pairs, 5 moments; r03_CT_uvuvwevwe 56-59 s (12 frames) + r07_T_logga 83-98 s (64 frames): 7 of 7 frame pairs, 3 moments
+  join 70 (6 piece pairs agree): r03_CT_escq 19-36 s (65 frames) + r07_T_f0rz1k 46-51 s (24 frames): 35 of 35 frame pairs, 4 moments; r03_CT_vovchik 19-88 s (276 frames) + r07_T_f0rz1k 46-51 s (24 frames): 15 of 16 frame pairs, 6 moments; r07_CT_esco 2-38 s (145 frames) + r07_T_f0rz1k 46-51 s (24 frames): 4 of 4 frame pairs, 2 moments; r07_CT_escq 12-17 s (22 frames) + r07_T_f0rz1k 46-51 s (24 frames): 25 of 25 frame pairs, 3 moments; r07_CT_uvuvwevwe 74-95 s (84 frames) + r07_T_f0rz1k 46-51 s (24 frames): 40 of 41 frame pairs, 9 moments; r07_CT_vovchik 4-14 s (39 frames) + r07_T_f0rz1k 46-51 s (24 frames): 4 of 4 frame pairs, 4 moments
+  join 71 (strong alone): r03_T_urugvay 58-65 s (28 frames) + r03_T_urugvay 65-72 s (28 frames): 120 of 120 frame pairs, 12 moments
+  join 72 (strong alone): r07_T_devil110 80-84 s (13 frames) + r07_T_devil110 80-84 s (16 frames): 115 of 115 frame pairs, 9 moments
+  join 73 (3 piece pairs agree): r03_T_urugvay 24-48 s (93 frames) + r03_T_urugvay 65-72 s (28 frames): 19 of 19 frame pairs, 4 moments; r03_T_urugvay 58-65 s (28 frames) + r07_T_berty 29-50 s (86 frames): 56 of 56 frame pairs, 5 moments; r03_T_urugvay 65-72 s (28 frames) + r07_T_berty 29-50 s (86 frames): 38 of 38 frame pairs, 5 moments
+  join 74 (2 piece pairs agree): r03_T_logga 19-28 s (35 frames) + r07_T_logga 53-83 s (114 frames): 19 of 19 frame pairs, 2 moments; r07_T_f0rz1k 2-46 s (174 frames) + r07_T_logga 53-83 s (114 frames): 93 of 102 frame pairs, 9 moments
+  join 75 (8 piece pairs agree): r03_CT_vovchik 19-88 s (276 frames) + r07_T_devil110 42-80 s (155 frames): 12 of 15 frame pairs, 2 moments; r03_T_urugvay 86-94 s (37 frames) + r07_T_f0rz1k 2-46 s (174 frames): 16 of 16 frame pairs, 3 moments; r07_CT_escq 22-27 s (21 frames) + r07_T_f0rz1k 2-46 s (174 frames): 31 of 31 frame pairs, 2 moments; r07_CT_uvuvwevwe 74-95 s (84 frames) + r07_T_devil110 42-80 s (155 frames): 23 of 34 frame pairs, 5 moments; r07_CT_uvuvwevwe 74-95 s (84 frames) + r07_T_logga 53-83 s (114 frames): 9 of 9 frame pairs, 3 moments; r07_T_berty 97-110 s (52 frames) + r07_T_urugvay 2-55 s (211 frames): 21 of 22 frame pairs, 4 moments; r07_T_f0rz1k 46-51 s (24 frames) + r07_T_logga 53-83 s (114 frames): 15 of 15 frame pairs, 3 moments; r07_T_logga 53-83 s (114 frames) + r07_T_logga 83-98 s (64 frames): 9 of 9 frame pairs, 4 moments
+  join 76 (14 piece pairs agree): r03_CT_escq 19-36 s (65 frames) + r07_T_devil110 80-84 s (13 frames): 5 of 5 frame pairs, 2 moments; r03_CT_escq 19-36 s (65 frames) + r07_T_devil110 80-84 s (16 frames): 5 of 5 frame pairs, 2 moments; r03_CT_vovchik 19-88 s (276 frames) + r07_T_devil110 80-84 s (13 frames): 6 of 6 frame pairs, 2 moments; r03_CT_vovchik 19-88 s (276 frames) + r07_T_devil110 80-84 s (16 frames): 6 of 6 frame pairs, 2 moments; r07_CT_esco 2-38 s (145 frames) + r07_T_devil110 80-84 s (13 frames): 8 of 8 frame pairs, 2 moments; r07_CT_esco 2-38 s (145 frames) + r07_T_devil110 80-84 s (16 frames): 8 of 8 frame pairs, 2 moments; r07_CT_uvuvwevwe 74-95 s (84 frames) + r07_T_devil110 80-84 s (13 frames): 3 of 3 frame pairs, 3 moments; r07_CT_uvuvwevwe 74-95 s (84 frames) + r07_T_devil110 80-84 s (16 frames): 3 of 3 frame pairs, 3 moments; r07_T_berty 60-85 s (94 frames) + r07_T_devil110 80-84 s (16 frames): 7 of 7 frame pairs, 2 moments; r07_T_berty 58-64 s (27 frames) + r07_T_devil110 80-84 s (16 frames): 7 of 7 frame pairs, 2 moments; r07_T_devil110 80-84 s (13 frames) + r07_T_logga 53-83 s (114 frames): 50 of 50 frame pairs, 3 moments; r07_T_devil110 80-84 s (13 frames) + r07_T_logga 83-98 s (64 frames): 13 of 13 frame pairs, 2 moments; r07_T_devil110 80-84 s (16 frames) + r07_T_logga 53-83 s (114 frames): 50 of 50 frame pairs, 3 moments; r07_T_devil110 80-84 s (16 frames) + r07_T_logga 83-98 s (64 frames): 25 of 25 frame pairs, 3 moments
+  join 77 (strong alone): r03_T_devil110 98-111 s (50 frames) + r03_T_logga 86-111 s (101 frames): 100 of 123 frame pairs, 9 moments
+  join 78 (3 piece pairs agree): r03_T_urugvay 24-48 s (93 frames) + r03_T_urugvay 53-57 s (15 frames): 15 of 15 frame pairs, 2 moments; r03_T_urugvay 53-57 s (15 frames) + r03_T_urugvay 65-72 s (28 frames): 17 of 17 frame pairs, 2 moments; r03_T_urugvay 53-57 s (15 frames) + r07_T_berty 29-50 s (86 frames): 67 of 67 frame pairs, 5 moments
+  join 79 (2 piece pairs agree): r03_CT_allganja 19-24 s (20 frames) + r03_CT_esco 19-23 s (17 frames): 11 of 11 frame pairs, 2 moments; r03_CT_allganja 19-24 s (20 frames) + r03_CT_uvuvwevwe 19-25 s (23 frames): 86 of 86 frame pairs, 6 moments
+  join 80 (3 piece pairs agree): r03_CT_allganja 19-24 s (20 frames) + r07_CT_uvuvwevwe 2-7 s (19 frames): 70 of 70 frame pairs, 7 moments; r03_CT_uvuvwevwe 19-25 s (23 frames) + r07_CT_uvuvwevwe 2-7 s (19 frames): 21 of 21 frame pairs, 5 moments; r07_CT_uvuvwevwe 50-74 s (98 frames) + r07_CT_uvuvwevwe 2-7 s (19 frames): 12 of 12 frame pairs, 4 moments
+  join 81 (3 piece pairs agree): r03_CT_escq 30-48 s (69 frames) + r07_CT_uvuvwevwe 95-98 s (11 frames): 45 of 45 frame pairs, 8 moments; r03_CT_escq 19-36 s (65 frames) + r07_CT_uvuvwevwe 95-98 s (11 frames): 15 of 15 frame pairs, 4 moments; r07_CT_uvuvwevwe 74-95 s (84 frames) + r07_CT_uvuvwevwe 95-98 s (11 frames): 8 of 8 frame pairs, 4 moments
+  join 82 (strong alone): r03_T_logga 28-65 s (146 frames) + r07_CT_uvuvwevwe 99-103 s (15 frames): 64 of 64 frame pairs, 4 moments
+  join 83 (strong alone): r03_T_devil110 70-81 s (44 frames) + r03_T_logga 67-80 s (48 frames): 60 of 60 frame pairs, 5 moments
+  join 84 (strong alone): r07_T_devil110 42-80 s (155 frames) + r07_T_devil110 34-40 s (25 frames): 58 of 60 frame pairs, 7 moments
+  join 85 (2 piece pairs agree): r03_CT_vovchik 88-110 s (88 frames) + r07_T_f0rz1k 51-57 s (23 frames): 40 of 44 frame pairs, 4 moments; r07_CT_esco 2-38 s (145 frames) + r07_T_f0rz1k 51-57 s (23 frames): 5 of 5 frame pairs, 2 moments
+  join 86 (2 piece pairs agree): r03_T_urugvay 72-78 s (27 frames) + r03_T_urugvay 79-83 s (19 frames): 37 of 37 frame pairs, 4 moments; r03_T_urugvay 79-83 s (19 frames) + r07_T_berty 51-57 s (27 frames): 5 of 5 frame pairs, 2 moments
+  join 87 (strong alone): r07_T_devil110 10-22 s (47 frames) + r07_T_devil110 24-33 s (38 frames): 38 of 62 frame pairs, 8 moments
+  join 88 (strong alone): r07_T_devil110 42-80 s (155 frames) + r07_T_devil110 24-33 s (38 frames): 24 of 25 frame pairs, 4 moments
+  not joined r03_CT_vovchik 88-110 s (88 frames) + r07_T_devil110 106-110 s (17 frames): 19 of 19 frame pairs, 2 moments, no second piece pair agrees
+  check against the ground truth (not used by the merge; wrong = turned > 10 deg or shifted > 0.5 of the piece's size, each piece aligned alone, so a piece that is itself wrong, see piece_*_own_ate in merge_seqsift_all_edges.csv, blurs this): of 327 usable piece pairs 50 are wrong; joins made 88, wrong 13; witnesses 202, wrong 14
+== merge_seqsift_r03: 10 clips, 2607 frames, 8 models
+  main model: 8 of 10 players merged (at least 10 frames each), 951 of 2607 frames registered (36 %; clean frames 45 %, other frames 21 %), ATE 749.6 units = 19.04 m, 166129 points
+    r03_CT_allganja: 93 of 106 frames, 19.2-45.5 s, ATE 741.4 units (15.09 % of 4913), median 611.8, alone 331.2, rotation 174.4 deg
+    r03_CT_esco: 293 of 298 frames, 19.2-93.5 s, ATE 822.1 units (9.99 % of 8228), median 581.9, alone 596.3, rotation 174.4 deg
+    r03_CT_escq: not in the main model (148 frames)
+    r03_CT_uvuvwevwe: 175 of 246 frames, 19.2-80.5 s, ATE 828.3 units (9.92 % of 8350), median 713.3, alone 382.5, rotation 177.8 deg
+    r03_CT_vovchik: 88 of 363 frames, 88.0-109.8 s, ATE 560.2 units (19.29 % of 2904), median 484.8, alone 27.8, rotation 177.8 deg
+    r03_T_berty: 55 of 297 frames, 79.8-93.2 s, ATE 378.8 units (44.98 % of 842), median 402.3, alone 1.4, rotation 174.4 deg
+    r03_T_devil110: 81 of 368 frames, 90.2-111.0 s, ATE 658.8 units (24.68 % of 2670), median 384.5, alone 3.6, rotation 174.3 deg
+    r03_T_f0rz1k: not in the main model (45 frames)
+    r03_T_logga: 101 of 368 frames, 86.0-111.0 s, ATE 805.4 units (26.63 % of 3024), median 926.7, alone 136.7, rotation 174.0 deg
+    r03_T_urugvay: 65 of 368 frames, 94.5-110.5 s, ATE 668.2 units (42.43 % of 1575), median 645.4, alone 1.4, rotation 177.8 deg
+  other model: 748 frames, players r03_T_berty 233, r03_T_devil110 256, r03_T_f0rz1k 45, r03_T_logga 194, r03_T_urugvay 20, ATE 5.2
+  other model: 427 frames, players r03_CT_escq 114, r03_CT_vovchik 276, r03_T_urugvay 37, ATE 5.6
+  other model: 163 frames, players r03_T_urugvay 163, ATE 18.1
+  other model: 68 frames, players r03_T_urugvay 68, ATE 1.6
+  other model: 35 frames, players r03_T_logga 35, ATE 3.1
+  ... and 2 smaller models
+  join 1 (strong alone): r03_T_berty 19-77 s (233 frames) + r03_T_devil110 30-69 s (150 frames): 1701 of 1701 frame pairs, 126 moments
+  join 2 (2 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_logga 28-65 s (146 frames): 541 of 542 frame pairs, 62 moments; r03_T_devil110 30-69 s (150 frames) + r03_T_logga 28-65 s (146 frames): 609 of 609 frame pairs, 62 moments
+  join 3 (strong alone): r03_CT_escq 19-36 s (65 frames) + r03_CT_vovchik 19-88 s (276 frames): 1084 of 1084 frame pairs, 53 moments
+  join 4 (3 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_f0rz1k 19-30 s (45 frames): 142 of 142 frame pairs, 12 moments; r03_T_devil110 30-69 s (150 frames) + r03_T_f0rz1k 19-30 s (45 frames): 147 of 147 frame pairs, 13 moments; r03_T_f0rz1k 19-30 s (45 frames) + r03_T_logga 28-65 s (146 frames): 131 of 147 frame pairs, 16 moments
+  join 5 (strong alone): r03_CT_escq 30-48 s (69 frames) + r03_CT_escq 19-36 s (65 frames): 353 of 354 frame pairs, 40 moments
+  join 6 (strong alone): r03_CT_allganja 28-46 s (73 frames) + r03_CT_uvuvwevwe 25-31 s (26 frames): 331 of 331 frame pairs, 14 moments
+  join 7 (3 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_logga 67-80 s (48 frames): 142 of 142 frame pairs, 20 moments; r03_T_devil110 30-69 s (150 frames) + r03_T_logga 67-80 s (48 frames): 69 of 69 frame pairs, 7 moments; r03_T_logga 28-65 s (146 frames) + r03_T_logga 67-80 s (48 frames): 29 of 29 frame pairs, 8 moments
+  join 8 (3 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_devil110 82-90 s (31 frames): 20 of 20 frame pairs, 12 moments; r03_T_devil110 30-69 s (150 frames) + r03_T_devil110 82-90 s (31 frames): 34 of 34 frame pairs, 7 moments; r03_T_devil110 82-90 s (31 frames) + r03_T_logga 67-80 s (48 frames): 193 of 193 frame pairs, 15 moments
+  join 9 (strong alone): r03_T_berty 80-93 s (55 frames) + r03_T_devil110 90-98 s (31 frames): 202 of 202 frame pairs, 14 moments
+  join 10 (2 piece pairs agree): r03_T_berty 80-93 s (55 frames) + r03_T_logga 86-111 s (101 frames): 121 of 121 frame pairs, 12 moments; r03_T_devil110 90-98 s (31 frames) + r03_T_logga 86-111 s (101 frames): 112 of 115 frame pairs, 8 moments
+  join 11 (3 piece pairs agree): r03_CT_uvuvwevwe 31-38 s (30 frames) + r03_T_berty 80-93 s (55 frames): 58 of 58 frame pairs, 10 moments; r03_CT_uvuvwevwe 31-38 s (30 frames) + r03_T_devil110 90-98 s (31 frames): 78 of 78 frame pairs, 10 moments; r03_CT_uvuvwevwe 31-38 s (30 frames) + r03_T_logga 86-111 s (101 frames): 38 of 39 frame pairs, 9 moments
+  join 12 (strong alone): r03_CT_esco 19-23 s (17 frames) + r03_CT_vovchik 88-110 s (88 frames): 161 of 161 frame pairs, 8 moments
+  join 13 (strong alone): r03_CT_allganja 28-46 s (73 frames) + r03_CT_esco 66-94 s (108 frames): 159 of 159 frame pairs, 13 moments
+  join 14 (3 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_devil110 21-29 s (31 frames): 43 of 43 frame pairs, 3 moments; r03_T_devil110 21-29 s (31 frames) + r03_T_f0rz1k 19-30 s (45 frames): 82 of 82 frame pairs, 6 moments; r03_T_devil110 21-29 s (31 frames) + r03_T_logga 28-65 s (146 frames): 29 of 31 frame pairs, 4 moments
+  join 15 (3 piece pairs agree): r03_T_berty 19-77 s (233 frames) + r03_T_urugvay 19-24 s (20 frames): 34 of 34 frame pairs, 4 moments; r03_T_f0rz1k 19-30 s (45 frames) + r03_T_urugvay 19-24 s (20 frames): 56 of 56 frame pairs, 5 moments; r03_T_logga 28-65 s (146 frames) + r03_T_urugvay 19-24 s (20 frames): 61 of 61 frame pairs, 5 moments
+  join 16 (strong alone): r03_T_urugvay 58-65 s (28 frames) + r03_T_urugvay 65-72 s (28 frames): 120 of 120 frame pairs, 12 moments
+  join 17 (2 piece pairs agree): r03_CT_esco 19-23 s (17 frames) + r03_T_urugvay 94-110 s (65 frames): 23 of 23 frame pairs, 3 moments; r03_CT_vovchik 88-110 s (88 frames) + r03_T_urugvay 94-110 s (65 frames): 92 of 92 frame pairs, 4 moments
+  join 18 (strong alone): r03_CT_uvuvwevwe 78-80 s (13 frames) + r03_T_urugvay 94-110 s (65 frames): 102 of 102 frame pairs, 5 moments
+  join 19 (3 piece pairs agree): r03_CT_esco 19-23 s (17 frames) + r03_CT_esco 23-30 s (30 frames): 6 of 6 frame pairs, 2 moments; r03_CT_esco 23-30 s (30 frames) + r03_CT_vovchik 88-110 s (88 frames): 87 of 90 frame pairs, 9 moments; r03_CT_esco 23-30 s (30 frames) + r03_T_urugvay 94-110 s (65 frames): 7 of 7 frame pairs, 2 moments
+  join 20 (strong alone): r03_T_devil110 98-111 s (50 frames) + r03_T_logga 86-111 s (101 frames): 100 of 123 frame pairs, 9 moments
+  join 21 (2 piece pairs agree): r03_CT_allganja 28-46 s (73 frames) + r03_T_devil110 98-111 s (50 frames): 49 of 49 frame pairs, 5 moments; r03_CT_esco 66-94 s (108 frames) + r03_T_devil110 98-111 s (50 frames): 48 of 60 frame pairs, 13 moments
+  join 22 (2 piece pairs agree): r03_CT_esco 19-23 s (17 frames) + r03_CT_uvuvwevwe 19-25 s (23 frames): 45 of 45 frame pairs, 4 moments; r03_CT_uvuvwevwe 19-25 s (23 frames) + r03_CT_vovchik 88-110 s (88 frames): 44 of 44 frame pairs, 6 moments
+  join 23 (2 piece pairs agree): r03_CT_allganja 19-24 s (20 frames) + r03_CT_esco 19-23 s (17 frames): 11 of 11 frame pairs, 2 moments; r03_CT_allganja 19-24 s (20 frames) + r03_CT_uvuvwevwe 19-25 s (23 frames): 86 of 86 frame pairs, 6 moments
+  join 24 (strong alone): r03_CT_esco 32-66 s (140 frames) + r03_T_devil110 98-111 s (50 frames): 86 of 86 frame pairs, 11 moments
+  join 25 (strong alone): r03_CT_uvuvwevwe 56-59 s (12 frames) + r03_T_urugvay 94-110 s (65 frames): 74 of 77 frame pairs, 6 moments
+  join 26 (strong alone): r03_CT_escq 19-36 s (65 frames) + r03_T_urugvay 86-94 s (37 frames): 64 of 64 frame pairs, 6 moments
+  join 27 (strong alone): r03_CT_uvuvwevwe 60-78 s (73 frames) + r03_T_urugvay 94-110 s (65 frames): 64 of 64 frame pairs, 13 moments
+  join 28 (strong alone): r03_T_devil110 70-81 s (44 frames) + r03_T_logga 67-80 s (48 frames): 60 of 60 frame pairs, 5 moments
+  join 29 (strong alone): r03_T_urugvay 48-53 s (22 frames) + r03_T_urugvay 72-78 s (27 frames): 57 of 57 frame pairs, 7 moments
+  join 30 (strong alone): r03_T_urugvay 72-78 s (27 frames) + r03_T_urugvay 79-83 s (19 frames): 37 of 37 frame pairs, 4 moments
+  join 31 (strong alone): r03_CT_esco 23-30 s (30 frames) + r03_T_devil110 98-111 s (50 frames): 36 of 38 frame pairs, 5 moments
+  join 32 (strong alone): r03_T_urugvay 24-48 s (93 frames) + r03_T_urugvay 58-65 s (28 frames): 20 of 20 frame pairs, 4 moments
+  join 33 (2 piece pairs agree): r03_T_urugvay 24-48 s (93 frames) + r03_T_urugvay 53-57 s (15 frames): 15 of 15 frame pairs, 2 moments; r03_T_urugvay 53-57 s (15 frames) + r03_T_urugvay 65-72 s (28 frames): 17 of 17 frame pairs, 2 moments
+  not joined r03_CT_escq 49-56 s (30 frames) + r03_T_urugvay 72-78 s (27 frames): 19 of 19 frame pairs, 2 moments, no second piece pair agrees
+  not joined r03_T_logga 28-65 s (146 frames) + r03_T_urugvay 53-57 s (15 frames): 9 of 9 frame pairs, 2 moments, no second piece pair agrees
+  not joined r03_CT_escq 49-56 s (30 frames) + r03_T_logga 28-65 s (146 frames): 6 of 6 frame pairs, 2 moments, no second piece pair agrees
+  not joined r03_CT_escq 49-56 s (30 frames) + r03_T_urugvay 86-94 s (37 frames): 6 of 7 frame pairs, 3 moments, no second piece pair agrees
+  not joined r03_CT_uvuvwevwe 60-78 s (73 frames) + r03_T_urugvay 86-94 s (37 frames): 4 of 4 frame pairs, 2 moments, no second piece pair agrees
+  not joined r03_CT_vovchik 88-110 s (88 frames) + r03_T_logga 19-28 s (35 frames): 4 of 4 frame pairs, 2 moments, no second piece pair agrees
+  not joined r03_T_logga 28-65 s (146 frames) + r03_T_urugvay 72-78 s (27 frames): 4 of 4 frame pairs, 2 moments, no second piece pair agrees
+  check against the ground truth (not used by the merge; wrong = turned > 10 deg or shifted > 0.5 of the piece's size, each piece aligned alone, so a piece that is itself wrong, see piece_*_own_ate in merge_seqsift_r03_edges.csv, blurs this): of 66 usable piece pairs 13 are wrong; joins made 33, wrong 5; witnesses 21, wrong 2
+== merge_seqsift_r07: 10 clips, 2901 frames, 12 models
+  main model: 10 of 10 players merged (at least 10 frames each), 2269 of 2901 frames registered (78 %; clean frames 80 %, other frames 72 %), ATE 886.9 units = 22.53 m, 370264 points
+    r07_CT_allganja: 63 of 76 frames, 2.2-41.8 s, ATE 458.1 units (14.44 % of 3172), median 422.0, alone 10.3, rotation 11.2 deg
+    r07_CT_esco: 184 of 185 frames, 2.2-48.2 s, ATE 343.1 units (5.86 % of 5857), median 241.6, alone 38.4, rotation 10.7 deg
+    r07_CT_escq: 100 of 132 frames, 4.2-43.5 s, ATE 501.7 units (7.57 % of 6629), median 424.1, alone 78.1, rotation 10.6 deg
+    r07_CT_uvuvwevwe: 202 of 430 frames, 50.2-109.5 s, ATE 763.1 units (9.63 % of 7927), median 595.9, alone 567.8, rotation 10.9 deg
+    r07_CT_vovchik: 39 of 143 frames, 4.0-13.5 s, ATE 595.1 units (31.67 % of 1879), median 576.6, alone 2.1, rotation 10.7 deg
+    r07_T_berty: 405 of 423 frames, 2.2-109.8 s, ATE 924.5 units (6.31 % of 14644), median 327.3, alone 733.4, rotation 10.8 deg
+    r07_T_devil110: 387 of 431 frames, 2.2-103.5 s, ATE 803.5 units (6.20 % of 12964), median 517.6, alone 715.0, rotation 10.0 deg
+    r07_T_f0rz1k: 197 of 219 frames, 2.2-51.2 s, ATE 1334.3 units (29.12 % of 4582), median 1340.7, alone 454.5, rotation 171.5 deg
+    r07_T_logga: 329 of 431 frames, 2.2-98.5 s, ATE 1028.3 units (6.83 % of 15048), median 445.2, alone 990.7, rotation 10.7 deg
+    r07_T_urugvay: 363 of 431 frames, 2.2-109.8 s, ATE 907.1 units (6.22 % of 14578), median 347.5, alone 844.6, rotation 10.8 deg
+  other model: 57 frames, players r07_T_logga 42, r07_T_urugvay 15, ATE 2.0
+  other model: 53 frames, players r07_T_berty 13, r07_T_logga 40, ATE 59.0
+  other model: 159 frames, players r07_CT_uvuvwevwe 159, ATE 3.3
+  other model: 94 frames, players r07_CT_vovchik 94, ATE 0.9
+  other model: 23 frames, players r07_T_f0rz1k 23, ATE 2.6
+  ... and 6 smaller models
+  join 1 (strong alone): r07_T_logga 2-30 s (105 frames) + r07_T_urugvay 2-55 s (211 frames): 1294 of 1303 frame pairs, 80 moments
+  join 2 (strong alone): r07_T_devil110 42-80 s (155 frames) + r07_T_logga 53-83 s (114 frames): 854 of 917 frame pairs, 72 moments
+  join 3 (strong alone): r07_CT_allganja 2-8 s (23 frames) + r07_CT_uvuvwevwe 50-74 s (98 frames): 370 of 370 frame pairs, 13 moments
+  join 4 (strong alone): r07_CT_esco 2-38 s (145 frames) + r07_CT_escq 12-17 s (22 frames): 308 of 351 frame pairs, 19 moments
+  join 5 (strong alone): r07_T_berty 60-85 s (94 frames) + r07_T_urugvay 56-88 s (124 frames): 303 of 303 frame pairs, 25 moments
+  join 6 (strong alone): r07_T_f0rz1k 2-46 s (174 frames) + r07_T_logga 41-53 s (48 frames): 283 of 331 frame pairs, 20 moments
+  join 7 (2 piece pairs agree): r07_T_berty 60-85 s (94 frames) + r07_T_devil110 97-104 s (27 frames): 76 of 76 frame pairs, 13 moments; r07_T_devil110 97-104 s (27 frames) + r07_T_urugvay 56-88 s (124 frames): 140 of 140 frame pairs, 10 moments
+  join 8 (strong alone): r07_CT_esco 38-48 s (40 frames) + r07_CT_escq 22-27 s (21 frames): 210 of 210 frame pairs, 10 moments
+  join 9 (2 piece pairs agree): r07_CT_esco 38-48 s (40 frames) + r07_T_devil110 84-97 s (50 frames): 152 of 152 frame pairs, 21 moments; r07_CT_escq 22-27 s (21 frames) + r07_T_devil110 84-97 s (50 frames): 120 of 120 frame pairs, 7 moments
+  join 10 (2 piece pairs agree): r07_CT_escq 33-44 s (42 frames) + r07_T_berty 60-85 s (94 frames): 27 of 27 frame pairs, 6 moments; r07_CT_escq 33-44 s (42 frames) + r07_T_urugvay 56-88 s (124 frames): 177 of 177 frame pairs, 10 moments
+  join 11 (strong alone): r07_T_logga 100-110 s (42 frames) + r07_T_urugvay 90-94 s (15 frames): 183 of 185 frame pairs, 12 moments
+  join 12 (2 piece pairs agree): r07_T_devil110 2-9 s (29 frames) + r07_T_f0rz1k 2-46 s (174 frames): 97 of 97 frame pairs, 9 moments; r07_T_devil110 2-9 s (29 frames) + r07_T_logga 41-53 s (48 frames): 59 of 59 frame pairs, 6 moments
+  join 13 (2 piece pairs agree): r07_CT_uvuvwevwe 104-110 s (21 frames) + r07_T_f0rz1k 2-46 s (174 frames): 44 of 46 frame pairs, 11 moments; r07_CT_uvuvwevwe 104-110 s (21 frames) + r07_T_logga 41-53 s (48 frames): 109 of 110 frame pairs, 7 moments
+  join 14 (strong alone): r07_T_berty 60-85 s (94 frames) + r07_T_berty 58-64 s (27 frames): 150 of 239 frame pairs, 10 moments
+  join 15 (2 piece pairs agree): r07_CT_allganja 32-34 s (10 frames) + r07_T_devil110 97-104 s (27 frames): 38 of 38 frame pairs, 4 moments; r07_CT_allganja 32-34 s (10 frames) + r07_T_urugvay 56-88 s (124 frames): 111 of 111 frame pairs, 6 moments
+  join 16 (strong alone): r07_CT_uvuvwevwe 74-95 s (84 frames) + r07_CT_vovchik 4-14 s (39 frames): 137 of 137 frame pairs, 12 moments
+  join 17 (3 piece pairs agree): r07_CT_esco 2-38 s (145 frames) + r07_CT_uvuvwevwe 74-95 s (84 frames): 115 of 115 frame pairs, 10 moments; r07_CT_esco 2-38 s (145 frames) + r07_CT_vovchik 4-14 s (39 frames): 22 of 22 frame pairs, 4 moments; r07_CT_escq 12-17 s (22 frames) + r07_CT_uvuvwevwe 74-95 s (84 frames): 14 of 14 frame pairs, 3 moments
+  join 18 (2 piece pairs agree): r07_CT_esco 2-38 s (145 frames) + r07_CT_escq 33-44 s (42 frames): 68 of 68 frame pairs, 6 moments; r07_CT_escq 33-44 s (42 frames) + r07_CT_uvuvwevwe 74-95 s (84 frames): 81 of 81 frame pairs, 8 moments
+  join 19 (3 piece pairs agree): r07_CT_esco 2-38 s (145 frames) + r07_CT_uvuvwevwe 50-74 s (98 frames): 28 of 28 frame pairs, 4 moments; r07_CT_escq 33-44 s (42 frames) + r07_CT_uvuvwevwe 50-74 s (98 frames): 117 of 117 frame pairs, 7 moments; r07_CT_uvuvwevwe 50-74 s (98 frames) + r07_CT_uvuvwevwe 74-95 s (84 frames): 77 of 77 frame pairs, 10 moments
+  join 20 (8 piece pairs agree): r07_CT_esco 38-48 s (40 frames) + r07_CT_esco 2-38 s (145 frames): 19 of 21 frame pairs, 5 moments; r07_CT_esco 38-48 s (40 frames) + r07_T_urugvay 56-88 s (124 frames): 47 of 47 frame pairs, 5 moments; r07_CT_esco 2-38 s (145 frames) + r07_CT_escq 22-27 s (21 frames): 6 of 6 frame pairs, 2 moments; r07_CT_escq 22-27 s (21 frames) + r07_CT_escq 12-17 s (22 frames): 36 of 36 frame pairs, 3 moments; r07_CT_escq 22-27 s (21 frames) + r07_T_berty 60-85 s (94 frames): 7 of 7 frame pairs, 2 moments; r07_CT_escq 22-27 s (21 frames) + r07_T_urugvay 56-88 s (124 frames): 30 of 30 frame pairs, 6 moments; r07_CT_escq 12-17 s (22 frames) + r07_T_devil110 84-97 s (50 frames): 8 of 8 frame pairs, 3 moments; r07_T_devil110 84-97 s (50 frames) + r07_T_urugvay 56-88 s (124 frames): 24 of 24 frame pairs, 5 moments
+  join 21 (strong alone): r07_T_logga 41-53 s (48 frames) + r07_T_urugvay 102-110 s (28 frames): 137 of 137 frame pairs, 9 moments
+  join 22 (2 piece pairs agree): r07_T_berty 97-110 s (52 frames) + r07_T_logga 41-53 s (48 frames): 64 of 64 frame pairs, 5 moments; r07_T_berty 97-110 s (52 frames) + r07_T_urugvay 102-110 s (28 frames): 61 of 61 frame pairs, 5 moments
+  join 23 (strong alone): r07_T_berty 89-97 s (32 frames) + r07_T_logga 83-98 s (64 frames): 120 of 120 frame pairs, 14 moments
+  join 24 (4 piece pairs agree): r07_CT_esco 38-48 s (40 frames) + r07_T_berty 89-97 s (32 frames): 26 of 26 frame pairs, 2 moments; r07_CT_escq 22-27 s (21 frames) + r07_T_berty 89-97 s (32 frames): 28 of 28 frame pairs, 2 moments; r07_T_berty 60-85 s (94 frames) + r07_T_logga 83-98 s (64 frames): 77 of 77 frame pairs, 11 moments; r07_T_logga 83-98 s (64 frames) + r07_T_urugvay 56-88 s (124 frames): 24 of 24 frame pairs, 9 moments
+  join 25 (4 piece pairs agree): r07_CT_esco 2-38 s (145 frames) + r07_CT_escq 4-8 s (15 frames): 19 of 22 frame pairs, 4 moments; r07_CT_escq 12-17 s (22 frames) + r07_CT_escq 4-8 s (15 frames): 22 of 23 frame pairs, 2 moments; r07_CT_escq 4-8 s (15 frames) + r07_CT_uvuvwevwe 74-95 s (84 frames): 30 of 30 frame pairs, 8 moments; r07_CT_escq 4-8 s (15 frames) + r07_CT_vovchik 4-14 s (39 frames): 46 of 48 frame pairs, 5 moments
+  join 26 (strong alone): r07_T_devil110 80-84 s (13 frames) + r07_T_devil110 80-84 s (16 frames): 115 of 115 frame pairs, 9 moments
+  join 27 (4 piece pairs agree): r07_CT_escq 33-44 s (42 frames) + r07_T_berty 85-89 s (15 frames): 12 of 12 frame pairs, 2 moments; r07_T_berty 60-85 s (94 frames) + r07_T_berty 85-89 s (15 frames): 17 of 17 frame pairs, 4 moments; r07_T_berty 85-89 s (15 frames) + r07_T_logga 83-98 s (64 frames): 31 of 31 frame pairs, 4 moments; r07_T_berty 85-89 s (15 frames) + r07_T_urugvay 56-88 s (124 frames): 54 of 54 frame pairs, 13 moments
+  join 28 (strong alone): r07_T_devil110 84-97 s (50 frames) + r07_T_f0rz1k 2-46 s (174 frames): 111 of 113 frame pairs, 29 moments
+  join 29 (strong alone): r07_T_berty 6-10 s (13 frames) + r07_T_logga 30-39 s (40 frames): 105 of 105 frame pairs, 8 moments
+  join 30 (2 piece pairs agree): r07_T_devil110 80-84 s (13 frames) + r07_T_logga 53-83 s (114 frames): 50 of 50 frame pairs, 3 moments; r07_T_devil110 80-84 s (16 frames) + r07_T_logga 53-83 s (114 frames): 50 of 50 frame pairs, 3 moments
+  join 31 (10 piece pairs agree): r07_CT_esco 2-38 s (145 frames) + r07_T_devil110 80-84 s (13 frames): 8 of 8 frame pairs, 2 moments; r07_CT_esco 2-38 s (145 frames) + r07_T_devil110 80-84 s (16 frames): 8 of 8 frame pairs, 2 moments; r07_CT_uvuvwevwe 74-95 s (84 frames) + r07_T_devil110 42-80 s (155 frames): 23 of 34 frame pairs, 5 moments; r07_CT_uvuvwevwe 74-95 s (84 frames) + r07_T_devil110 80-84 s (13 frames): 3 of 3 frame pairs, 3 moments; r07_CT_uvuvwevwe 74-95 s (84 frames) + r07_T_devil110 80-84 s (16 frames): 3 of 3 frame pairs, 3 moments; r07_CT_uvuvwevwe 74-95 s (84 frames) + r07_T_logga 53-83 s (114 frames): 9 of 9 frame pairs, 3 moments; r07_T_berty 60-85 s (94 frames) + r07_T_devil110 80-84 s (16 frames): 7 of 7 frame pairs, 2 moments; r07_T_devil110 80-84 s (13 frames) + r07_T_logga 83-98 s (64 frames): 13 of 13 frame pairs, 2 moments; r07_T_devil110 80-84 s (16 frames) + r07_T_logga 83-98 s (64 frames): 25 of 25 frame pairs, 3 moments; r07_T_logga 53-83 s (114 frames) + r07_T_logga 83-98 s (64 frames): 9 of 9 frame pairs, 4 moments
+  join 32 (3 piece pairs agree): r07_CT_allganja 34-42 s (30 frames) + r07_CT_allganja 2-8 s (23 frames): 76 of 76 frame pairs, 8 moments; r07_CT_allganja 34-42 s (30 frames) + r07_T_berty 85-89 s (15 frames): 6 of 6 frame pairs, 2 moments; r07_CT_allganja 34-42 s (30 frames) + r07_T_logga 83-98 s (64 frames): 14 of 16 frame pairs, 4 moments
+  join 33 (strong alone): r07_CT_uvuvwevwe 18-48 s (117 frames) + r07_CT_uvuvwevwe 7-18 s (43 frames): 96 of 97 frame pairs, 11 moments
+  join 34 (strong alone): r07_T_berty 51-57 s (27 frames) + r07_T_urugvay 2-55 s (211 frames): 94 of 94 frame pairs, 10 moments
+  join 35 (5 piece pairs agree): r07_CT_esco 2-38 s (145 frames) + r07_T_f0rz1k 46-51 s (24 frames): 4 of 4 frame pairs, 2 moments; r07_CT_escq 12-17 s (22 frames) + r07_T_f0rz1k 46-51 s (24 frames): 25 of 25 frame pairs, 3 moments; r07_CT_uvuvwevwe 74-95 s (84 frames) + r07_T_f0rz1k 46-51 s (24 frames): 40 of 41 frame pairs, 9 moments; r07_CT_vovchik 4-14 s (39 frames) + r07_T_f0rz1k 46-51 s (24 frames): 4 of 4 frame pairs, 4 moments; r07_T_f0rz1k 46-51 s (24 frames) + r07_T_logga 53-83 s (114 frames): 15 of 15 frame pairs, 3 moments
+  join 36 (strong alone): r07_T_berty 10-34 s (99 frames) + r07_T_berty 29-50 s (86 frames): 79 of 262 frame pairs, 11 moments
+  join 37 (2 piece pairs agree): r07_T_berty 10-34 s (99 frames) + r07_T_berty 51-57 s (27 frames): 45 of 45 frame pairs, 4 moments; r07_T_berty 29-50 s (86 frames) + r07_T_berty 51-57 s (27 frames): 34 of 34 frame pairs, 3 moments
+  join 38 (6 piece pairs agree): r07_CT_esco 2-38 s (145 frames) + r07_T_berty 51-57 s (27 frames): 25 of 46 frame pairs, 6 moments; r07_CT_esco 2-38 s (145 frames) + r07_T_urugvay 2-55 s (211 frames): 20 of 35 frame pairs, 4 moments; r07_T_berty 89-97 s (32 frames) + r07_T_berty 29-50 s (86 frames): 52 of 52 frame pairs, 6 moments; r07_T_berty 29-50 s (86 frames) + r07_T_logga 83-98 s (64 frames): 20 of 20 frame pairs, 7 moments; r07_T_logga 83-98 s (64 frames) + r07_T_logga 2-30 s (105 frames): 9 of 9 frame pairs, 4 moments; r07_T_logga 83-98 s (64 frames) + r07_T_urugvay 2-55 s (211 frames): 24 of 24 frame pairs, 5 moments
+  join 39 (2 piece pairs agree): r07_T_berty 2-6 s (15 frames) + r07_T_logga 2-30 s (105 frames): 36 of 36 frame pairs, 5 moments; r07_T_berty 2-6 s (15 frames) + r07_T_urugvay 2-55 s (211 frames): 40 of 40 frame pairs, 4 moments
+  join 40 (strong alone): r07_T_devil110 42-80 s (155 frames) + r07_T_devil110 34-40 s (25 frames): 58 of 60 frame pairs, 7 moments
+  join 41 (strong alone): r07_T_devil110 10-22 s (47 frames) + r07_T_devil110 24-33 s (38 frames): 38 of 62 frame pairs, 8 moments
+  join 42 (strong alone): r07_T_devil110 42-80 s (155 frames) + r07_T_devil110 24-33 s (38 frames): 24 of 25 frame pairs, 4 moments
+  not joined r07_CT_uvuvwevwe 7-18 s (43 frames) + r07_T_devil110 97-104 s (27 frames): 39 of 39 frame pairs, 2 moments, no second piece pair agrees
+  not joined r07_T_devil110 42-80 s (155 frames) + r07_T_f0rz1k 51-57 s (23 frames): 32 of 35 frame pairs, 3 moments, no second piece pair agrees
+  not joined r07_CT_uvuvwevwe 50-74 s (98 frames) + r07_CT_uvuvwevwe 2-7 s (19 frames): 12 of 12 frame pairs, 4 moments, no second piece pair agrees
+  not joined r07_CT_uvuvwevwe 74-95 s (84 frames) + r07_CT_uvuvwevwe 95-98 s (11 frames): 8 of 8 frame pairs, 4 moments, no second piece pair agrees
+  not joined r07_CT_allganja 34-42 s (30 frames) + r07_CT_uvuvwevwe 2-7 s (19 frames): 5 of 5 frame pairs, 3 moments, no second piece pair agrees
+  not joined r07_CT_esco 2-38 s (145 frames) + r07_T_f0rz1k 51-57 s (23 frames): 5 of 5 frame pairs, 2 moments, no second piece pair agrees
+  not joined r07_CT_uvuvwevwe 18-48 s (117 frames) + r07_T_berty 89-97 s (32 frames): 4 of 4 frame pairs, 2 moments, no second piece pair agrees
+  not joined r07_T_berty 29-50 s (86 frames) + r07_T_logga 30-39 s (40 frames): 4 of 4 frame pairs, 2 moments, no second piece pair agrees
+  check against the ground truth (not used by the merge; wrong = turned > 10 deg or shifted > 0.5 of the piece's size, each piece aligned alone, so a piece that is itself wrong, see piece_*_own_ate in merge_seqsift_r07_edges.csv, blurs this): of 119 usable piece pairs 22 are wrong; joins made 42, wrong 7; witnesses 51, wrong 4
+== ba_aliked_r03: 10 clips, 2607 frames, 1 models
+  main model: 10 of 10 players merged (at least 10 frames each), 2572 of 2607 frames registered (99 %; clean frames 99 %, other frames 97 %), ATE 556.0 units = 14.12 m, 463377 points
+    r03_CT_allganja: 106 of 106 frames, 19.2-45.5 s, ATE 137.2 units (2.79 % of 4913), median 128.5, alone 42.7, rotation 1.3 deg
+    r03_CT_esco: 298 of 298 frames, 19.2-93.5 s, ATE 322.0 units (3.91 % of 8228), median 177.8, alone 223.8, rotation 4.2 deg
+    r03_CT_escq: 147 of 148 frames, 19.2-56.0 s, ATE 152.6 units (2.99 % of 5107), median 154.0, alone 9.3, rotation 0.5 deg
+    r03_CT_uvuvwevwe: 244 of 246 frames, 19.2-80.5 s, ATE 169.8 units (2.03 % of 8350), median 162.0, alone 13.2, rotation 1.5 deg
+    r03_CT_vovchik: 363 of 363 frames, 19.2-109.8 s, ATE 156.1 units (1.79 % of 8720), median 154.9, alone 14.5, rotation 0.5 deg
+    r03_T_berty: 297 of 297 frames, 19.2-93.2 s, ATE 161.1 units (1.85 % of 8702), median 155.3, alone 3.0, rotation 1.3 deg
+    r03_T_devil110: 360 of 368 frames, 21.2-111.0 s, ATE 498.4 units (4.39 % of 11361), median 170.3, alone 439.6, rotation 1.4 deg
+    r03_T_f0rz1k: 45 of 45 frames, 19.2-30.2 s, ATE 172.9 units (7.06 % of 2449), median 170.0, alone 3.1, rotation 1.4 deg
+    r03_T_logga: 352 of 368 frames, 19.2-111.0 s, ATE 1208.8 units (7.88 % of 15336), median 197.4, alone 1000.2, rotation 1.5 deg
+    r03_T_urugvay: 360 of 368 frames, 19.2-110.8 s, ATE 600.8 units (5.96 % of 10076), median 154.5, alone 524.2, rotation 1.5 deg
+== ba_aliked_r07: 10 clips, 2901 frames, 1 models
+  main model: 10 of 10 players merged (at least 10 frames each), 2900 of 2901 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 690.6 units = 17.54 m, 552097 points
+    r07_CT_allganja: 76 of 76 frames, 2.2-42.8 s, ATE 250.5 units (7.55 % of 3316), median 235.0, alone 37.7, rotation 8.1 deg
+    r07_CT_esco: 185 of 185 frames, 2.2-48.2 s, ATE 317.4 units (5.42 % of 5857), median 257.1, alone 166.2, rotation 11.6 deg
+    r07_CT_escq: 132 of 132 frames, 2.2-54.2 s, ATE 391.9 units (5.26 % of 7454), median 228.1, alone 249.9, rotation 7.7 deg
+    r07_CT_uvuvwevwe: 430 of 430 frames, 2.2-109.5 s, ATE 1526.8 units (11.07 % of 13793), median 341.3, alone 1109.5, rotation 9.9 deg
+    r07_CT_vovchik: 143 of 143 frames, 2.2-37.8 s, ATE 911.5 units (32.07 % of 2842), median 386.0, alone 328.9, rotation 10.4 deg
+    r07_T_berty: 423 of 423 frames, 2.2-109.8 s, ATE 275.9 units (1.88 % of 14644), median 187.3, alone 201.2, rotation 8.0 deg
+    r07_T_devil110: 430 of 431 frames, 2.2-109.8 s, ATE 479.9 units (3.33 % of 14389), median 450.0, alone 252.6, rotation 9.8 deg
+    r07_T_f0rz1k: 219 of 219 frames, 2.2-56.8 s, ATE 306.2 units (5.42 % of 5653), median 265.7, alone 37.1, rotation 10.4 deg
+    r07_T_logga: 431 of 431 frames, 2.2-109.8 s, ATE 339.2 units (2.18 % of 15544), median 232.3, alone 205.8, rotation 9.0 deg
+    r07_T_urugvay: 431 of 431 frames, 2.2-109.8 s, ATE 198.7 units (1.36 % of 14578), median 172.7, alone 120.8, rotation 8.1 deg
+== ba_seqaliked_r03: 10 clips, 2607 frames, 1 models
+  main model: 10 of 10 players merged (at least 10 frames each), 2516 of 2607 frames registered (97 %; clean frames 97 %, other frames 95 %), ATE 646.7 units = 16.43 m, 445421 points
+    r03_CT_allganja: 106 of 106 frames, 19.2-45.5 s, ATE 336.7 units (6.85 % of 4913), median 281.7, alone 39.0, rotation 9.2 deg
+    r03_CT_esco: 297 of 298 frames, 19.2-93.5 s, ATE 497.3 units (6.04 % of 8228), median 513.6, alone 24.5, rotation 9.5 deg
+    r03_CT_escq: 146 of 148 frames, 19.2-56.0 s, ATE 1225.2 units (23.99 % of 5107), median 1464.9, alone 334.7, rotation 95.9 deg
+    r03_CT_uvuvwevwe: 244 of 246 frames, 19.2-80.5 s, ATE 322.7 units (3.86 % of 8350), median 313.1, alone 50.6, rotation 9.2 deg
+    r03_CT_vovchik: 363 of 363 frames, 19.2-109.8 s, ATE 825.1 units (9.46 % of 8720), median 563.6, alone 601.4, rotation 95.9 deg
+    r03_T_berty: 297 of 297 frames, 19.2-93.2 s, ATE 298.6 units (3.43 % of 8702), median 259.7, alone 79.7, rotation 8.4 deg
+    r03_T_devil110: 352 of 368 frames, 21.2-111.0 s, ATE 320.5 units (2.82 % of 11361), median 281.8, alone 147.9, rotation 8.9 deg
+    r03_T_f0rz1k: 45 of 45 frames, 19.2-30.2 s, ATE 324.3 units (13.24 % of 2449), median 302.1, alone 8.8, rotation 8.3 deg
+    r03_T_logga: 306 of 368 frames, 28.5-111.0 s, ATE 376.9 units (2.85 % of 13231), median 321.2, alone 86.5, rotation 8.5 deg
+    r03_T_urugvay: 360 of 368 frames, 19.2-110.8 s, ATE 1005.6 units (9.98 % of 10076), median 326.8, alone 788.9, rotation 8.9 deg
+== ba_seqsift_all: 20 clips, 5508 frames, 2 models
+  main model: 20 of 20 players merged (at least 10 frames each), 4964 of 5508 frames registered (90 %; clean frames 93 %, other frames 83 %), ATE 73.3 units = 1.86 m, 839309 points
+    r03_CT_allganja: 93 of 106 frames, 19.2-45.5 s, ATE 28.0 units (0.57 % of 4913), median 11.1, alone 23.7, rotation 0.5 deg
+    r03_CT_esco: 293 of 298 frames, 19.2-93.5 s, ATE 27.9 units (0.34 % of 8228), median 27.5, alone 3.1, rotation 0.5 deg
+    r03_CT_escq: 144 of 148 frames, 19.2-56.0 s, ATE 8.0 units (0.16 % of 5107), median 7.0, alone 3.8, rotation 0.2 deg
+    r03_CT_uvuvwevwe: 175 of 246 frames, 19.2-80.5 s, ATE 10.2 units (0.12 % of 8350), median 7.0, alone 5.3, rotation 0.4 deg
+    r03_CT_vovchik: 363 of 363 frames, 19.2-109.8 s, ATE 10.8 units (0.12 % of 8720), median 9.7, alone 5.8, rotation 0.2 deg
+    r03_T_berty: 288 of 297 frames, 19.2-93.2 s, ATE 16.6 units (0.19 % of 8702), median 17.0, alone 3.9, rotation 0.3 deg
+    r03_T_devil110: 337 of 368 frames, 21.2-111.0 s, ATE 19.4 units (0.17 % of 11361), median 16.4, alone 6.1, rotation 0.3 deg
+    r03_T_f0rz1k: 45 of 45 frames, 19.2-30.2 s, ATE 20.5 units (0.84 % of 2449), median 21.5, alone 2.7, rotation 0.3 deg
+    r03_T_logga: 330 of 368 frames, 19.2-111.0 s, ATE 172.7 units (1.13 % of 15336), median 18.9, alone 125.2, rotation 0.5 deg
+    r03_T_urugvay: 351 of 368 frames, 19.2-110.5 s, ATE 23.2 units (0.23 % of 10035), median 6.8, alone 12.2, rotation 0.2 deg
+    r07_CT_allganja: 63 of 76 frames, 2.2-41.8 s, ATE 5.6 units (0.18 % of 3172), median 4.7, alone 3.2, rotation 0.4 deg
+    r07_CT_esco: 184 of 185 frames, 2.2-48.2 s, ATE 43.9 units (0.75 % of 5857), median 4.9, alone 40.2, rotation 0.2 deg
+    r07_CT_escq: 100 of 132 frames, 4.2-43.5 s, ATE 7.1 units (0.11 % of 6629), median 6.6, alone 3.5, rotation 0.2 deg
+    r07_CT_uvuvwevwe: 405 of 430 frames, 2.2-109.5 s, ATE 25.6 units (0.19 % of 13793), median 10.0, alone 21.4, rotation 0.5 deg
+    r07_CT_vovchik: 39 of 143 frames, 4.0-13.5 s, ATE 10.6 units (0.56 % of 1879), median 10.4, alone 2.1, rotation 0.3 deg
+    r07_T_berty: 417 of 423 frames, 2.2-109.8 s, ATE 162.2 units (1.11 % of 14644), median 7.5, alone 156.3, rotation 0.2 deg
+    r07_T_devil110: 387 of 431 frames, 2.2-103.5 s, ATE 90.4 units (0.70 % of 12964), median 10.5, alone 64.9, rotation 0.6 deg
+    r07_T_f0rz1k: 219 of 219 frames, 2.2-56.8 s, ATE 22.9 units (0.41 % of 5653), median 23.8, alone 7.6, rotation 0.2 deg
+    r07_T_logga: 368 of 431 frames, 2.2-98.5 s, ATE 51.0 units (0.34 % of 15048), median 18.7, alone 47.7, rotation 0.2 deg
+    r07_T_urugvay: 363 of 431 frames, 2.2-109.8 s, ATE 21.5 units (0.15 % of 14578), median 17.0, alone 18.7, rotation 0.2 deg
+  other model: 57 frames, players r07_T_logga 42, r07_T_urugvay 15, ATE 2.2
+== ba_seqsift_r03: 10 clips, 2607 frames, 3 models
+  main model: 8 of 10 players merged (at least 10 frames each), 951 of 2607 frames registered (36 %; clean frames 45 %, other frames 21 %), ATE 750.1 units = 19.05 m, 164061 points
+    r03_CT_allganja: 93 of 106 frames, 19.2-45.5 s, ATE 742.0 units (15.10 % of 4913), median 612.2, alone 331.9, rotation 174.4 deg
+    r03_CT_esco: 293 of 298 frames, 19.2-93.5 s, ATE 822.4 units (10.00 % of 8228), median 586.4, alone 596.6, rotation 174.4 deg
+    r03_CT_escq: not in the main model (148 frames)
+    r03_CT_uvuvwevwe: 175 of 246 frames, 19.2-80.5 s, ATE 829.4 units (9.93 % of 8350), median 713.5, alone 383.0, rotation 177.7 deg
+    r03_CT_vovchik: 88 of 363 frames, 88.0-109.8 s, ATE 562.6 units (19.37 % of 2904), median 486.6, alone 27.1, rotation 177.7 deg
+    r03_T_berty: 55 of 297 frames, 79.8-93.2 s, ATE 378.6 units (44.96 % of 842), median 402.2, alone 1.5, rotation 174.4 deg
+    r03_T_devil110: 81 of 368 frames, 90.2-111.0 s, ATE 658.4 units (24.66 % of 2670), median 384.2, alone 3.7, rotation 174.4 deg
+    r03_T_f0rz1k: not in the main model (45 frames)
+    r03_T_logga: 101 of 368 frames, 86.0-111.0 s, ATE 804.8 units (26.61 % of 3024), median 926.5, alone 136.8, rotation 173.8 deg
+    r03_T_urugvay: 65 of 368 frames, 94.5-110.5 s, ATE 669.0 units (42.48 % of 1575), median 646.8, alone 1.6, rotation 177.7 deg
+  other model: 748 frames, players r03_T_berty 233, r03_T_devil110 256, r03_T_f0rz1k 45, r03_T_logga 194, r03_T_urugvay 20, ATE 4.1
+  other model: 427 frames, players r03_CT_escq 114, r03_CT_vovchik 276, r03_T_urugvay 37, ATE 3.1
+== ba_seqsift_r07: 10 clips, 2901 frames, 3 models
+  main model: 10 of 10 players merged (at least 10 frames each), 2269 of 2901 frames registered (78 %; clean frames 80 %, other frames 72 %), ATE 894.9 units = 22.73 m, 362130 points
+    r07_CT_allganja: 63 of 76 frames, 2.2-41.8 s, ATE 469.7 units (14.81 % of 3172), median 434.1, alone 6.2, rotation 10.9 deg
+    r07_CT_esco: 184 of 185 frames, 2.2-48.2 s, ATE 345.4 units (5.90 % of 5857), median 244.7, alone 39.9, rotation 10.7 deg
+    r07_CT_escq: 100 of 132 frames, 4.2-43.5 s, ATE 493.6 units (7.45 % of 6629), median 429.2, alone 4.8, rotation 10.5 deg
+    r07_CT_uvuvwevwe: 202 of 430 frames, 50.2-109.5 s, ATE 769.5 units (9.71 % of 7927), median 608.7, alone 570.3, rotation 10.6 deg
+    r07_CT_vovchik: 39 of 143 frames, 4.0-13.5 s, ATE 595.5 units (31.69 % of 1879), median 574.8, alone 2.3, rotation 10.6 deg
+    r07_T_berty: 405 of 423 frames, 2.2-109.8 s, ATE 936.3 units (6.39 % of 14644), median 336.7, alone 738.2, rotation 10.8 deg
+    r07_T_devil110: 387 of 431 frames, 2.2-103.5 s, ATE 818.3 units (6.31 % of 12964), median 549.1, alone 716.6, rotation 10.6 deg
+    r07_T_f0rz1k: 197 of 219 frames, 2.2-51.2 s, ATE 1329.7 units (29.02 % of 4582), median 1335.2, alone 453.8, rotation 171.4 deg
+    r07_T_logga: 329 of 431 frames, 2.2-98.5 s, ATE 1037.4 units (6.89 % of 15048), median 451.4, alone 998.2, rotation 10.9 deg
+    r07_T_urugvay: 363 of 431 frames, 2.2-109.8 s, ATE 919.7 units (6.31 % of 14578), median 362.4, alone 853.3, rotation 10.9 deg
+  other model: 57 frames, players r07_T_logga 42, r07_T_urugvay 15, ATE 2.2
+  other model: 53 frames, players r07_T_berty 13, r07_T_logga 40, ATE 54.8
+== ba_sift_all: 20 clips, 5508 frames, 2 models
+  main model: 20 of 20 players merged (at least 10 frames each), 5050 of 5508 frames registered (92 %; clean frames 94 %, other frames 87 %), ATE 421.2 units = 10.70 m, 858000 points
+    r03_CT_allganja: 93 of 106 frames, 19.2-45.5 s, ATE 127.3 units (2.59 % of 4913), median 115.8, alone 31.1, rotation 3.5 deg
+    r03_CT_esco: 297 of 298 frames, 19.2-93.5 s, ATE 711.5 units (8.65 % of 8228), median 225.6, alone 495.3, rotation 5.7 deg
+    r03_CT_escq: 145 of 148 frames, 19.2-56.0 s, ATE 89.0 units (1.74 % of 5107), median 74.3, alone 3.7, rotation 3.5 deg
+    r03_CT_uvuvwevwe: 222 of 246 frames, 19.2-80.5 s, ATE 596.2 units (7.14 % of 8350), median 106.5, alone 341.3, rotation 3.5 deg
+    r03_CT_vovchik: 363 of 363 frames, 19.2-109.8 s, ATE 149.4 units (1.71 % of 8720), median 153.2, alone 5.9, rotation 3.5 deg
+    r03_T_berty: 290 of 297 frames, 19.2-93.2 s, ATE 975.0 units (11.20 % of 8702), median 60.9, alone 363.6, rotation 3.4 deg
+    r03_T_devil110: 345 of 368 frames, 21.2-111.0 s, ATE 526.2 units (4.63 % of 11361), median 100.7, alone 481.6, rotation 3.4 deg
+    r03_T_f0rz1k: 45 of 45 frames, 19.2-30.2 s, ATE 110.3 units (4.50 % of 2449), median 119.2, alone 2.8, rotation 3.3 deg
+    r03_T_logga: 330 of 368 frames, 19.2-111.0 s, ATE 632.5 units (4.12 % of 15336), median 101.3, alone 606.6, rotation 3.4 deg
+    r03_T_urugvay: 356 of 368 frames, 19.2-110.5 s, ATE 99.7 units (0.99 % of 10035), median 90.1, alone 4.9, rotation 3.4 deg
+    r07_CT_allganja: 63 of 76 frames, 2.2-41.8 s, ATE 120.3 units (3.79 % of 3172), median 114.0, alone 3.2, rotation 3.5 deg
+    r07_CT_esco: 184 of 185 frames, 2.2-48.2 s, ATE 82.3 units (1.40 % of 5857), median 64.6, alone 2.4, rotation 3.5 deg
+    r07_CT_escq: 117 of 132 frames, 4.2-54.2 s, ATE 118.1 units (1.69 % of 6994), median 108.2, alone 4.1, rotation 3.5 deg
+    r07_CT_uvuvwevwe: 400 of 430 frames, 2.2-109.5 s, ATE 553.9 units (4.02 % of 13793), median 153.2, alone 528.4, rotation 3.7 deg
+    r07_CT_vovchik: 39 of 143 frames, 4.0-13.5 s, ATE 133.8 units (7.12 % of 1879), median 126.0, alone 2.4, rotation 3.5 deg
+    r07_T_berty: 418 of 423 frames, 2.2-109.8 s, ATE 109.1 units (0.74 % of 14644), median 96.2, alone 40.2, rotation 3.4 deg
+    r07_T_devil110: 387 of 431 frames, 2.2-103.5 s, ATE 126.3 units (0.97 % of 12964), median 119.1, alone 48.0, rotation 3.4 deg
+    r07_T_f0rz1k: 219 of 219 frames, 2.2-56.8 s, ATE 94.8 units (1.68 % of 5653), median 84.8, alone 3.4, rotation 3.1 deg
+    r07_T_logga: 372 of 431 frames, 2.2-98.5 s, ATE 115.1 units (0.77 % of 15048), median 109.7, alone 34.4, rotation 3.4 deg
+    r07_T_urugvay: 365 of 431 frames, 2.2-109.8 s, ATE 97.3 units (0.67 % of 14578), median 94.5, alone 4.0, rotation 3.4 deg
+  other model: 57 frames, players r07_T_logga 42, r07_T_urugvay 15, ATE 2.2
+== ba_sift_noloop_r07: 10 clips, 2901 frames, 3 models
+  main model: 10 of 10 players merged (at least 10 frames each), 2334 of 2901 frames registered (80 %; clean frames 83 %, other frames 73 %), ATE 30.5 units = 0.78 m, 373805 points
+    r07_CT_allganja: 63 of 76 frames, 2.2-41.8 s, ATE 8.5 units (0.27 % of 3172), median 5.6, alone 5.6, rotation 0.6 deg
+    r07_CT_esco: 184 of 185 frames, 2.2-48.2 s, ATE 4.7 units (0.08 % of 5857), median 3.9, alone 2.6, rotation 0.5 deg
+    r07_CT_escq: 117 of 132 frames, 4.2-54.2 s, ATE 7.7 units (0.11 % of 6994), median 7.0, alone 4.2, rotation 0.6 deg
+    r07_CT_uvuvwevwe: 221 of 430 frames, 2.2-109.5 s, ATE 8.5 units (0.06 % of 13793), median 7.9, alone 3.9, rotation 0.6 deg
+    r07_CT_vovchik: 39 of 143 frames, 4.0-13.5 s, ATE 12.7 units (0.67 % of 1879), median 12.5, alone 2.1, rotation 0.5 deg
+    r07_T_berty: 406 of 423 frames, 2.2-109.8 s, ATE 41.3 units (0.28 % of 14644), median 7.0, alone 38.6, rotation 0.5 deg
+    r07_T_devil110: 387 of 431 frames, 2.2-103.5 s, ATE 51.5 units (0.40 % of 12964), median 10.9, alone 49.6, rotation 0.6 deg
+    r07_T_f0rz1k: 219 of 219 frames, 2.2-56.8 s, ATE 8.3 units (0.15 % of 5653), median 6.8, alone 4.0, rotation 0.5 deg
+    r07_T_logga: 333 of 431 frames, 2.2-98.5 s, ATE 33.9 units (0.23 % of 15048), median 8.4, alone 32.8, rotation 0.5 deg
+    r07_T_urugvay: 365 of 431 frames, 2.2-109.8 s, ATE 7.9 units (0.05 % of 14578), median 7.4, alone 3.6, rotation 0.5 deg
+  other model: 57 frames, players r07_T_logga 42, r07_T_urugvay 15, ATE 2.2
+  other model: 53 frames, players r07_T_berty 13, r07_T_logga 40, ATE 56.2
+== ba_sift_r03: 10 clips, 2607 frames, 1 models
+  main model: 10 of 10 players merged (at least 10 frames each), 2186 of 2607 frames registered (84 %; clean frames 92 %, other frames 69 %), ATE 258.4 units = 6.56 m, 410762 points
+    r03_CT_allganja: 93 of 106 frames, 19.2-45.5 s, ATE 84.0 units (1.71 % of 4913), median 78.2, alone 27.4, rotation 1.9 deg
+    r03_CT_esco: 297 of 298 frames, 19.2-93.5 s, ATE 638.6 units (7.76 % of 8228), median 128.5, alone 495.4, rotation 3.1 deg
+    r03_CT_escq: 115 of 148 frames, 19.2-47.8 s, ATE 65.1 units (1.72 % of 3780), median 57.6, alone 3.6, rotation 1.2 deg
+    r03_CT_uvuvwevwe: 222 of 246 frames, 19.2-80.5 s, ATE 75.5 units (0.90 % of 8350), median 73.3, alone 7.4, rotation 1.8 deg
+    r03_CT_vovchik: 363 of 363 frames, 19.2-109.8 s, ATE 73.0 units (0.84 % of 8720), median 78.6, alone 13.8, rotation 1.2 deg
+    r03_T_berty: 290 of 297 frames, 19.2-93.2 s, ATE 53.6 units (0.62 % of 8702), median 49.8, alone 3.4, rotation 1.9 deg
+    r03_T_devil110: 345 of 368 frames, 21.2-111.0 s, ATE 73.7 units (0.65 % of 11361), median 61.6, alone 7.3, rotation 1.9 deg
+    r03_T_f0rz1k: 45 of 45 frames, 19.2-30.2 s, ATE 55.5 units (2.27 % of 2449), median 54.3, alone 4.1, rotation 1.8 deg
+    r03_T_logga: 295 of 368 frames, 28.5-111.0 s, ATE 240.0 units (1.81 % of 13231), median 59.5, alone 128.7, rotation 1.9 deg
+    r03_T_urugvay: 121 of 368 frames, 19.2-110.5 s, ATE 70.5 units (0.70 % of 10035), median 69.3, alone 7.3, rotation 1.3 deg
+== ba_sift_r07: 10 clips, 2901 frames, 3 models
+  main model: 10 of 10 players merged (at least 10 frames each), 2334 of 2901 frames registered (80 %; clean frames 83 %, other frames 73 %), ATE 30.3 units = 0.77 m, 368379 points
+    r07_CT_allganja: 63 of 76 frames, 2.2-41.8 s, ATE 8.7 units (0.27 % of 3172), median 5.9, alone 5.9, rotation 0.6 deg
+    r07_CT_esco: 184 of 185 frames, 2.2-48.2 s, ATE 4.9 units (0.08 % of 5857), median 4.4, alone 2.8, rotation 0.5 deg
+    r07_CT_escq: 117 of 132 frames, 4.2-54.2 s, ATE 7.4 units (0.11 % of 6994), median 6.8, alone 4.1, rotation 0.6 deg
+    r07_CT_uvuvwevwe: 221 of 430 frames, 2.2-109.5 s, ATE 7.9 units (0.06 % of 13793), median 7.0, alone 3.5, rotation 0.6 deg
+    r07_CT_vovchik: 39 of 143 frames, 4.0-13.5 s, ATE 12.5 units (0.67 % of 1879), median 12.4, alone 2.1, rotation 0.6 deg
+    r07_T_berty: 406 of 423 frames, 2.2-109.8 s, ATE 39.6 units (0.27 % of 14644), median 7.9, alone 37.3, rotation 0.6 deg
+    r07_T_devil110: 387 of 431 frames, 2.2-103.5 s, ATE 51.9 units (0.40 % of 12964), median 10.8, alone 49.7, rotation 0.7 deg
+    r07_T_f0rz1k: 219 of 219 frames, 2.2-56.8 s, ATE 8.3 units (0.15 % of 5653), median 6.7, alone 4.0, rotation 0.5 deg
+    r07_T_logga: 333 of 431 frames, 2.2-98.5 s, ATE 34.0 units (0.23 % of 15048), median 8.9, alone 32.8, rotation 0.6 deg
+    r07_T_urugvay: 365 of 431 frames, 2.2-109.8 s, ATE 8.3 units (0.06 % of 14578), median 7.8, alone 3.8, rotation 0.6 deg
+  other model: 57 frames, players r07_T_logga 42, r07_T_urugvay 15, ATE 2.2
+  other model: 53 frames, players r07_T_berty 13, r07_T_logga 40, ATE 55.2
+== glob_sift_r03: 10 clips, 2607 frames, 1 models
+  main model: 10 of 10 players merged (at least 10 frames each), 2570 of 2607 frames registered (99 %; clean frames 100 %, other frames 96 %), ATE 1287.2 units = 32.70 m, 425115 points
+    r03_CT_allganja: 103 of 106 frames, 19.2-45.5 s, ATE 871.5 units (17.74 % of 4913), median 816.4, alone 591.2, rotation 70.9 deg
+    r03_CT_esco: 298 of 298 frames, 19.2-93.5 s, ATE 1668.1 units (20.27 % of 8228), median 1724.9, alone 457.6, rotation 71.4 deg
+    r03_CT_escq: 145 of 148 frames, 19.2-56.0 s, ATE 1078.2 units (21.11 % of 5107), median 1051.8, alone 131.3, rotation 112.4 deg
+    r03_CT_uvuvwevwe: 242 of 246 frames, 19.2-80.5 s, ATE 772.6 units (9.25 % of 8350), median 726.7, alone 572.3, rotation 106.2 deg
+    r03_CT_vovchik: 363 of 363 frames, 19.2-109.8 s, ATE 1698.2 units (19.47 % of 8720), median 1695.5, alone 264.6, rotation 112.4 deg
+    r03_T_berty: 297 of 297 frames, 19.2-93.2 s, ATE 1094.3 units (12.57 % of 8702), median 985.5, alone 384.0, rotation 70.8 deg
+    r03_T_devil110: 368 of 368 frames, 19.2-111.0 s, ATE 1252.9 units (10.65 % of 11767), median 1009.2, alone 1079.4, rotation 70.8 deg
+    r03_T_f0rz1k: 45 of 45 frames, 19.2-30.2 s, ATE 1710.1 units (69.81 % of 2449), median 1791.2, alone 235.7, rotation 69.8 deg
+    r03_T_logga: 350 of 368 frames, 19.2-111.0 s, ATE 1388.4 units (9.05 % of 15336), median 1266.2, alone 1298.9, rotation 70.8 deg
+    r03_T_urugvay: 359 of 368 frames, 19.2-111.0 s, ATE 837.2 units (8.26 % of 10135), median 570.8, alone 473.7, rotation 70.8 deg
+== glob_sift_r07: 10 clips, 2901 frames, 1 models
+  main model: 10 of 10 players merged (at least 10 frames each), 2897 of 2901 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 797.8 units = 20.26 m, 412936 points
+    r07_CT_allganja: 76 of 76 frames, 2.2-42.8 s, ATE 304.1 units (9.17 % of 3316), median 285.9, alone 4.1, rotation 3.3 deg
+    r07_CT_esco: 185 of 185 frames, 2.2-48.2 s, ATE 200.0 units (3.41 % of 5857), median 114.0, alone 3.0, rotation 3.7 deg
+    r07_CT_escq: 132 of 132 frames, 2.2-54.2 s, ATE 329.7 units (4.42 % of 7454), median 278.4, alone 23.2, rotation 3.2 deg
+    r07_CT_uvuvwevwe: 429 of 430 frames, 2.2-109.5 s, ATE 1615.8 units (11.71 % of 13793), median 490.9, alone 1212.6, rotation 3.6 deg
+    r07_CT_vovchik: 143 of 143 frames, 2.2-37.8 s, ATE 365.8 units (12.87 % of 2842), median 336.7, alone 3.3, rotation 2.8 deg
+    r07_T_berty: 423 of 423 frames, 2.2-109.8 s, ATE 326.3 units (2.23 % of 14644), median 241.5, alone 158.6, rotation 3.7 deg
+    r07_T_devil110: 428 of 431 frames, 2.2-109.8 s, ATE 664.9 units (4.62 % of 14389), median 432.7, alone 543.4, rotation 3.2 deg
+    r07_T_f0rz1k: 219 of 219 frames, 2.2-56.8 s, ATE 1130.5 units (20.00 % of 5653), median 529.9, alone 724.7, rotation 10.8 deg
+    r07_T_logga: 431 of 431 frames, 2.2-109.8 s, ATE 483.3 units (3.11 % of 15544), median 351.1, alone 319.1, rotation 3.4 deg
+    r07_T_urugvay: 431 of 431 frames, 2.2-109.8 s, ATE 376.2 units (2.58 % of 14578), median 290.1, alone 14.5, rotation 3.8 deg
+== strict_sift_r03: 10 clips, 2607 frames, 6 models
+  main model: 9 of 10 players merged (at least 10 frames each), 1778 of 2607 frames registered (68 %; clean frames 78 %, other frames 50 %), ATE 707.8 units = 17.98 m, 325360 points
+    r03_CT_allganja: 103 of 106 frames, 19.2-45.5 s, ATE 326.6 units (6.65 % of 4913), median 257.4, alone 4.8, rotation 7.3 deg
+    r03_CT_esco: 298 of 298 frames, 19.2-93.5 s, ATE 838.5 units (10.19 % of 8228), median 571.8, alone 495.2, rotation 10.5 deg
+    r03_CT_escq: not in the main model (148 frames)
+    r03_CT_uvuvwevwe: 198 of 246 frames, 19.2-80.5 s, ATE 570.0 units (6.83 % of 8350), median 384.4, alone 350.2, rotation 7.2 deg
+    r03_CT_vovchik: 88 of 363 frames, 88.0-109.8 s, ATE 1194.8 units (41.14 % of 2904), median 481.1, alone 549.8, rotation 7.1 deg
+    r03_T_berty: 297 of 297 frames, 19.2-93.2 s, ATE 802.7 units (9.22 % of 8702), median 285.9, alone 367.8, rotation 7.4 deg
+    r03_T_devil110: 364 of 368 frames, 19.2-111.0 s, ATE 556.8 units (4.73 % of 11767), median 234.5, alone 545.0, rotation 7.4 deg
+    r03_T_f0rz1k: 45 of 45 frames, 19.2-30.2 s, ATE 364.3 units (14.87 % of 2449), median 367.6, alone 3.0, rotation 7.4 deg
+    r03_T_logga: 298 of 368 frames, 28.5-111.0 s, ATE 727.3 units (5.50 % of 13231), median 417.3, alone 716.2, rotation 7.5 deg
+    r03_T_urugvay: 87 of 368 frames, 19.2-111.0 s, ATE 379.9 units (3.75 % of 10135), median 365.1, alone 2.7, rotation 7.3 deg
+  other model: 429 frames, players r03_CT_escq 115, r03_CT_vovchik 277, r03_T_urugvay 37, ATE 3.1
+  other model: 235 frames, players r03_T_urugvay 235, ATE 4.8
+  other model: 39 frames, players r03_CT_escq 30, r03_T_logga 9, ATE 2.9
+  other model: 35 frames, players r03_T_logga 35, ATE 3.1
+  other model: 28 frames, players r03_CT_uvuvwevwe 28, ATE 1.2
+== strict_sift_r07: 10 clips, 2901 frames, 1 models
+  main model: 10 of 10 players merged (at least 10 frames each), 2087 of 2901 frames registered (72 %; clean frames 71 %, other frames 76 %), ATE 13.5 units = 0.34 m, 331399 points
+    r07_CT_allganja: 61 of 76 frames, 2.2-41.8 s, ATE 3.9 units (0.12 % of 3172), median 3.6, alone 3.1, rotation 0.2 deg
+    r07_CT_esco: 183 of 185 frames, 2.2-48.2 s, ATE 2.6 units (0.04 % of 5857), median 2.2, alone 2.2, rotation 0.1 deg
+    r07_CT_escq: 128 of 132 frames, 2.2-54.2 s, ATE 4.6 units (0.06 % of 7454), median 4.2, alone 3.5, rotation 0.2 deg
+    r07_CT_uvuvwevwe: 197 of 430 frames, 2.2-95.2 s, ATE 3.2 units (0.03 % of 11533), median 3.0, alone 2.3, rotation 0.1 deg
+    r07_CT_vovchik: 136 of 143 frames, 2.2-37.8 s, ATE 3.7 units (0.13 % of 2842), median 1.5, alone 2.0, rotation 0.1 deg
+    r07_T_berty: 317 of 423 frames, 2.2-108.0 s, ATE 3.9 units (0.03 % of 14274), median 3.0, alone 3.4, rotation 0.1 deg
+    r07_T_devil110: 230 of 431 frames, 34.8-101.0 s, ATE 39.0 units (0.48 % of 8201), median 2.5, alone 38.6, rotation 0.2 deg
+    r07_T_f0rz1k: 197 of 219 frames, 7.8-56.8 s, ATE 4.1 units (0.09 % of 4533), median 3.7, alone 2.6, rotation 0.3 deg
+    r07_T_logga: 299 of 431 frames, 2.2-98.5 s, ATE 4.5 units (0.03 % of 15048), median 3.7, alone 4.0, rotation 0.2 deg
+    r07_T_urugvay: 339 of 431 frames, 6.2-107.2 s, ATE 4.0 units (0.03 % of 13727), median 3.1, alone 3.5, rotation 0.1 deg
+== merge_sift_all: 20 clips, 5508 frames, 6 models
+  main model: 20 of 20 players merged (at least 10 frames each), 5050 of 5508 frames registered (92 %; clean frames 94 %, other frames 87 %), ATE 471.5 units = 11.98 m, 865218 points
+    r03_CT_allganja: 93 of 106 frames, 19.2-45.5 s, ATE 151.5 units (3.08 % of 4913), median 135.9, alone 42.0, rotation 3.9 deg
+    r03_CT_esco: 297 of 298 frames, 19.2-93.5 s, ATE 740.5 units (9.00 % of 8228), median 260.4, alone 496.0, rotation 5.7 deg
+    r03_CT_escq: 145 of 148 frames, 19.2-56.0 s, ATE 109.6 units (2.15 % of 5107), median 93.8, alone 3.7, rotation 3.4 deg
+    r03_CT_uvuvwevwe: 222 of 246 frames, 19.2-80.5 s, ATE 574.0 units (6.87 % of 8350), median 117.9, alone 340.1, rotation 3.4 deg
+    r03_CT_vovchik: 363 of 363 frames, 19.2-109.8 s, ATE 185.0 units (2.12 % of 8720), median 183.5, alone 7.4, rotation 3.4 deg
+    r03_T_berty: 290 of 297 frames, 19.2-93.2 s, ATE 944.8 units (10.86 % of 8702), median 76.7, alone 364.6, rotation 3.5 deg
+    r03_T_devil110: 345 of 368 frames, 21.2-111.0 s, ATE 520.8 units (4.58 % of 11361), median 110.0, alone 483.3, rotation 3.5 deg
+    r03_T_f0rz1k: 45 of 45 frames, 19.2-30.2 s, ATE 145.4 units (5.93 % of 2449), median 161.2, alone 4.2, rotation 3.4 deg
+    r03_T_logga: 330 of 368 frames, 19.2-111.0 s, ATE 631.6 units (4.12 % of 15336), median 122.4, alone 606.5, rotation 3.5 deg
+    r03_T_urugvay: 356 of 368 frames, 19.2-110.5 s, ATE 116.9 units (1.16 % of 10035), median 97.4, alone 7.9, rotation 3.6 deg
+    r07_CT_allganja: 63 of 76 frames, 2.2-41.8 s, ATE 150.7 units (4.75 % of 3172), median 137.3, alone 3.6, rotation 3.5 deg
+    r07_CT_esco: 184 of 185 frames, 2.2-48.2 s, ATE 96.5 units (1.65 % of 5857), median 68.7, alone 2.3, rotation 3.4 deg
+    r07_CT_escq: 117 of 132 frames, 4.2-54.2 s, ATE 145.0 units (2.07 % of 6994), median 126.3, alone 3.8, rotation 3.5 deg
+    r07_CT_uvuvwevwe: 400 of 430 frames, 2.2-109.5 s, ATE 921.0 units (6.68 % of 13793), median 187.2, alone 809.8, rotation 3.6 deg
+    r07_CT_vovchik: 39 of 143 frames, 4.0-13.5 s, ATE 169.5 units (9.02 % of 1879), median 161.4, alone 2.1, rotation 3.4 deg
+    r07_T_berty: 418 of 423 frames, 2.2-109.8 s, ATE 127.4 units (0.87 % of 14644), median 106.4, alone 39.1, rotation 3.6 deg
+    r07_T_devil110: 387 of 431 frames, 2.2-103.5 s, ATE 163.1 units (1.26 % of 12964), median 159.4, alone 48.1, rotation 3.2 deg
+    r07_T_f0rz1k: 219 of 219 frames, 2.2-56.8 s, ATE 128.1 units (2.27 % of 5653), median 120.1, alone 4.9, rotation 3.3 deg
+    r07_T_logga: 372 of 431 frames, 2.2-98.5 s, ATE 145.5 units (0.97 % of 15048), median 141.3, alone 36.2, rotation 3.4 deg
+    r07_T_urugvay: 365 of 431 frames, 2.2-109.8 s, ATE 127.3 units (0.87 % of 14578), median 112.1, alone 12.8, rotation 3.4 deg
+  other model: 57 frames, players r07_T_logga 42, r07_T_urugvay 15, ATE 2.1
+  other model: 94 frames, players r07_CT_vovchik 94, ATE 0.9
+  other model: 21 frames, players r07_T_urugvay 21, ATE 4.4
+  other model: 17 frames, players r07_T_devil110 17, ATE 3.1
+  other model: 15 frames, players r07_T_urugvay 15, ATE 20.3
+== orb_r03: 10 clips, 9784 frames, 1 models
+  main model: 2 of 10 players merged (at least 10 frames each), 339 of 9784 frames registered (3 %; clean frames 4 %, other frames 3 %), ATE 30.0 units = 0.76 m, 0 points
+    r03_CT_allganja: not in the main model (400 frames)
+    r03_CT_esco: not in the main model (1119 frames)
+    r03_CT_escq: 99 of 555 frames, 22.2-47.6 s, ATE 6.6 units (0.22 % of 3011), median 5.4, alone 4.3, rotation 0.6 deg
+    r03_CT_uvuvwevwe: not in the main model (923 frames)
+    r03_CT_vovchik: 240 of 1361 frames, 19.1-87.9 s, ATE 35.4 units (0.61 % of 5799), median 12.6, alone 35.0, rotation 0.8 deg
+    r03_T_berty: not in the main model (1114 frames)
+    r03_T_devil110: not in the main model (1380 frames)
+    r03_T_f0rz1k: not in the main model (172 frames)
+    r03_T_logga: not in the main model (1380 frames)
+    r03_T_urugvay: not in the main model (1380 frames)
+== orb_r03_r2: 10 clips, 9784 frames, 1 models
+  main model: 4 of 10 players merged (at least 10 frames each), 397 of 9784 frames registered (4 %; clean frames 6 %, other frames 0 %), ATE 12.5 units = 0.32 m, 0 points
+    r03_CT_allganja: not in the main model (400 frames)
+    r03_CT_esco: not in the main model (1119 frames)
+    r03_CT_escq: not in the main model (555 frames)
+    r03_CT_uvuvwevwe: not in the main model (923 frames)
+    r03_CT_vovchik: not in the main model (1361 frames)
+    r03_T_berty: 138 of 1114 frames, 19.4-57.1 s, ATE 12.0 units (0.24 % of 5023), median 11.4, alone 10.1, rotation 1.5 deg
+    r03_T_devil110: 150 of 1380 frames, 22.2-61.9 s, ATE 10.9 units (0.19 % of 5876), median 9.9, alone 10.3, rotation 1.6 deg
+    r03_T_f0rz1k: 33 of 172 frames, 22.2-26.7 s, ATE 11.7 units (0.99 % of 1176), median 9.0, alone 4.6, rotation 0.9 deg
+    r03_T_logga: 76 of 1380 frames, 31.3-55.1 s, ATE 16.3 units (0.32 % of 5044), median 12.9, alone 12.5, rotation 1.5 deg
+    r03_T_urugvay: not in the main model (1380 frames)
+== orb_r03_r3: 10 clips, 9784 frames, 1 models
+  main model: 3 of 10 players merged (at least 10 frames each), 270 of 9784 frames registered (3 %; clean frames 4 %, other frames 1 %), ATE 5.6 units = 0.14 m, 0 points
+    r03_CT_allganja: not in the main model (400 frames)
+    r03_CT_esco: not in the main model (1119 frames)
+    r03_CT_escq: not in the main model (555 frames)
+    r03_CT_uvuvwevwe: not in the main model (923 frames)
+    r03_CT_vovchik: not in the main model (1361 frames)
+    r03_T_berty: 152 of 1114 frames, 24.3-77.2 s, ATE 3.1 units (0.05 % of 6002), median 2.7, alone 3.1, rotation 0.2 deg
+    r03_T_devil110: 85 of 1380 frames, 31.2-65.3 s, ATE 3.9 units (0.08 % of 4662), median 3.2, alone 3.7, rotation 0.3 deg
+    r03_T_f0rz1k: not in the main model (172 frames)
+    r03_T_logga: 33 of 1380 frames, 46.7-58.5 s, ATE 13.1 units (0.61 % of 2141), median 2.9, alone 12.7, rotation 0.2 deg
+    r03_T_urugvay: not in the main model (1380 frames)
+== orb_r07: 10 clips, 10883 frames, 1 models
+  main model: 2 of 10 players merged (at least 10 frames each), 262 of 10883 frames registered (2 %; clean frames 3 %, other frames 0 %), ATE 6.3 units = 0.16 m, 0 points
+    r07_CT_allganja: not in the main model (284 frames)
+    r07_CT_esco: not in the main model (696 frames)
+    r07_CT_escq: not in the main model (492 frames)
+    r07_CT_uvuvwevwe: not in the main model (1615 frames)
+    r07_CT_vovchik: not in the main model (538 frames)
+    r07_T_berty: not in the main model (1587 frames)
+    r07_T_devil110: not in the main model (1616 frames)
+    r07_T_f0rz1k: not in the main model (823 frames)
+    r07_T_logga: 81 of 1616 frames, 5.1-27.3 s, ATE 8.8 units (0.29 % of 3065), median 3.5, alone 7.3, rotation 0.3 deg
+    r07_T_urugvay: 181 of 1616 frames, 9.5-54.9 s, ATE 4.9 units (0.09 % of 5691), median 3.8, alone 4.3, rotation 0.3 deg
+== orb_r07_r2: 10 clips, 10883 frames, 1 models
+  main model: 1 of 10 players merged (at least 10 frames each), 197 of 10883 frames registered (2 %; clean frames 1 %, other frames 3 %), ATE 4.1 units = 0.11 m, 0 points
+    r07_CT_allganja: not in the main model (284 frames)
+    r07_CT_esco: not in the main model (696 frames)
+    r07_CT_escq: not in the main model (492 frames)
+    r07_CT_uvuvwevwe: not in the main model (1615 frames)
+    r07_CT_vovchik: not in the main model (538 frames)
+    r07_T_berty: not in the main model (1587 frames)
+    r07_T_devil110: 197 of 1616 frames, 12.4-49.7 s, ATE 4.1 units (0.11 % of 3627), median 2.1, alone 4.1, rotation 1.0 deg
+    r07_T_f0rz1k: not in the main model (823 frames)
+    r07_T_logga: not in the main model (1616 frames)
+    r07_T_urugvay: not in the main model (1616 frames)
+== orb_r07_r3: 10 clips, 10883 frames, 1 models
+  main model: 2 of 10 players merged (at least 10 frames each), 257 of 10883 frames registered (2 %; clean frames 3 %, other frames 1 %), ATE 5.2 units = 0.13 m, 0 points
+    r07_CT_allganja: not in the main model (284 frames)
+    r07_CT_esco: not in the main model (696 frames)
+    r07_CT_escq: not in the main model (492 frames)
+    r07_CT_uvuvwevwe: not in the main model (1615 frames)
+    r07_CT_vovchik: not in the main model (538 frames)
+    r07_T_berty: not in the main model (1587 frames)
+    r07_T_devil110: not in the main model (1616 frames)
+    r07_T_f0rz1k: not in the main model (823 frames)
+    r07_T_logga: 70 of 1616 frames, 5.1-26.8 s, ATE 8.0 units (0.27 % of 2958), median 3.9, alone 5.6, rotation 0.3 deg
+    r07_T_urugvay: 187 of 1616 frames, 10.2-53.3 s, ATE 3.7 units (0.07 % of 5285), median 3.0, alone 3.5, rotation 0.2 deg
+
+== Failed jobs: last 25 lines of each log ==
+--- ba_seqaliked_r07
+    @     0x71da393aed86 (~/cs2/sfmenv/lib/python3.11/site-packages/pycolmap/_core.cpython-311-x86_64-linux-gnu.so+0x15ded85)
+    @     0x71da3936f9cf (~/cs2/sfmenv/lib/python3.11/site-packages/pycolmap/_core.cpython-311-x86_64-linux-gnu.so+0x159f9ce)
+    @     0x71da3932fc39 (~/cs2/sfmenv/lib/python3.11/site-packages/pycolmap/_core.cpython-311-x86_64-linux-gnu.so+0x155fc38)
+    @     0x71da39330cd7 (~/cs2/sfmenv/lib/python3.11/site-packages/pycolmap/_core.cpython-311-x86_64-linux-gnu.so+0x1560cd6)
+    @     0x71da392eb29f (~/cs2/sfmenv/lib/python3.11/site-packages/pycolmap/_core.cpython-311-x86_64-linux-gnu.so+0x151b29e)
+    @     0x71da3984e284 (~/cs2/sfmenv/lib/python3.11/site-packages/pycolmap/_core.cpython-311-x86_64-linux-gnu.so+0x1a7e283)
+    @     0x71da3984e64c (~/cs2/sfmenv/lib/python3.11/site-packages/pycolmap/_core.cpython-311-x86_64-linux-gnu.so+0x1a7e64b)
+    @     0x71da3980b31b colmap::IncrementalMapper::AdjustGlobalBundle(colmap::IncrementalMapper::Options const&, colmap::BundleAdjustmentOptions const&)
+    @     0x71da3980beb8 colmap::IncrementalMapper::IterativeGlobalRefinement(int, double, colmap::IncrementalMapper::Options const&, colmap::BundleAdjustmentOptions const&, colmap::IncrementalTriangulator::Options const&, bool)
+    @     0x71da391a4af3 (~/cs2/sfmenv/lib/python3.11/site-packages/pycolmap/_core.cpython-311-x86_64-linux-gnu.so+0x13d4af2)
+    @     0x71da38d4fd4c (~/cs2/sfmenv/lib/python3.11/site-packages/pycolmap/_core.cpython-311-x86_64-linux-gnu.so+0xf7fd4b)
+    @     0x5e4a254115bf cfunction_vectorcall_FASTCALL_KEYWORDS
+    @     0x5e4a254114ac PyObject_Vectorcall
+    @     0x5e4a254055eb _PyEval_EvalFrameDefault
+    @     0x5e4a254c1a75 _PyEval_Vector
+    @     0x5e4a254c11bb PyEval_EvalCode
+    @     0x5e4a254de6ca run_eval_code_obj
+    @     0x5e4a254da3e3 run_mod
+    @     0x5e4a254f06a0 pyrun_file
+    @     0x5e4a254ef65a _PyRun_SimpleFileObject.localalias
+    @     0x5e4a254eede4 _PyRun_AnyFileObject.localalias
+    @     0x5e4a254e96c1 Py_RunMain.localalias
+    @     0x5e4a254b0fe7 Py_BytesMain
+    @     0x71da7ae29d90 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)
+    @     0x71da7ae29e40 __libc_start_main
+--- ba_sift_noloop_r03
+~/cs2/mpov/sift.db: filter already set (near_s 2.1 loop_min 1000000000 cross_min 30 no_planar False planar_min 150)
+I20261220 13:56:41.748787 133992474158144 database_cache.cc:82] Loading rigs...
+I20261220 13:56:41.748857 133992474158144 database_cache.cc:92]  1 in 0.000s
+I20261220 13:56:41.748863 133992474158144 database_cache.cc:100] Loading cameras...
+I20261220 13:56:41.748870 133992474158144 database_cache.cc:118]  1 in 0.000s
+I20261220 13:56:41.748872 133992474158144 database_cache.cc:126] Loading frames...
+I20261220 13:56:41.751932 133992474158144 database_cache.cc:136]  5508 in 0.003s
+I20261220 13:56:41.751941 133992474158144 database_cache.cc:144] Loading matches...
+I20261220 13:56:41.925182 133992474158144 database_cache.cc:163]  57546 in 0.173s
+I20261220 13:56:41.925236 133992474158144 database_cache.cc:171] Loading images...
+I20261220 13:56:42.110667 133992474158144 database_cache.cc:268]  5508 in 0.185s (connected 2185, loaded 2185)
+I20261220 13:56:42.111250 133992474158144 database_cache.cc:282] Loading pose priors...
+I20261220 13:56:42.111268 133992474158144 database_cache.cc:290]  0 in 0.000s
+I20261220 13:56:42.111272 133992474158144 database_cache.cc:298] Building correspondence graph...
+I20261220 13:56:43.097855 133992474158144 database_cache.cc:327]  in 0.987s (ignored 38141)
+Traceback (most recent call last):
+  File "~/cs2/mpov.py", line 1608, in <module>
+    main()
+  File "~/cs2/mpov.py", line 1604, in main
+    globals()["cmd_" + a.cmd](a)
+  File "~/cs2/mpov.py", line 1259, in cmd_refine
+    frame = rec.frame(im.frame_id)
+                      ^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'frame_id'
+
+== Disk ==
+D:\             199G  184G   16G  93% /mnt/d
+1018M	~/cs2/mpov/aliked.db
+728M	~/cs2/mpov/eval
+379M	~/cs2/mpov/frames
+1.4G	~/cs2/mpov/frames15
+16M	~/cs2/mpov/gt
+3.1G	~/cs2/mpov/models
+5.8M	~/cs2/mpov/pairs.txt
+14M	~/cs2/mpov/poses
+17M	~/cs2/mpov/retr.npz
+68M	~/cs2/mpov/seq
+3.2G	~/cs2/mpov/sift.db
+14M	~/cs2/mpov/slam

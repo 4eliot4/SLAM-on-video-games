@@ -1,0 +1,6 @@
+== solo_seq_aliked_r03_CT_uvuvwevwe: 1 clips, 246 frames, 4 models
+  main model: 1 of 1 players merged (at least 10 frames each), 93 of 246 frames registered (38 %; clean frames 37 %, other frames 38 %), ATE 14.5 units = 0.37 m, 16189 points
+    r03_CT_uvuvwevwe: 93 of 246 frames, 31.2-54.2 s, ATE 14.5 units (0.39 % of 3701), median 11.2, alone 14.5, rotation 1.6 deg
+  other model: 85 frames, players r03_CT_uvuvwevwe 85, ATE 44.8
+  other model: 49 frames, players r03_CT_uvuvwevwe 49, ATE 10.1
+  other model: 20 frames, players r03_CT_uvuvwevwe 20, ATE 57.2

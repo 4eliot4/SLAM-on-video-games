@@ -1,0 +1,3 @@
+== dpvslam_r03_CT_esco_r3: 1 clips, 1119 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 1119 of 1119 frames registered (100 %; clean frames 100 %, other frames 100 %), ATE 344.0 units = 8.74 m, 0 points
+    r03_CT_esco: 1119 of 1119 frames, 19.1-93.6 s, ATE 344.0 units (4.17 % of 8245), median 309.8, alone 344.0, rotation 13.3 deg

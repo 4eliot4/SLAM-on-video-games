@@ -1,0 +1,3 @@
+== solo_loopclip_r03_T_logga: 1 clips, 368 frames, 1 models
+  main model: 1 of 1 players merged (at least 10 frames each), 350 of 368 frames registered (95 %; clean frames 100 %, other frames 85 %), ATE 18.9 units = 0.48 m, 67108 points
+    r03_T_logga: 350 of 368 frames, 19.2-111.0 s, ATE 18.9 units (0.12 % of 15336), median 15.3, alone 18.9, rotation 0.6 deg

@@ -1,0 +1,4 @@
+== solo_seqsift_r03_CT_vovchik: 1 clips, 363 frames, 2 models
+  main model: 1 of 1 players merged (at least 10 frames each), 276 of 363 frames registered (76 %; clean frames 68 %, other frames 100 %), ATE 2.8 units = 0.07 m, 52190 points
+    r03_CT_vovchik: 276 of 363 frames, 19.2-88.0 s, ATE 2.8 units (0.05 % of 5813), median 1.6, alone 2.8, rotation 0.3 deg
+  other model: 87 frames, players r03_CT_vovchik 87, ATE 15.8

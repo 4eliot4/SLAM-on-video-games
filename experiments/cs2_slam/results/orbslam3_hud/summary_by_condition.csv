@@ -1,0 +1,19 @@
+clip,condition,runs,ate_median_pct,ate_min_pct,ate_max_pct,map_length_median_s
+clip1 (clean twin of A),plain,3,0.14,0.11,0.23,15.8
+clipA,plain (HUD on),3,7.14,6.18,7.32,34.3
+clipA,old mask (first patch),6,0.24,0.17,0.81,15.5
+clipA,new mask (v2 patch),3,0.11,0.10,0.11,29.2
+clipA,mask from clip C (v2 patch),3,0.19,0.13,0.23,28.9
+clipC2 (clean twin of C),plain,3,0.18,0.14,0.28,19.9
+clipC,plain (HUD on),3,6.56,1.71,6.97,14.2
+clipC,old mask (first patch),6,0.12,0.09,0.15,11.8
+clipC,new mask (v2 patch),6,0.12,0.08,1.38,16.1
+clipC,mask from clip A (v2 patch),3,0.19,0.10,0.34,14.3
+clipD2 (clean twin of D),plain,3,0.09,0.09,0.10,14.7
+clipD,plain (HUD on),3,1.61,0.71,11.62,3.9
+clipD,old mask (first patch),6,0.21,0.16,0.40,4.3
+clipD,new mask (v2 patch),6,0.16,0.14,0.21,7.3
+clipD,tight mask (v2 patch),3,0.21,0.20,0.21,4.5
+clipD,gun and hand mask added (v2 patch),6,0.36,0.12,0.71,5.2
+clipD,twice the points per frame (v2 patch),3,0.22,0.12,11.44,7.3
+clipD,mask from clip A (v2 patch; second set of runs only),3,0.16,0.15,0.23,14.6

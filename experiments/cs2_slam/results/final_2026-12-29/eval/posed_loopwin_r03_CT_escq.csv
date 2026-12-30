@@ -1,0 +1,4 @@
+clip,window,t0,t1,frames,without_matches,points,ate_given_m,ate_saved_m,rot_given_deg,rot_saved_deg
+r03_CT_escq,0,19.2500,39.0000,80,0,18561,0.1187,0.1175,0.7112,0.6112
+r03_CT_escq,1,27.7500,47.5000,80,0,15980,0.0641,0.0647,2.1015,2.1367
+r03_CT_escq,2,36.2500,56.0000,80,2,13112,0.6318,0.6113,5.7105,5.0090

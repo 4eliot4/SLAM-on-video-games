@@ -1,0 +1,41 @@
+solo_seq_aliked_r03_CT_allganja      73 frames  ATE     4.5  scale 0.97-1.05  turn 7.4  folded pairs    0  
+solo_seq_aliked_r03_CT_esco         250 frames  ATE    22.9  scale 0.78-1.21  turn 165.1  folded pairs    0  
+solo_seq_aliked_r03_CT_escq         115 frames  ATE    32.3  scale 0.93-1.03  turn 6.6  folded pairs    0  
+solo_seq_aliked_r03_CT_uvuvwevwe     93 frames  ATE    14.6  scale 0.97-1.08  turn 3.3  folded pairs    0  
+solo_seq_aliked_r03_CT_vovchik      363 frames  ATE   601.7  scale 0.47-1.2  turn 173.7  folded pairs    0  
+solo_seq_aliked_r03_T_berty         233 frames  ATE     5.0  scale 0.97-1.02  turn 3.5  folded pairs    0  
+solo_seq_aliked_r03_T_devil110      188 frames  ATE    14.0  scale 0.93-1.04  turn 6.7  folded pairs    0  
+solo_seq_aliked_r03_T_f0rz1k         45 frames  ATE     5.9  scale 0.99-1.02  turn 3.2  folded pairs    0  
+solo_seq_aliked_r03_T_logga         146 frames  ATE    12.1  scale 0.97-1.02  turn 3.7  folded pairs    0  
+solo_seq_aliked_r03_T_urugvay       117 frames  ATE   126.0  scale 0.46-1.06  turn 176.7  folded pairs   30  44.0 s and 52.8 s: placed 107, truly 456 units apart
+solo_seq_aliked_r07_CT_allganja      44 frames  ATE    44.7  scale 1.01-1.07  turn 166.0  folded pairs    0  
+solo_seq_aliked_r07_CT_esco         185 frames  ATE   167.0  scale 1.06-1.32  turn 79.0  folded pairs   50  15.0 s and 46.2 s: placed 116, truly 430 units apart
+solo_seq_aliked_r07_CT_escq          51 frames  ATE     6.7  scale 0.97-1.01  turn 1.7  folded pairs    0  
+solo_seq_aliked_r07_CT_uvuvwevwe    349 frames  ATE   920.1  scale 0.11-1.33  turn 180.0  folded pairs 3476  17.5 s and 37.5 s: placed 0, truly 873 units apart
+solo_seq_aliked_r07_CT_vovchik      143 frames  ATE    33.5  scale 0.4-1.08  turn 177.6  folded pairs    0  
+solo_seq_aliked_r07_T_berty         225 frames  ATE    64.2  scale 0.9-1.0  turn 83.2  folded pairs   20  51.5 s and 59.8 s: placed 110, truly 634 units apart
+solo_seq_aliked_r07_T_devil110      379 frames  ATE   685.5  scale 0.28-1.67  turn 174.8  folded pairs  841  9.0 s and 77.2 s: placed 116, truly 2245 units apart
+solo_seq_aliked_r07_T_f0rz1k        219 frames  ATE     3.4  scale 0.98-1.02  turn 7.8  folded pairs    0  
+solo_seq_aliked_r07_T_logga         276 frames  ATE    41.1  scale 0.79-1.07  turn 170.5  folded pairs    0  
+solo_seq_aliked_r07_T_urugvay       342 frames  ATE   375.7  scale 0.19-0.86  turn 177.6  folded pairs    8  51.5 s and 61.8 s: placed 114, truly 946 units apart
+solo_seq_sift_r03_CT_allganja        73 frames  ATE     4.4  scale 0.98-1.05  turn 7.8  folded pairs    0  
+solo_seq_sift_r03_CT_esco           140 frames  ATE     1.7  scale 0.95-1.02  turn 8.1  folded pairs    0  
+solo_seq_sift_r03_CT_escq            69 frames  ATE     9.5  scale 0.77-1.16  turn 82.0  folded pairs    0  
+solo_seq_sift_r03_CT_uvuvwevwe       73 frames  ATE     2.3  scale 0.97-1.04  turn 4.5  folded pairs    0  
+solo_seq_sift_r03_CT_vovchik        276 frames  ATE     2.4  scale 0.95-1.05  turn 9.2  folded pairs    0  
+solo_seq_sift_r03_T_berty           233 frames  ATE     2.5  scale 0.97-1.02  turn 3.4  folded pairs    0  
+solo_seq_sift_r03_T_devil110        150 frames  ATE     5.8  scale 0.98-1.01  turn 4.0  folded pairs    0  
+solo_seq_sift_r03_T_f0rz1k           45 frames  ATE     4.1  scale 0.99-1.02  turn 3.5  folded pairs    0  
+solo_seq_sift_r03_T_logga           146 frames  ATE     3.8  scale 0.98-1.02  turn 3.0  folded pairs    0  
+solo_seq_sift_r03_T_urugvay          93 frames  ATE    15.2  scale 0.87-1.03  turn 179.0  folded pairs    0  
+solo_seq_sift_r07_CT_allganja        30 frames  ATE     3.1  scale 0.99-1.01  turn 3.9  folded pairs    0  
+solo_seq_sift_r07_CT_esco           145 frames  ATE    42.8  scale 0.96-1.41  turn 88.9  folded pairs    0  
+solo_seq_sift_r07_CT_escq            42 frames  ATE     3.1  scale 0.99-1.01  turn 1.5  folded pairs    0  
+solo_seq_sift_r07_CT_uvuvwevwe      117 frames  ATE     3.2  scale 0.96-1.06  turn 9.9  folded pairs    0  
+solo_seq_sift_r07_CT_vovchik         94 frames  ATE     0.9  scale 0.99-1.0  turn 1.3  folded pairs    0  
+solo_seq_sift_r07_T_berty            99 frames  ATE     4.0  scale 0.97-1.01  turn 5.5  folded pairs    0  
+solo_seq_sift_r07_T_devil110        155 frames  ATE    64.6  scale 0.34-1.17  turn 177.3  folded pairs    6  55.8 s and 58.5 s: placed 112, truly 473 units apart
+solo_seq_sift_r07_T_f0rz1k          174 frames  ATE     3.0  scale 0.98-1.02  turn 7.9  folded pairs    0  
+solo_seq_sift_r07_T_logga           114 frames  ATE     4.9  scale 0.95-1.04  turn 5.5  folded pairs    0  
+solo_seq_sift_r07_T_urugvay         211 frames  ATE     3.2  scale 0.98-1.05  turn 13.6  folded pairs    0  
+7 of 40 pieces have folded pairs -> results/night4_2026-12-20/checks/folds_seq.csv
